@@ -1,0 +1,742 @@
+[
+  {
+    "id": "l001",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Can you help me with my homework?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "Sure. What do you need help with?",
+      "I went there yesterday.",
+      "It's on the table."
+    ],
+    "correctAnswer": "Sure. What do you need help with?",
+    "translation": "宿題を手伝ってくれる？／もちろん。何を手伝えばいい？",
+    "explanation": "Can you help me ...? は手伝いを頼む表現。Sure で引き受け、そのあとで何を手伝うか聞いています。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l002",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Would you like some orange juice?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "Yes, please.",
+      "I was twelve.",
+      "At the library."
+    ],
+    "correctAnswer": "Yes, please.",
+    "translation": "オレンジジュースはいかが？／はい、お願いします。",
+    "explanation": "飲み物の勧めに答える。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l003",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "How was your trip to Osaka?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "It was wonderful.",
+      "By train tomorrow.",
+      "I have two brothers."
+    ],
+    "correctAnswer": "It was wonderful.",
+    "translation": "大阪旅行はどうだった？／とても楽しかったよ。",
+    "explanation": "How was ...? は感想を尋ねる。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l004",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "I'm sorry I'm late."
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "That's OK.",
+      "Yes, I can.",
+      "Here is your ticket."
+    ],
+    "correctAnswer": "That's OK.",
+    "translation": "遅れてごめんなさい。／大丈夫だよ。",
+    "explanation": "謝罪に対する自然な応答。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l005",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Could you tell me the way to the station?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "Go straight and turn left.",
+      "I like music.",
+      "It's raining now."
+    ],
+    "correctAnswer": "Go straight and turn left.",
+    "translation": "駅への道を教えてくれますか。／まっすぐ進んで左に曲がってください。",
+    "explanation": "道案内を求められている。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l006",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "What are you going to do this Sunday?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "I'm going to visit my grandparents.",
+      "I visited them last year.",
+      "It costs ten dollars."
+    ],
+    "correctAnswer": "I'm going to visit my grandparents.",
+    "translation": "今度の日曜は何をする予定？／祖父母に会いに行く予定だよ。",
+    "explanation": "未来の予定を尋ねている。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l007",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "May I use your dictionary?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "Of course. Here you are.",
+      "I bought it yesterday.",
+      "It's Monday."
+    ],
+    "correctAnswer": "Of course. Here you are.",
+    "translation": "辞書を使ってもいい？／もちろん。どうぞ。",
+    "explanation": "許可を求める表現 May I。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l008",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Why don't we play tennis after school?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "That's a good idea.",
+      "I have three pencils.",
+      "It was very expensive."
+    ],
+    "correctAnswer": "That's a good idea.",
+    "translation": "放課後テニスをしない？／いい考えだね。",
+    "explanation": "Why don't we ...? は提案。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l009",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "How long have you lived here?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "For three years.",
+      "Three times a week.",
+      "In the kitchen."
+    ],
+    "correctAnswer": "For three years.",
+    "translation": "ここにどのくらい住んでいるの？／3年間です。",
+    "explanation": "How long は期間を尋ねる。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l010",
+    "grade": "3",
+    "part": 1,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Thank you for carrying my bag."
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "You're welcome.",
+      "I'm thirteen.",
+      "At nine o’clock."
+    ],
+    "correctAnswer": "You're welcome.",
+    "translation": "かばんを運んでくれてありがとう。／どういたしまして。",
+    "explanation": "感謝への返答。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l011",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Woman",
+        "text": "What time shall we meet tomorrow?"
+      },
+      {
+        "speaker": "Man",
+        "text": "How about ten?"
+      },
+      {
+        "speaker": "Woman",
+        "text": "I have a piano lesson then. Let's meet at eleven."
+      },
+      {
+        "speaker": "Man",
+        "text": "OK."
+      }
+    ],
+    "question": "What time will they meet?",
+    "choices": [
+      "At eleven.",
+      "At nine.",
+      "At ten.",
+      "At twelve."
+    ],
+    "correctAnswer": "At eleven.",
+    "translation": "女：明日は何時に会おうか。男：10時は？ 女：その時間はピアノのレッスンがあるから11時にしよう。男：いいよ。",
+    "explanation": "最後に11時で合意している。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l012",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Boy",
+        "text": "Mom, where is my blue cap?"
+      },
+      {
+        "speaker": "Woman",
+        "text": "I saw it on your desk this morning."
+      },
+      {
+        "speaker": "Boy",
+        "text": "Oh, here it is. Thanks!"
+      }
+    ],
+    "question": "Where was the boy's cap?",
+    "choices": [
+      "On his desk.",
+      "Under his bed.",
+      "In his bag.",
+      "On the sofa."
+    ],
+    "correctAnswer": "On his desk.",
+    "translation": "少年：お母さん、青い帽子はどこ？ 女性：今朝机の上で見たよ。少年：あった、ありがとう。",
+    "explanation": "机の上にあった。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l013",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Man",
+        "text": "Did you walk to school today?"
+      },
+      {
+        "speaker": "Girl",
+        "text": "No. It was raining, so my father drove me there."
+      }
+    ],
+    "question": "How did the girl get to school?",
+    "choices": [
+      "By car.",
+      "On foot.",
+      "By bus.",
+      "By bike."
+    ],
+    "correctAnswer": "By car.",
+    "translation": "男性：今日は歩いて学校に行った？ 少女：いいえ。雨だったので父が車で学校まで送ってくれました。",
+    "explanation": "父が車で送った。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l014",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Girl",
+        "text": "Are you going to buy the red bag?"
+      },
+      {
+        "speaker": "Boy",
+        "text": "I like it, but it's too expensive. I'll buy the black one."
+      }
+    ],
+    "question": "Which bag will the boy buy?",
+    "choices": [
+      "The black bag.",
+      "The red bag.",
+      "The blue bag.",
+      "The white bag."
+    ],
+    "correctAnswer": "The black bag.",
+    "translation": "少女：赤いかばんを買うの？ 少年：気に入っているけど高すぎる。黒い方を買うよ。",
+    "explanation": "買うのは黒いかばん。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l015",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Woman",
+        "text": "What did you do last Saturday, Ken?"
+      },
+      {
+        "speaker": "Boy",
+        "text": "I wanted to play soccer, but it rained. I watched a movie at home."
+      }
+    ],
+    "question": "What did Ken do last Saturday?",
+    "choices": [
+      "He watched a movie.",
+      "He played soccer.",
+      "He went swimming.",
+      "He visited a friend."
+    ],
+    "correctAnswer": "He watched a movie.",
+    "translation": "女性：ケン、この前の土曜日は何をしたの？ 少年：サッカーをしたかったけど雨だった。家で映画を見たよ。",
+    "explanation": "実際にしたのは映画鑑賞。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l016",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Boy",
+        "text": "Do you have any plans for lunch?"
+      },
+      {
+        "speaker": "Girl",
+        "text": "I'm going to the bakery. Do you want to come?"
+      },
+      {
+        "speaker": "Boy",
+        "text": "Yes. I'd like to buy a sandwich."
+      }
+    ],
+    "question": "What does the boy want to buy?",
+    "choices": [
+      "A sandwich.",
+      "A cake.",
+      "A book.",
+      "A ticket."
+    ],
+    "correctAnswer": "A sandwich.",
+    "translation": "少年：昼食の予定は？ 少女：パン屋に行くよ。一緒に来る？ 少年：うん。サンドイッチを買いたいな。",
+    "explanation": "少年が買いたいのはサンドイッチ。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l017",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Girl",
+        "text": "How often do you practice the guitar?"
+      },
+      {
+        "speaker": "Boy",
+        "text": "Every Tuesday and Friday. I used to practice only on Fridays."
+      }
+    ],
+    "question": "How often does the boy practice now?",
+    "choices": [
+      "Twice a week.",
+      "Once a week.",
+      "Every day.",
+      "Once a month."
+    ],
+    "correctAnswer": "Twice a week.",
+    "translation": "少女：どのくらいギターを練習するの？ 少年：毎週火曜日と金曜日。以前は金曜日だけだったよ。",
+    "explanation": "現在は週2回。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l018",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Man",
+        "text": "Would you like to see the lions first?"
+      },
+      {
+        "speaker": "Girl",
+        "text": "Yes, but the lion area is closed this morning. Let's see the elephants instead."
+      }
+    ],
+    "question": "What will they see first?",
+    "choices": [
+      "The elephants.",
+      "The lions.",
+      "The monkeys.",
+      "The pandas."
+    ],
+    "correctAnswer": "The elephants.",
+    "translation": "男性：最初にライオンを見る？ 少女：うん、でもライオンのエリアは今朝閉まっている。代わりにゾウを見よう。",
+    "explanation": "代わりにゾウを見る。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l019",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Woman",
+        "text": "How much are these notebooks?"
+      },
+      {
+        "speaker": "Man",
+        "text": "Two dollars each. Three notebooks are five dollars."
+      },
+      {
+        "speaker": "Woman",
+        "text": "I'll take three, please."
+      }
+    ],
+    "question": "How much will the woman pay?",
+    "choices": [
+      "Five dollars.",
+      "Two dollars.",
+      "Three dollars.",
+      "Six dollars."
+    ],
+    "correctAnswer": "Five dollars.",
+    "translation": "女性：このノートはいくらですか。男性：1冊2ドル、3冊で5ドルです。女性：3冊ください。",
+    "explanation": "3冊の価格は5ドル。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l020",
+    "grade": "3",
+    "part": 2,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Boy",
+        "text": "Will you go to the music festival with us?"
+      },
+      {
+        "speaker": "Girl",
+        "text": "I'd love to, but I have to help my grandmother that day."
+      }
+    ],
+    "question": "Why can't the girl go to the festival?",
+    "choices": [
+      "She has to help her grandmother.",
+      "She has a soccer game.",
+      "She has to study at school.",
+      "She doesn't like music."
+    ],
+    "correctAnswer": "She has to help her grandmother.",
+    "translation": "少年：一緒に音楽祭に行く？ 少女：行きたいけど、その日は祖母を手伝わないといけないの。",
+    "explanation": "祖母を手伝う必要がある。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l021",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Emma likes reading books. She usually goes to the library on Wednesdays. This week, she will go on Thursday because she has a school event on Wednesday."
+      }
+    ],
+    "question": "When will Emma go to the library this week?",
+    "choices": [
+      "On Thursday.",
+      "On Monday.",
+      "On Wednesday.",
+      "On Friday."
+    ],
+    "correctAnswer": "On Thursday.",
+    "translation": "エマは読書が好きです。普段は水曜に図書館へ行きます。今週は水曜に学校行事があるので木曜に行きます。",
+    "explanation": "いつもは水曜日ですが、今週は行事があるので木曜日に行くと述べています。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l022",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Last summer, Tom visited his uncle in Canada. His uncle taught him how to fish. Tom caught his first fish on the last day of his trip."
+      }
+    ],
+    "question": "What did Tom learn to do in Canada?",
+    "choices": [
+      "How to fish.",
+      "How to ski.",
+      "How to cook.",
+      "How to swim."
+    ],
+    "correctAnswer": "How to fish.",
+    "translation": "昨夏トムはカナダの叔父を訪ねました。叔父は釣り方を教えました。トムは旅の最終日に初めて魚を釣りました。",
+    "explanation": "叔父から習ったのは釣り。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l023",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Mika wanted to buy a birthday present for her mother. She looked at flowers and bags, but finally chose a book about cooking."
+      }
+    ],
+    "question": "What did Mika choose?",
+    "choices": [
+      "A cookbook.",
+      "Flowers.",
+      "A bag.",
+      "A birthday cake."
+    ],
+    "correctAnswer": "A cookbook.",
+    "translation": "ミカは母への誕生日プレゼントを買いたいと思いました。花とかばんを見ましたが、最後に料理の本を選びました。",
+    "explanation": "最後に選んだ品物は料理の本。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l024",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Our school is going to clean the park next Sunday. Students will meet at the school gate at nine in the morning. They should bring gloves and a bottle of water."
+      }
+    ],
+    "question": "Where will the students meet?",
+    "choices": [
+      "At the school gate.",
+      "In the park.",
+      "At the station.",
+      "In the library."
+    ],
+    "correctAnswer": "At the school gate.",
+    "translation": "学校では来週日曜に公園を掃除する予定です。生徒は午前9時に校門で集合します。手袋と水を1本持参します。",
+    "explanation": "集合場所は校門。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l025",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Leo has a dog named Max. He walks Max before breakfast every morning. His sister walks the dog after dinner."
+      }
+    ],
+    "question": "When does Leo walk Max?",
+    "choices": [
+      "Before breakfast.",
+      "After lunch.",
+      "After dinner.",
+      "Before bed."
+    ],
+    "correctAnswer": "Before breakfast.",
+    "translation": "レオはマックスという犬を飼っています。毎朝、朝食前にマックスを散歩させます。レオの姉（または妹）は夕食後にマックスを散歩させます。",
+    "explanation": "レオと妹の行動を区別する。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l026",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "The city museum is usually open from ten to five. On Fridays, it stays open until seven. It is closed on Mondays."
+      }
+    ],
+    "question": "When does the museum close on Fridays?",
+    "choices": [
+      "At seven.",
+      "At five.",
+      "At six.",
+      "At ten."
+    ],
+    "correctAnswer": "At seven.",
+    "translation": "市立博物館は普段10時から5時まで開いています。金曜は7時まで開き、月曜は休館です。",
+    "explanation": "金曜は7時に閉まる。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l027",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Yuki joined the basketball club last April. At first, she could not play well. She practiced after school every day, and now she enjoys playing in games."
+      }
+    ],
+    "question": "What did Yuki do to become a better player?",
+    "choices": [
+      "She practiced every day.",
+      "She joined a music club.",
+      "She bought new shoes.",
+      "She watched games at home."
+    ],
+    "correctAnswer": "She practiced every day.",
+    "translation": "ユキは昨年4月にバスケットボール部へ入りました。初めは上手にできませんでした。毎日放課後に練習し、今は試合でプレーを楽しんでいます。",
+    "explanation": "上達のために毎日練習した。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l028",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Ben's family planned to have a picnic in the park. It was very windy, so they decided to eat lunch at home. After lunch, they played a board game together."
+      }
+    ],
+    "question": "Why did Ben's family eat at home?",
+    "choices": [
+      "It was very windy.",
+      "The park was closed.",
+      "It was snowing.",
+      "They had no food."
+    ],
+    "correctAnswer": "It was very windy.",
+    "translation": "ベンの家族は公園でピクニックする予定でした。風がとても強かったので家で昼食を取ることにしました。昼食後は一緒にボードゲームをしました。",
+    "explanation": "理由は強い風。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l029",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Sara started learning Japanese two years ago. She watches Japanese movies and writes new words in a notebook. Next year, she hopes to visit Japan."
+      }
+    ],
+    "question": "What does Sara write in her notebook?",
+    "choices": [
+      "New Japanese words.",
+      "Movie titles only.",
+      "Train times.",
+      "Letters to her friends."
+    ],
+    "correctAnswer": "New Japanese words.",
+    "translation": "サラは2年前に日本語を学び始めました。日本の映画を見て新しい単語をノートに書きます。来年日本を訪れたいと思っています。",
+    "explanation": "ノートに新しい単語を書く。",
+    "category": "リスニング"
+  },
+  {
+    "id": "l030",
+    "grade": "3",
+    "part": 3,
+    "difficulty": "標準",
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "There will be a book sale at the library this Saturday. Children's books will cost one dollar each. The money will be used to buy new books for the library."
+      }
+    ],
+    "question": "How will the money from the sale be used?",
+    "choices": [
+      "To buy new library books.",
+      "To build a new school.",
+      "To pay for a trip.",
+      "To buy sports equipment."
+    ],
+    "correctAnswer": "To buy new library books.",
+    "translation": "今週土曜に図書館で本の販売会があります。子供向けの本は1冊1ドルです。売上は図書館の新しい本を買うために使われます。",
+    "explanation": "お金の用途は新しい本の購入。",
+    "category": "リスニング"
+  }
+]

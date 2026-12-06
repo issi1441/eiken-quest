@@ -86,7 +86,6 @@ dd { margin-top: .2rem; color: var(--lavender); font-size: 1.25rem; font-weight:
 .question-meta, .word-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 .question-meta { margin-bottom: .65rem; color: var(--lavender); font-weight: 750; }
 .word-row h1 { font-size: clamp(1.9rem, 5vw, 3.35rem); max-width: 100%; }
-#battle[data-mode="grammar"] .word-row h1 { font-size: clamp(1.5rem, 3.6vw, 2.5rem); }
 #battle-mode { display: block; font-size: .85rem; }
 .prompt { margin: .4rem 0 .85rem; color: var(--subtle); }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
@@ -130,4 +129,30 @@ dialog::backdrop { background: #090a11bf; }
   .stat { border-radius: .8rem; padding: .55rem; }
   .stat span, .stat small { font-size: .78rem; }
   .choice { padding-inline: .55rem; font-size: .98rem; }
+}
+
+.preserve-lines { white-space: pre-line; }
+.passage {
+  padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .75rem;
+  background: #22253b; font-size: 1.08rem; overflow-wrap: anywhere;
+}
+.passage h2 { font-size: 1.15rem; margin-bottom: .55rem; }
+.reading-layout .passage { margin-bottom: .85rem; }
+#battle[data-field="reading"] .word-row h1,
+#battle[data-field="listening"] .word-row h1 { font-size: clamp(1.4rem, 3vw, 2.05rem); }
+#battle[data-field="grammar"] .word-row h1 { font-size: clamp(1.5rem, 3.6vw, 2.5rem); }
+#battle[data-field="reading"] .choices { grid-template-columns: minmax(0, 1fr); }
+.quest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1rem; }
+.quest-grid h2, .review-group h2 { font-size: 1.15rem; }
+.quest-buttons { display: grid; gap: .5rem; margin-top: .65rem; }
+.quest-buttons .button { justify-content: flex-start; text-align: left; }
+textarea {
+  display: block; width: 100%; margin-block: .5rem; padding: .65rem .75rem;
+  border: 1px solid var(--border); border-radius: .65rem; background: #22253b;
+  color: var(--ink); font: inherit; line-height: 1.55; resize: vertical;
+}
+#writing-copy-fallback, #reading-results article { margin-top: .8rem; }
+#reading-results article h3 { margin: 0 0 .45rem; }
+@media (min-width: 700px) {
+  #battle[data-field="reading"] .reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .85rem; align-items: start; }
 }

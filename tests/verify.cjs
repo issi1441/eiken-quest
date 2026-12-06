@@ -11,7 +11,12 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const questions = JSON.parse(read('data/vocabulary.json'));
 const grammar = JSON.parse(read('data/grammar.json'));
-const ids = new Set([...questions, ...grammar].map(question => question.id));
+const listening = JSON.parse(read('data/listening.json'));
+const passages = JSON.parse(read('data/reading.json'));
+const writing = JSON.parse(read('data/writing.json'));
+const readingQuestions = passages.flatMap(passage => passage.questions);
+const ids = new Set([...questions, ...grammar, ...listening, ...readingQuestions].map(question => question.id));
+const writingIds = new Set(writing.map(item => item.id));
 const workerSource = read('sw.js');
 const scope = 'https://example.test/eiken-quest/';
 
@@ -35,7 +40,7 @@ test('JavaScript syntax and JSON structure', () => {
   assert.equal(Game.validateQuestions(grammar, 'grammar'), grammar);
   assert.equal(questions.length, 100);
   assert.equal(grammar.length, 40);
-  assert.equal(ids.size, 140);
+  assert.equal(ids.size, 184);
   assert.deepEqual(questions.map(item => item.id),
     Array.from({ length: 100 }, (_, index) => `q${String(index + 1).padStart(2, '0')}`));
   assert.deepEqual(grammar.map(item => item.id),
@@ -56,6 +61,58 @@ test('JavaScript syntax and JSON structure', () => {
   }
   assert.throws(() => Game.validateQuestions([...questions, questions[0]]));
   assert.throws(() => Game.validateQuestions([{ ...questions[0], correctAnswer: '?' }, ...questions.slice(1)]));
+});
+
+test('STEP 07 materials preserve counts, unique IDs, structure and word ranges', () => {
+  assert.equal(Game.validateQuestions(listening, 'listening'), listening);
+  assert.equal(Game.validateReading(passages), passages);
+  assert.equal(Game.validateWriting(writing), writing);
+  assert.equal(listening.length, 30);
+  for (const part of [1, 2, 3]) assert.equal(listening.filter(item => item.part === part).length, 10);
+  assert.equal(passages.length, 5);
+  assert.equal(readingQuestions.length, 14);
+  assert.equal(writing.filter(item => item.type === 'email').length, 5);
+  assert.equal(writing.filter(item => item.type === 'opinion').length, 5);
+  const all = [...ids, ...writingIds, ...passages.map(passage => passage.id)];
+  assert.equal(new Set(all).size, 199);
+  assert.ok(all.every(id => /^[a-z0-9-]{1,64}$/.test(id)));
+  for (const question of [...listening, ...readingQuestions]) {
+    assert.equal(question.choices.filter(choice => choice === question.correctAnswer).length, 1);
+  }
+  assert.equal(Game.countWords("I'm twelve. Well-known people live in the U.S. (2027)!"), 9);
+  assert.equal(Game.countWords('  ！—    '), 0);
+});
+
+test('Listening and boss quotas, priority review and preservation of each passage', () => {
+  const review = ['q01', 'g001', 'l001', 'l011', 'l021', 'r001', 'r014'];
+  const stage = Game.createListeningStage(listening, review, () => 0.5);
+  assert.equal(stage.questions.length, 10);
+  const count = part => stage.questions.filter(item => item.part === part).length;
+  assert.deepEqual([count(1), count(2), count(3)], [4, 3, 3]);
+  for (const id of ['l001', 'l011', 'l021']) assert.ok(stage.questions.some(item => item.id === id));
+  const banks = {
+    vocabulary: questions, grammar, listening,
+    reading: passages.flatMap(passage => passage.questions.map(question => ({ ...question, passage }))),
+  };
+  for (const [mode, bank] of Object.entries(banks)) banks[mode] = bank.map(question => ({ ...question, mode }));
+  const boss = Game.createBossStage(banks, review, () => 0.5);
+  assert.equal(boss.questions.length, 10);
+  assert.equal(new Set(boss.questions.map(item => item.id)).size, 10);
+  for (const [mode, quota] of Object.entries({ vocabulary: 3, grammar: 3, listening: 2, reading: 2 })) {
+    assert.equal(boss.questions.filter(item => item.mode === mode).length, quota);
+  }
+  for (const item of boss.questions.filter(item => item.mode === 'reading')) {
+    assert.ok(['r001', 'r014'].includes(item.id));
+    assert.ok(item.passage.questions.some(question => question.id === item.id));
+  }
+  const reading = Game.prepareStage(banks.reading.filter(item => item.passage === passages[0]));
+  assert.equal(reading.questions.length, 2);
+  for (const question of reading.questions) {
+    Game.answer(reading, question.correctAnswer);
+    Game.advance(reading);
+  }
+  assert.equal(reading.finished, true);
+  assert.equal(reading.answers.length, 2);
 });
 
 test('Randomized unique questions and independent choices, prioritizing review', () => {
@@ -154,13 +211,16 @@ test('Versioned localStorage, corrupt recovery and JSON import/export', () => {
   assert.equal(blocked.save(state), false);
 });
 
-test('Version 1 localStorage and exports preserve all vocabulary progress in version 2', () => {
+test('Legacy version 1 and 2 data preserve progress, and version 3 validates drafts and fields', () => {
   const old = {
     version: 1, xp: 224, stages: 2, bestCombo: 9,
     answered: 23, correct: 19, review: ['q01', 'q09'], audio: false,
   };
   const { Records } = gameContext({ getItem: () => JSON.stringify(old) });
-  const migrated = { ...old, version: 2, grammar: { answered: 0, correct: 0, stages: 0 } };
+  const empty = { answered: 0, correct: 0, stages: 0 };
+  const migrated = {
+    ...old, version: 3, grammar: empty, listening: empty, reading: empty, bossStages: 0, drafts: {},
+  };
   const normalized = value => JSON.parse(Records.serialize(value));
   assert.deepEqual(normalized(Records.load(ids).data), migrated);
   assert.deepEqual(normalized(Records.parse(JSON.stringify(old), ids)), migrated);
@@ -169,6 +229,21 @@ test('Version 1 localStorage and exports preserve all vocabulary progress in ver
     grammar: { answered: 10, correct: 7, stages: 1 },
   };
   assert.deepEqual(normalized(Records.parse(JSON.stringify(mixed), ids)), mixed);
+  const v2 = { ...mixed, version: 2 };
+  assert.deepEqual(normalized(Records.parse(JSON.stringify(v2), ids)), mixed);
+  const updated = {
+    ...mixed, xp: 300, answered: 45, correct: 27, stages: 5, bossStages: 1,
+    grammar: { answered: 13, correct: 7, stages: 1 },
+    listening: { answered: 2, correct: 0, stages: 0 },
+    reading: { answered: 4, correct: 1, stages: 1 },
+    drafts: { we01: { text: 'My reply.', completed: true } },
+  };
+  assert.deepEqual(normalized(Records.parse(JSON.stringify(updated), ids, writingIds)), updated);
+  assert.deepEqual(normalized(Records.fieldStats(updated, 'vocabulary')), { stages: 2, answered: 26, correct: 19 });
+  assert.throws(() => Records.parse(JSON.stringify({
+    ...updated, drafts: { we01: { text: 'a'.repeat(3001), completed: false } },
+  }), ids, writingIds));
+  assert.throws(() => Records.parse(JSON.stringify({ ...updated, bossStages: 2 }), ids, writingIds));
   assert.throws(() => Records.parse(JSON.stringify({
     ...mixed, grammar: { answered: 10, correct: 11, stages: 1 },
   }), ids));
@@ -207,9 +282,30 @@ test('Speech synthesis cancels active audio before replay, handles errors and pr
   calls[2].onerror({ error: 'synthesis-failed' });
   assert.equal(calls.at(-1), 'error');
   audio.stop();
-  assert.equal(calls.length, 4);
+  assert.equal(calls.length, 5);
   native.getVoices = () => { throw new Error('blocked'); };
   assert.equal(audio.speak('appear', onError), false);
+});
+
+test('Dialogue queues speakers in order and works with a single English voice', () => {
+  const spoken = [];
+  let cancels = 0;
+  const voices = [{ lang: 'en-US', localService: true }, { lang: 'en-GB', localService: true }];
+  const context = vm.createContext({
+    window: { speechSynthesis: { getVoices: () => voices, speak: value => spoken.push(value), cancel: () => cancels++ } },
+    SpeechSynthesisUtterance: class { constructor(text) { this.text = text; } },
+  });
+  const audio = vm.runInContext(read('js/audio.js') + '\nAudioGuide', context);
+  const lines = [{ speaker: 'Boy', text: 'Hi!' }, { speaker: 'Girl', text: 'Hello.' }, { speaker: 'Boy', text: 'Goodbye.' }];
+  assert.equal(audio.speakSequence(lines, () => {}), true);
+  assert.deepEqual(spoken.map(item => [item.text, item.lang]), [['Hi!', 'en-US'], ['Hello.', 'en-GB'], ['Goodbye.', 'en-US']]);
+  voices.pop();
+  audio.speakSequence(lines, () => {});
+  assert.equal(cancels, 1);
+  assert.ok(spoken.slice(3).every(item => item.lang === 'en-US'));
+  spoken.slice(0, 3).forEach(item => item.onend());
+  audio.stop();
+  assert.equal(cancels, 2);
 });
 
 function worker(source, cacheStore, failInstall = false) {
@@ -267,7 +363,7 @@ test('All static references work below /eiken-quest/ and are precached', async (
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
   const attributes = [...read('index.html').matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]);
-  const data = [...read('js/app.js').matchAll(/file: '([^']+\.json)'/g)].map(match => match[1]);
+  const data = [...read('js/app.js').matchAll(/(?:file: |writingFile = )'([^']+\.json)'/g)].map(match => match[1]);
   for (const ref of [...attributes, ...manifest.icons.map(icon => icon.src), ...data, './', './index.html']) {
     assert.match(ref, /^\.\//);
     assert.ok(cached.has(new URL(ref, scope).href), ref);
@@ -285,8 +381,8 @@ test('All static references work below /eiken-quest/ and are precached', async (
 test('Cache replacement preserves unrelated caches and the old cache on failed install', async () => {
   const other = 'another-app';
   const storage = new Map([[other, new Map()]]);
-  const originalSource = workerSource.replace('step06-v1', 'step03-v1')
-    .replace(" './data/grammar.json',", '');
+  const originalSource = workerSource.replace('step07-v1', 'step06-v1')
+    .replace("  './data/listening.json', './data/reading.json', './data/writing.json',", '');
   const original = worker(originalSource, storage);
   await original.run('install');
   const oldKey = [...storage.keys()].find(key => key !== other);

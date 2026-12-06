@@ -1,0 +1,157 @@
+[
+  {
+    "id": "we01",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI'm going to visit your town next month. I want to try Japanese food. What food do you recommend? Where can I eat it?\nYour friend,\nAlex",
+    "questions": [
+      "What food do you recommend?",
+      "Where can I eat it?"
+    ],
+    "sample": "I recommend sushi because it is delicious. You can eat it at a small restaurant near the train station.",
+    "checkpoints": [
+      "おすすめの食べ物",
+      "食べられる場所"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we02",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI heard that you joined a school club. What club did you join? When do you practice?\nYour friend,\nEmma",
+    "questions": [
+      "What club did you join?",
+      "When do you practice?"
+    ],
+    "sample": "I joined the soccer club last month. We practice after school on Tuesdays and Fridays in the school field.",
+    "checkpoints": [
+      "入った部活",
+      "練習する時間・曜日"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we03",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI'm planning to give my sister a birthday present. She likes reading. What kind of book should I buy? Where can I buy it?\nYour friend,\nBen",
+    "questions": [
+      "What kind of book should I buy?",
+      "Where can I buy it?"
+    ],
+    "sample": "I think you should buy a book about animals. You can buy one at the bookstore next to the library.",
+    "checkpoints": [
+      "本の種類",
+      "買える場所"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we04",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI want to visit a park with you on Sunday. What time should we meet? What should I bring?\nYour friend,\nKate",
+    "questions": [
+      "What time should we meet?",
+      "What should I bring?"
+    ],
+    "sample": "Let's meet at ten in the morning. Please bring some water and a hat because it may be sunny.",
+    "checkpoints": [
+      "集合時間",
+      "持ち物"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we05",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI heard you went on a school trip. Where did you go? What did you do there?\nYour friend,\nSam",
+    "questions": [
+      "Where did you go?",
+      "What did you do there?"
+    ],
+    "sample": "I went to Kyoto last week. I visited some old temples and took many pictures with my classmates.",
+    "checkpoints": [
+      "行った場所",
+      "そこで行ったこと"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "wo01",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Which do you like better, reading books or watching movies?",
+    "sample": "I like reading books better. First, I can enjoy many interesting stories at home. Second, reading books helps me learn new words and ideas every day.",
+    "checkpoints": [
+      "質問に対する自分の考え",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo02",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Do you think students should help their families at home?",
+    "sample": "I think students should help at home. First, helping at home makes our families happy. Second, students can learn important skills, such as cooking and cleaning, for the future.",
+    "checkpoints": [
+      "質問に対する自分の考え",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo03",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "What season do you like the best?",
+    "sample": "I like summer the best. First, I can swim with my friends in summer. Second, I have a long vacation, so I can visit my grandparents.",
+    "checkpoints": [
+      "質問に対する自分の考え",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo04",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Which do you like better, studying alone or studying with friends?",
+    "sample": "I like studying with friends better. First, we can help each other with difficult questions. Second, studying together is fun, so I can study for a long time.",
+    "checkpoints": [
+      "質問に対する自分の考え",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo05",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Do you think it is important to learn English?",
+    "sample": "I think learning English is important. First, English helps us talk with people from other countries. Second, we can enjoy many movies and books in English when we travel or study.",
+    "checkpoints": [
+      "質問に対する自分の考え",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  }
+]

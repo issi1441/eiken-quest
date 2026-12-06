@@ -1,49 +1,60 @@
 'use strict';
 
 const AudioGuide = (() => {
-  let activeUtterance;
+  let active;
 
   function stop() {
-    if (!activeUtterance) return;
-    activeUtterance = undefined;
+    if (!active) return;
+    active = undefined;
     try {
       window.speechSynthesis.cancel();
     } catch {
-      // 音声エンジンにアクセスできない場合もゲーム操作を続ける。
+      // 音声エンジンにアクセスできない場合も学習を続ける。
     }
   }
 
-  function englishVoice() {
+  function englishVoices() {
     return window.speechSynthesis?.getVoices()
       .filter(voice => voice.localService && /^en(-|_|$)/i.test(voice.lang))
-      .sort((first, second) => Number(second.lang === 'en-US') - Number(first.lang === 'en-US'))[0];
+      .sort((first, second) => Number(second.lang === 'en-US') - Number(first.lang === 'en-US')) || [];
   }
 
-  function speak(text, onError) {
+  function speakSequence(lines, onError) {
     stop();
     try {
-      const voice = englishVoice();
-      if (!voice || typeof SpeechSynthesisUtterance !== 'function') return false;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-      utterance.rate = 0.88;
-      utterance.onend = () => {
-        if (activeUtterance === utterance) activeUtterance = undefined;
-      };
-      utterance.onerror = event => {
-        if (activeUtterance !== utterance) return;
-        activeUtterance = undefined;
-        if (!['canceled', 'interrupted'].includes(event.error)) onError();
-      };
-      activeUtterance = utterance;
-      window.speechSynthesis.speak(utterance);
+      const voices = englishVoices();
+      if (!voices.length || !lines.length || typeof SpeechSynthesisUtterance !== 'function') return false;
+      const speakers = [...new Set(lines.map(line => line.speaker))];
+      const playback = { remaining: lines.length };
+      active = playback;
+      for (const line of lines) {
+        if (active !== playback) break;
+        const voice = voices[speakers.indexOf(line.speaker) % voices.length];
+        const utterance = new SpeechSynthesisUtterance(line.text);
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+        utterance.rate = 0.88;
+        utterance.onend = () => {
+          if (active === playback && --playback.remaining === 0) active = undefined;
+        };
+        utterance.onerror = event => {
+          if (active !== playback) return;
+          stop();
+          if (!['canceled', 'interrupted'].includes(event.error)) onError();
+        };
+        // 全ての行を同じタップ処理でキューへ入れる。
+        window.speechSynthesis.speak(utterance);
+      }
       return true;
     } catch {
-      activeUtterance = undefined;
+      stop();
       return false;
     }
   }
 
-  return Object.freeze({ speak, stop });
+  function speak(text, onError) {
+    return speakSequence([{ text }], onError);
+  }
+
+  return Object.freeze({ speak, speakSequence, stop });
 })();

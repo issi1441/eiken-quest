@@ -1,0 +1,220 @@
+[
+  {
+    "id": "rp01",
+    "grade": "3",
+    "type": "notice",
+    "title": "School Library Book Fair",
+    "passage": "Saturday, December 12, 10:00 a.m. to 3:00 p.m.\nPlace: Green School Library\nAll books are 100 yen each. Please bring your own bag.\nStudents who want to help should come at 9:30 a.m.\nThe money will be used to buy books for children in the hospital.",
+    "translation": "12月12日（土）午前10時〜午後3時。場所はグリーン学校図書館。本は全て1冊100円。自分の袋を持参。手伝う生徒は午前9時30分に集合。売上は病院の子供たちの本を買うために使われます。",
+    "questions": [
+      {
+        "id": "r001",
+        "question": "When should students who want to help come?",
+        "choices": [
+          "At 9:30 a.m.",
+          "At 10:00 a.m.",
+          "At noon.",
+          "At 3:00 p.m."
+        ],
+        "correctAnswer": "At 9:30 a.m.",
+        "explanation": "手伝う生徒は9時30分に来る。"
+      },
+      {
+        "id": "r002",
+        "question": "What will the money be used for?",
+        "choices": [
+          "Buying books for children in the hospital.",
+          "Building a new library.",
+          "Buying bags for students.",
+          "Paying for a school trip."
+        ],
+        "correctAnswer": "Buying books for children in the hospital.",
+        "explanation": "最後の文で売上の用途を説明している。"
+      }
+    ]
+  },
+  {
+    "id": "rp02",
+    "grade": "3",
+    "type": "email",
+    "title": "A Weekend Visit",
+    "passage": "From: Amy\nTo: Rina\nHi Rina,\nThanks for inviting me to your house this Saturday. My train will arrive at Central Station at 10:15 a.m. My brother will come with me. He likes animals, so I hope we can visit the zoo in the afternoon. I can bring some sandwiches for lunch. If it rains, we can play games at your house instead.\nSee you soon,\nAmy",
+    "translation": "エイミーからリナへ。土曜に家に招待してくれてありがとう。電車は午前10時15分に中央駅へ着きます。兄（または弟）も一緒に行きます。動物が好きなので、午後は動物園に行けるといいです。昼食にサンドイッチを持って行けます。雨なら代わりに家でゲームをしましょう。またね。エイミーより。",
+    "questions": [
+      {
+        "id": "r003",
+        "question": "Who will come with Amy?",
+        "choices": [
+          "Her brother.",
+          "Her mother.",
+          "Her teacher.",
+          "Her cousin."
+        ],
+        "correctAnswer": "Her brother.",
+        "explanation": "自分の兄か弟が一緒に来ると My brother will come with me. で伝えています。"
+      },
+      {
+        "id": "r004",
+        "question": "What does Amy hope to do in the afternoon?",
+        "choices": [
+          "Visit the zoo.",
+          "Go to the library.",
+          "Buy sandwiches.",
+          "Take a train home."
+        ],
+        "correctAnswer": "Visit the zoo.",
+        "explanation": "午後の希望は動物園。"
+      },
+      {
+        "id": "r005",
+        "question": "What will they do if it rains?",
+        "choices": [
+          "Play games at Rina's house.",
+          "Go swimming.",
+          "Visit a museum.",
+          "Stay at the station."
+        ],
+        "correctAnswer": "Play games at Rina's house.",
+        "explanation": "if it rains の後の代替案を確認する。"
+      }
+    ]
+  },
+  {
+    "id": "rp03",
+    "grade": "3",
+    "type": "story",
+    "title": "A Small Garden",
+    "passage": "Last spring, Daniel's class started a garden behind their school. Their teacher gave them some tomato plants and showed them how to grow them. Daniel had never grown vegetables before, so he was worried at first. He and his friends made a schedule to water the plants. Each student had one day a week to help.\nOne day in July, the students found many red tomatoes. They were very happy. They gave some of the tomatoes to the school kitchen, and the cook made soup for lunch. Daniel thought the soup was especially delicious because his class had grown the tomatoes. Now he wants to grow vegetables at home, too.",
+    "translation": "昨春、ダニエルのクラスは学校の裏に菜園を作りました。先生はトマトの苗を渡し、育て方を教えました。ダニエルは野菜を育てたことがなく、初めは心配でした。友達と水やりの予定表を作り、生徒は週に1日ずつ担当しました。7月のある日、多くの赤いトマトを見つけました。生徒たちは喜び、トマトの一部を給食室へ渡し、調理員が昼食にスープを作りました。自分たちで育てたトマトだったので、ダニエルは特においしいと感じました。今は家でも野菜を育てたいと思っています。",
+    "questions": [
+      {
+        "id": "r006",
+        "question": "Where was the garden?",
+        "choices": [
+          "Behind the school.",
+          "In front of Daniel's house.",
+          "Next to the station.",
+          "Inside the classroom."
+        ],
+        "correctAnswer": "Behind the school.",
+        "explanation": "第1文の behind their school が根拠。"
+      },
+      {
+        "id": "r007",
+        "question": "Why was Daniel worried at first?",
+        "choices": [
+          "He had never grown vegetables before.",
+          "He did not like tomatoes.",
+          "He had lost his schedule.",
+          "He did not have any friends."
+        ],
+        "correctAnswer": "He had never grown vegetables before.",
+        "explanation": "初めて野菜を育てるため心配だった。"
+      },
+      {
+        "id": "r008",
+        "question": "How often did each student help water the plants?",
+        "choices": [
+          "One day a week.",
+          "Every morning.",
+          "Twice a month.",
+          "Only in July."
+        ],
+        "correctAnswer": "One day a week.",
+        "explanation": "Each student had one day a week が根拠。"
+      },
+      {
+        "id": "r009",
+        "question": "What did the cook make?",
+        "choices": [
+          "Tomato soup.",
+          "A salad.",
+          "Tomato juice.",
+          "A sandwich."
+        ],
+        "correctAnswer": "Tomato soup.",
+        "explanation": "調理員がスープを作った。"
+      },
+      {
+        "id": "r010",
+        "question": "What does Daniel want to do now?",
+        "choices": [
+          "Grow vegetables at home.",
+          "Become a cook.",
+          "Grow fruit at school.",
+          "Visit a farm in Canada."
+        ],
+        "correctAnswer": "Grow vegetables at home.",
+        "explanation": "最終文の希望を読み取る。"
+      }
+    ]
+  },
+  {
+    "id": "rp04",
+    "grade": "3",
+    "type": "notice",
+    "title": "Saturday Sports Day",
+    "passage": "River Sports Club\nSaturday, January 9\nTennis: 9:00–10:00 a.m.\nBasketball: 10:30–11:30 a.m.\nAll activities are free. Please wear sports shoes. If it rains, tennis will be canceled, but basketball will take place in the gym.",
+    "translation": "リバースポーツクラブ、1月9日（土）。テニスは午前9時から10時、バスケは10時30分から11時30分。全活動無料。運動靴を着用。雨の場合テニスは中止、バスケは体育館で実施。",
+    "questions": [
+      {
+        "id": "r011",
+        "question": "What time does basketball start?",
+        "choices": [
+          "At 10:30 a.m.",
+          "At 9:00 a.m.",
+          "At 10:00 a.m.",
+          "At 11:30 a.m."
+        ],
+        "correctAnswer": "At 10:30 a.m.",
+        "explanation": "バスケの開始時刻を確認する。"
+      },
+      {
+        "id": "r012",
+        "question": "What will happen if it rains?",
+        "choices": [
+          "Basketball will take place in the gym.",
+          "Both activities will be canceled.",
+          "Tennis will take place in the gym.",
+          "Students must pay to play."
+        ],
+        "correctAnswer": "Basketball will take place in the gym.",
+        "explanation": "雨でもバスケは体育館で実施。"
+      }
+    ]
+  },
+  {
+    "id": "rp05",
+    "grade": "3",
+    "type": "story",
+    "title": "A New Friend",
+    "passage": "A new student named Lily came to Haru's class in September. Lily was from Australia and could not speak much Japanese. Haru wanted to talk with her, but he was afraid of making mistakes in English. One day, Lily saw Haru reading a book about dogs. She told him that she had a dog in Australia. They started talking about animals. Haru found that he could communicate by using simple English and pictures. Since then, they have enjoyed talking during lunch.",
+    "translation": "9月にリリーという転校生がハルのクラスに来ました。リリーはオーストラリア出身で日本語をあまり話せません。ハルは話したかったものの、英語で間違えるのが怖かったです。ある日リリーはハルが犬の本を読んでいるのを見て、オーストラリアで犬を飼っていたと話しました。二人は動物について話し始めました。ハルは簡単な英語と絵で意思疎通できると気づきました。それ以来昼食時に話すことを楽しんでいます。",
+    "questions": [
+      {
+        "id": "r013",
+        "question": "Why was Haru afraid to talk with Lily at first?",
+        "choices": [
+          "He was afraid of making mistakes in English.",
+          "He did not like animals.",
+          "He had no books.",
+          "He could not hear her."
+        ],
+        "correctAnswer": "He was afraid of making mistakes in English.",
+        "explanation": "英語で間違えることを恐れていた。"
+      },
+      {
+        "id": "r014",
+        "question": "What helped Haru communicate with Lily?",
+        "choices": [
+          "Simple English and pictures.",
+          "A long Japanese letter.",
+          "A new computer game.",
+          "A train map."
+        ],
+        "correctAnswer": "Simple English and pictures.",
+        "explanation": "簡単な英語と絵で意思疎通できた。"
+      }
+    ]
+  }
+]

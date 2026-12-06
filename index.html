@@ -32,15 +32,17 @@
       <div class="hero panel">
         <div class="hero-copy">
           <p class="eyebrow">英検3級対策</p>
-          <h1 id="home-title" tabindex="-1">単語バトル</h1>
-          <p class="intro">英単語と熟語の意味を当てて、モンスターに挑戦しよう。</p>
+          <h1 id="home-title" tabindex="-1">学習ゲーム</h1>
           <div class="home-actions">
             <button id="start" class="button primary" type="button" disabled>
-              <span aria-hidden="true">▶</span> 10問に挑戦
+              <span aria-hidden="true">▶</span> 単語バトル
             </button>
             <button id="grammar-start" class="button secondary" type="button" disabled>
               <span aria-hidden="true">◇</span> 文法パズル
             </button>
+            <button id="listening-start" class="button secondary" type="button" disabled><span aria-hidden="true">♫</span> リスニングバトル</button>
+            <button id="quest-open" class="button secondary" type="button" disabled><span aria-hidden="true">▤</span> 英文クエスト</button>
+            <button id="boss-start" class="button secondary" type="button" disabled><span aria-hidden="true">◆</span> ボスバトル</button>
           </div>
           <p class="small" id="home-status" role="status">教材を読み込み中…</p>
         </div>
@@ -74,9 +76,15 @@
             <div><span id="battle-mode" hidden>文法パズル</span><span id="question-number"></span></div>
             <button class="button secondary" type="button" id="leave"><span aria-hidden="true">←</span> ホーム</button>
           </div>
+          <div class="reading-layout">
+            <article id="passage" class="passage" lang="en" hidden>
+              <h2 id="passage-title"></h2>
+              <p id="passage-text" class="preserve-lines"></p>
+            </article>
+            <div>
           <div class="word-row">
             <h1 id="question" tabindex="-1" lang="en"></h1>
-            <button class="button secondary" type="button" id="audio-word"><span aria-hidden="true">♫</span> 単語を聞く</button>
+            <button class="button secondary" type="button" id="audio-word"><span aria-hidden="true">♫</span> <span id="audio-word-label">単語を聞く</span></button>
           </div>
           <p class="prompt" id="prompt">日本語の意味を選ぼう。</p>
           <div id="choices" class="choices"></div>
@@ -84,11 +92,13 @@
             <h2 id="feedback-title" tabindex="-1"></h2>
             <p id="answer-label"></p>
             <p id="explanation"></p>
-            <p id="example" lang="en" class="example"></p>
+            <p id="example" lang="en" class="example preserve-lines"></p>
             <p id="example-translation"></p>
             <div class="feedback-actions">
               <button class="button secondary" type="button" id="audio-example"><span aria-hidden="true">♫</span> <span id="audio-example-label">例文を聞く</span></button>
               <button class="button primary" type="button" id="next"></button>
+            </div>
+          </div>
             </div>
           </div>
         </div>
@@ -103,8 +113,16 @@
         <div><dt>獲得 XP</dt><dd id="result-xp"></dd></div>
         <div><dt>最大コンボ</dt><dd id="result-combo"></dd></div>
       </dl>
+      <div id="result-breakdown" class="review-group" hidden>
+        <h2>分野別正答率</h2>
+        <ul id="result-fields" class="record-modes"></ul>
+        <p id="result-weak"></p>
+        <p class="small">総合練習の結果です。英検公式の合否判定は行いません。</p>
+      </div>
+      <div id="reading-results" class="review-group" hidden></div>
       <div class="home-actions">
         <button class="button primary" id="restart" type="button"><span aria-hidden="true">▶</span> もう10問</button>
+        <button class="button secondary" id="results-quest" type="button" hidden>← 英文クエスト</button>
         <button class="button secondary" type="button" data-home><span aria-hidden="true">←</span> ホーム</button>
       </div>
     </section>
@@ -123,8 +141,65 @@
         <ul id="review-grammar-list" class="review-list"></ul>
         <button class="button primary" id="review-grammar-start" type="button"><span aria-hidden="true">▶</span> 文法を復習</button>
       </section>
+      <section id="review-listening" class="review-group" aria-labelledby="review-listening-title" hidden>
+        <h2 id="review-listening-title">リスニング</h2>
+        <ul id="review-listening-list" class="review-list"></ul>
+        <button class="button primary" id="review-listening-start" type="button"><span aria-hidden="true">▶</span> リスニングを復習</button>
+      </section>
+      <section id="review-reading" class="review-group" aria-labelledby="review-reading-title" hidden>
+        <h2 id="review-reading-title">長文読解</h2>
+        <ul id="review-reading-list" class="review-list"></ul>
+        <div id="review-passages" class="home-actions"></div>
+      </section>
       <div class="home-actions">
         <button class="button secondary" type="button" data-home><span aria-hidden="true">←</span> ホーム</button>
+      </div>
+    </section>
+
+    <section id="quest" class="panel detail" aria-labelledby="quest-title" hidden>
+      <h1 id="quest-title" tabindex="-1">英文クエスト</h1>
+      <div class="quest-grid">
+        <section aria-labelledby="quest-reading-title">
+          <h2 id="quest-reading-title">長文読解</h2>
+          <div id="quest-passages" class="quest-buttons"></div>
+        </section>
+        <section aria-labelledby="quest-email-title">
+          <h2 id="quest-email-title">Eメール返信</h2>
+          <p class="small">15〜25語が目安</p>
+          <div id="quest-email" class="quest-buttons"></div>
+        </section>
+        <section aria-labelledby="quest-opinion-title">
+          <h2 id="quest-opinion-title">意見英作文</h2>
+          <p class="small">25〜35語が目安</p>
+          <div id="quest-opinion" class="quest-buttons"></div>
+        </section>
+      </div>
+      <div class="home-actions">
+        <button class="button secondary" type="button" data-home><span aria-hidden="true">←</span> ホーム</button>
+      </div>
+    </section>
+
+    <section id="writing" class="panel detail" aria-labelledby="writing-title" hidden>
+      <h1 id="writing-title" tabindex="-1"></h1>
+      <p id="writing-prompt" lang="en" class="passage preserve-lines"></p>
+      <h2 class="review-group" id="writing-check-title">書くポイント</h2>
+      <ol id="writing-checks" class="record-modes"></ol>
+      <label for="writing-answer">自分の英文</label>
+      <textarea id="writing-answer" lang="en" rows="6" maxlength="3000" aria-describedby="writing-count"></textarea>
+      <p id="writing-count"></p>
+      <div class="home-actions">
+        <button class="button primary" type="button" id="writing-done">入力完了・解答例を見る</button>
+        <button class="button secondary" type="button" id="writing-copy">添削依頼用テキストをコピー</button>
+        <button class="button secondary" type="button" id="writing-back">← 英文クエスト</button>
+      </div>
+      <div id="writing-sample" class="feedback" hidden>
+        <h2>解答例</h2>
+        <p id="writing-sample-text" lang="en"></p>
+        <p class="small">添削が必要なときは、保護者の方がコピーした文をChatGPTに貼り付けてください。</p>
+      </div>
+      <div id="writing-copy-fallback" class="feedback" hidden>
+        <label for="writing-copy-text">コピー用テキスト</label>
+        <textarea id="writing-copy-text" rows="6" readonly></textarea>
       </div>
     </section>
 
@@ -135,6 +210,8 @@
       <ul class="record-modes">
         <li id="record-vocabulary"></li>
         <li id="record-grammar"></li>
+        <li id="record-listening"></li>
+        <li id="record-reading"></li>
       </ul>
       <div class="home-actions">
         <button class="button secondary" type="button" id="export"><span aria-hidden="true">↓</span> JSONを保存</button>
