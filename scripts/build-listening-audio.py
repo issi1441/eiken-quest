@@ -38,25 +38,36 @@ def encode(path, clips, gap=GAP):
            "-b:a", "96k", str(path), audio=pcm)
 
 
-def main(final=False):
+def main(final=False, only_missing=False, mock=None):
     data = ROOT / "data"
-    questions = (json.loads((data / "final-exam.json").read_text())["listening"] if final
-                 else json.loads((data / "listening.json").read_text()))
+    fixed = final or bool(mock)
+    if fixed:
+        exam = "final-exam" if final else mock
+        questions = json.loads((data / f"{exam}.json").read_text())["listening"]
+    else:
+        questions = json.loads((data / "listening.json").read_text())
     OUTPUT.mkdir(exist_ok=True)
     file_paths = []
     with tempfile.TemporaryDirectory(prefix="eiken-audio-") as temp:
         textfile = pathlib.Path(temp) / "line.txt"
         for item in questions:
+            if item["part"] == 1 and not fixed:
+                orders = list(itertools.permutations(range(3)))
+                names = [f"{item['id']}-{''.join(map(str, order))}.mp3" for order in orders]
+            else:
+                names = [f"{item['id']}.mp3"]
+            file_paths.extend(f"./audio/{name}" for name in names)
+            if only_missing and all((OUTPUT / name).is_file() for name in names):
+                continue
             speakers = list(dict.fromkeys(line["speaker"] for line in item["script"]))
             voices = dict(zip(speakers, itertools.cycle((DEFAULT_VOICE, PARTNER_VOICE))))
             lines = [synthesize(voices[line["speaker"]], line["text"], textfile)
                      for line in item["script"]]
-            if final and item["part"] == 1:
+            if fixed and item["part"] == 1:
                 path = OUTPUT / f"{item['id']}.mp3"
                 options = [synthesize(DEFAULT_VOICE, f"{number}. {choice}", textfile)
                            for number, choice in zip(("One", "Two", "Three"), item["choices"])]
-                encode(path, lines + options)
-                file_paths.append(f"./audio/{path.name}")
+                encode(path, lines + options, gap=DIALOGUE_GAP if len(lines) > 1 else GAP)
             elif item["part"] == 1:
                 numbered_choices = [
                     [
@@ -65,19 +76,22 @@ def main(final=False):
                     ]
                     for number in ("One", "Two", "Three")
                 ]
-                for order in itertools.permutations(range(3)):
+                for order in orders:
                     path = OUTPUT / f"{item['id']}-{''.join(str(slot) for slot in order)}.mp3"
                     encode(path, lines + [numbered_choices[index][slot] for index, slot in enumerate(order)])
-                    file_paths.append(f"./audio/{path.name}")
             else:
                 path = OUTPUT / f"{item['id']}.mp3"
                 encode(path, [*lines, synthesize(DEFAULT_VOICE, item["question"], textfile)],
                        gap=DIALOGUE_GAP if item["part"] == 2 else GAP)
-                file_paths.append(f"./audio/{path.name}")
-    (data / ("final-audio.json" if final else "listening-audio.json")).write_text(json.dumps(file_paths, indent=2) + "\n")
+    index = "final-audio" if final else f"{mock}-audio" if mock else "listening-audio"
+    (data / f"{index}.json").write_text(json.dumps(file_paths, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--final", action="store_true")
-    main(parser.parse_args().final)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--final", action="store_true")
+    group.add_argument("--mock", choices=["mock01"])
+    parser.add_argument("--only-missing", action="store_true")
+    args = parser.parse_args()
+    main(args.final, args.only_missing, args.mock)

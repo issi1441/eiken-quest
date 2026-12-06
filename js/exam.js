@@ -5,16 +5,18 @@ const Exam = (() => {
   const SLOT_MS = 50_000;
 
   function selectPassages(bank) {
-    const variants = [];
-    for (let bits = 1; bits < 2 ** bank.length; bits++) {
-      const chosen = bank.filter((_, i) => Boolean(bits & 2 ** i));
-      if (chosen.reduce((sum, p) => sum + p.questions.length, 0) === 10) variants.push(chosen);
+    const byCount = new Map([[0, []]]);
+    for (const passage of Game.shuffle(bank, Math.random)) {
+      for (const [count, chosen] of [...byCount.entries()]) {
+        const total = count + passage.questions.length;
+        if (total <= 10 && !byCount.has(total)) byCount.set(total, [...chosen, passage]);
+      }
+      if (byCount.has(10)) return byCount.get(10);
     }
-    if (!variants.length) throw new Error('読解10問を本文単位で構成できません。');
-    return Game.shuffle(variants, Math.random)[0];
+    throw new Error('読解10問を本文単位で構成できません。');
   }
 
-  function validateFinal(data) {
+  function validateForm(data, prefix) {
     Game.validateQuestions(data.contextual, 'contextual', 15);
     Game.validateQuestions(data.conversation, 'conversation', 5);
     Game.validateReading(data.reading);
@@ -22,19 +24,22 @@ const Exam = (() => {
     Game.validateQuestions(data.listening, 'listening', 30);
     const all = [...data.contextual, ...data.conversation, ...data.reading,
       ...data.reading.flatMap(passage => passage.questions), ...data.writing, ...data.listening];
-    if (new Set(all.map(q => q.id)).size !== all.length || all.some(q => !q.id.startsWith('final-')) ||
+    if (new Set(all.map(q => q.id)).size !== all.length || all.some(q => !q.id.startsWith(prefix + '-')) ||
       data.contextual.length !== 15 || data.conversation.length !== 5 || data.writing.length !== 2 ||
       data.reading.reduce((sum, p) => sum + p.questions.length, 0) !== 10 ||
       [1, 2, 3].some(part => data.listening.filter(q => q.part === part).length !== 10) ||
       ['email', 'opinion'].some(type => data.writing.filter(q => q.type === type).length !== 1)) {
-      throw new Error('最終試練の教材構成に誤りがあります。');
+      throw new Error('専用試験の教材構成に誤りがあります。');
     }
     return data;
   }
 
-  function create(data, final = false, now = Date.now()) {
-    const pick = (list, n) => final ? list.slice(0, n) : Game.shuffle(list, Math.random).slice(0, n);
-    const reading = final ? data.reading : selectPassages(data.reading);
+  const validateFinal = data => validateForm(data, 'final');
+
+  function create(data, final = false, now = Date.now(), mock = false) {
+    const fixed = final || mock;
+    const pick = (list, n) => fixed ? list.slice(0, n) : Game.shuffle(list, Math.random).slice(0, n);
+    const reading = fixed ? data.reading : selectPassages(data.reading);
     const written = [
       ...pick(data.contextual, 15), ...pick(data.conversation, 5),
       ...reading.flatMap(p => p.questions.map(q => ({ ...q, passage: p }))),
@@ -42,7 +47,7 @@ const Exam = (() => {
     ];
     const listening = [1, 2, 3].flatMap(part => pick(data.listening.filter(q => q.part === part), 10));
     if (written.length !== 32 || listening.length !== 30) throw new Error('試験教材の件数に誤りがあります。');
-    return { written, listening, final, phase: 'written', index: 0, answers: {}, checks: {},
+    return { written, listening, final, mock, phase: 'written', index: 0, answers: {}, checks: {},
       deadline: now + WRITTEN_MS, inTime: true };
   }
 
@@ -59,7 +64,7 @@ const Exam = (() => {
       writing: essays.every(e => e.valid), essays, inTime: session.inTime };
   }
 
-  function mount({ button, onDone, onLeave, sound }) {
+  function mount({ button, confirmAction, onDone, onLeave, onCheckpoint, sound }) {
     const el = id => document.getElementById(id);
     let session;
     let ticker;
@@ -72,13 +77,38 @@ const Exam = (() => {
       AudioGuide.stop();
     }
 
-    function start(data, final) {
-      session = create(data, final);
-      el('exam-title').textContent = final ? '最終試練' : '本番形式練習テスト';
+    function checkpoint() {
+      if (!session.final || session.phase === 'finished') return;
+      const { phase, index, answers, checks, deadline, inTime } = session;
+      onCheckpoint({ phase, index, answers, checks, deadline, inTime, heard });
+    }
+
+    function start(data, final, previous, mock = false) {
+      session = create(data, final, Date.now(), mock);
+      heard = 0;
+      played = false;
+      if (previous) {
+        Object.assign(session, previous);
+        heard = previous.heard;
+      }
+      el('exam-title').textContent = final ? '隠し試練' : mock ? '模擬試験 第1回' : '本番形式練習テスト';
       el('exam-title').focus();
-      render();
       clearInterval(ticker);
       ticker = setInterval(tick, 250);
+      skipExpiredListening();
+      if (session.phase === 'listening') played = heard >= (session.listening[session.index].part === 1 ? 1 : 2);
+      render();
+      if (session.phase === 'listening') play();
+      if (session.phase !== 'finished') checkpoint();
+    }
+
+    function skipExpiredListening() {
+      if (session.phase !== 'listening') return;
+      while (session.index < 29 && session.deadline <= Date.now()) {
+        session.index++;
+        session.deadline += SLOT_MS;
+        heard = 0;
+      }
     }
 
     function tick() {
@@ -102,6 +132,7 @@ const Exam = (() => {
       session.phase = 'ready';
       session.index = 0;
       render();
+      checkpoint();
     }
 
     function nextListening(startTime) {
@@ -111,8 +142,9 @@ const Exam = (() => {
       session.deadline = startTime + SLOT_MS;
       heard = 0;
       played = false;
+      skipExpiredListening();
       render();
-      play();
+      if (session.phase === 'listening') { checkpoint(); play(); }
     }
 
     function play() {
@@ -128,6 +160,7 @@ const Exam = (() => {
       };
       const ended = () => {
         heard++;
+        checkpoint();
         if (heard < (q.part === 1 ? 1 : 2)) {
           repeat = setTimeout(() => {
             if (session.phase === 'listening' && session.index === current) {
@@ -175,6 +208,17 @@ const Exam = (() => {
         passage.textContent = `${q.passage.title}\n\n${q.passage.passage}`;
         area.append(passage);
       }
+      if (listening && q.scene) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const picture = document.createElementNS(ns, 'svg');
+        const frame = document.createElementNS(ns, 'use');
+        picture.classList.add('exam-scene');
+        picture.setAttribute('role', 'img');
+        picture.setAttribute('aria-label', '会話の場面を示すイラスト');
+        frame.setAttribute('href', `./icons/mock-scenes.svg#${q.scene}`);
+        picture.append(frame);
+        area.append(picture);
+      }
       const prompt = document.createElement('p');
       prompt.className = 'passage-text';
       prompt.textContent = listening && q.part === 1 ? '音声を聞き、番号を選んでください。' : q.prompt || q.question;
@@ -194,6 +238,7 @@ const Exam = (() => {
           session.answers[q.id] = text.value;
           el('exam-nav').children[index].textContent = `${index + 1}${text.value.trim() ? ' ✓' : ''}`;
           countWords();
+          checkpoint();
         });
         area.append(words);
         q.checkpoints.forEach((description, i) => {
@@ -201,7 +246,7 @@ const Exam = (() => {
           const box = document.createElement('input');
           box.type = 'checkbox';
           box.checked = Boolean(session.checks[q.id]?.[i]);
-          box.addEventListener('change', () => { (session.checks[q.id] ||= {})[i] = box.checked; });
+          box.addEventListener('change', () => { (session.checks[q.id] ||= {})[i] = box.checked; checkpoint(); });
           label.className = 'exam-check';
           label.append(box, description);
           area.append(label);
@@ -215,6 +260,7 @@ const Exam = (() => {
             session.answers[q.id] = choice;
             if (written) el('exam-nav').children[index].textContent = `${index + 1} ✓`;
             for (const node of choices.children) node.setAttribute('aria-pressed', node === option);
+            checkpoint();
           }, hidden ? 'ja' : 'en');
           option.classList.add('choice');
           option.setAttribute('aria-pressed', session.answers[q.id] === choice);
@@ -230,6 +276,7 @@ const Exam = (() => {
       if (session.phase !== 'written') return;
       session.index = index;
       render();
+      checkpoint();
     }
 
     function finish() {
@@ -238,26 +285,29 @@ const Exam = (() => {
       clearInterval(ticker);
       session.phase = 'finished';
       const result = grade(session);
-      onDone(result, session.final);
+      onDone(result, session.final, session.mock);
     }
 
     el('exam-prev').onclick = () => move(session.index - 1);
     el('exam-next').onclick = () => move(session.index + 1);
     el('exam-audio').onclick = play;
-    el('exam-action').onclick = () => {
-      if (session.phase === 'written' && window.confirm('筆記を確定しますか？ 未解答は不正解扱いになり、筆記には戻れません。')) {
+    el('exam-action').onclick = async () => {
+      if (session.phase === 'written' && await confirmAction('筆記を確定しますか？ 未解答は不正解扱いになり、筆記には戻れません。') && session.phase === 'written') {
         if (Date.now() >= session.deadline) session.inTime = false;
         advanceToListening();
       }
       else if (session.phase === 'ready') nextListening(Date.now());
       else if (session.phase === 'listening' && session.index === 29 &&
-        window.confirm('試験を提出しますか？ 未解答は不正解扱いです。')) {
+        await confirmAction('試験を提出しますか？ 未解答は不正解扱いです。')) {
         if (Date.now() >= session.deadline) session.inTime = false;
         finish();
       }
     };
-    el('exam-leave').onclick = () => {
-      if (!window.confirm('試験を中断しますか？ この回の解答は保存されません。')) return;
+    el('exam-leave').onclick = async () => {
+      if (!await confirmAction(session.final
+        ? 'ホームに戻りますか？ 続きから再開できます。試験時間は中断中も進みます。'
+        : '試験を中断しますか？ この回の解答は保存されません。') || session.phase === 'finished') return;
+      checkpoint();
       clearInterval(ticker);
       clearAudio();
       onLeave();
@@ -274,5 +324,5 @@ const Exam = (() => {
     } };
   }
 
-  return Object.freeze({ create, grade, mount, validateFinal });
+  return Object.freeze({ create, grade, mount, validateFinal, validateForm });
 })();

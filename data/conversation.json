@@ -318,5 +318,165 @@
     "correctAnswer": "Could you tell me how to get to the library?",
     "translation": "A: 図書館への行き方を教えていただけますか。 B: はい。次の角を右に曲がってください。",
     "explanation": "道案内を求める表現。"
+  },
+  {
+    "id": "c021",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: We have an hour before the movie.\nB: (　) There's a bakery across the street.",
+    "choices": [
+      "Let's get a snack.",
+      "Please close your book.",
+      "It starts at nine.",
+      "I don't have a sister."
+    ],
+    "correctAnswer": "Let's get a snack.",
+    "translation": "A: 映画まで1時間あるね。 B: おやつを買おう。通りの向かいにパン屋があるよ。",
+    "explanation": "空き時間の過ごし方を提案し、パン屋の情報が続く。"
+  },
+  {
+    "id": "c022",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: How can I get to the science room?\nB: (　) It's the second door on your left.",
+    "choices": [
+      "Go up these stairs.",
+      "Put it in the box.",
+      "Write your name here.",
+      "Ask her about the weather."
+    ],
+    "correctAnswer": "Go up these stairs.",
+    "translation": "A: 理科室へはどう行けばいいですか。 B: この階段を上ってください。左側の2つ目のドアです。",
+    "explanation": "部屋への道順を伝える文。"
+  },
+  {
+    "id": "c023",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: Why are you carrying an empty bottle?\nB: (　) There's a water fountain in the park.",
+    "choices": [
+      "I want to fill it with water.",
+      "It cost three dollars.",
+      "He gave it to me last week.",
+      "It is made of plastic."
+    ],
+    "correctAnswer": "I want to fill it with water.",
+    "translation": "A: どうして空のボトルを持っているの？ B: 水を入れたいんだ。公園に給水機があるよ。",
+    "explanation": "後の給水機の情報につながる、持ってきた目的を答える。"
+  },
+  {
+    "id": "c024",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: These shoes are a little tight. (　)\nB: Sure. Here's the next size up.",
+    "choices": [
+      "May I try a larger pair?",
+      "How do I get to the station?",
+      "What color is your bike?",
+      "Do you need a smaller bag?"
+    ],
+    "correctAnswer": "May I try a larger pair?",
+    "translation": "A: この靴は少しきついです。もう少し大きいものを試せますか。 B: もちろん。こちらがひとつ上のサイズです。",
+    "explanation": "next size up は「ひとつ上のサイズ」なので、より大きい靴を頼む。"
+  },
+  {
+    "id": "c025",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: Will you be home at six?\nB: (　) Our basketball practice ends at seven.",
+    "choices": [
+      "No, I'll still be at school.",
+      "Yes, I had dinner then.",
+      "Of course, I work here.",
+      "No, I don't like trains."
+    ],
+    "correctAnswer": "No, I'll still be at school.",
+    "translation": "A: 6時には家にいる？ B: ううん、まだ学校にいるよ。バスケの練習が7時まであるんだ。",
+    "explanation": "6時には練習中なので、まだ学校にいると答える。"
+  },
+  {
+    "id": "c026",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: How many guests are coming?\nB: (　) Please put two more plates on the table.",
+    "choices": [
+      "Six. We only have four plates here.",
+      "At six, after the concert.",
+      "Yes, we have a big table.",
+      "Two plates are in the sink."
+    ],
+    "correctAnswer": "Six. We only have four plates here.",
+    "translation": "A: お客さんは何人来るの？ B: 6人。お皿がここに4枚しかないから、テーブルにあと2枚置いて。",
+    "explanation": "How many に人数で答え、必要なお皿の枚数とも一致する。"
+  },
+  {
+    "id": "c027",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: Can I leave my bag here?\nB: (　) It costs one hundred yen.",
+    "choices": [
+      "Yes, you can use a locker.",
+      "No, I haven't seen your bag.",
+      "Yes, we open at noon.",
+      "No, the train is late."
+    ],
+    "correctAnswer": "Yes, you can use a locker.",
+    "translation": "A: ここにかばんを置いてもいいですか。 B: はい、ロッカーを使えます。100円です。",
+    "explanation": "料金がかかる預け場所を案内する。"
+  },
+  {
+    "id": "c028",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: (　)\nB: At the sports center near the river. I go there every Tuesday.",
+    "choices": [
+      "Where do you practice table tennis?",
+      "Who bought this racket?",
+      "How often does the river flood?",
+      "When does the sports center close?"
+    ],
+    "correctAnswer": "Where do you practice table tennis?",
+    "translation": "A: どこで卓球を練習するの？ B: 川の近くのスポーツセンターで。毎週火曜日に行くよ。",
+    "explanation": "返答が練習場所を示すので Where の質問を選ぶ。"
+  },
+  {
+    "id": "c029",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: I can't find the scarf my grandmother made me.\nB: (　) We can ask at the school office.",
+    "choices": [
+      "Let's look for it together.",
+      "Please make me a sandwich.",
+      "I'll bring two for lunch.",
+      "I'm glad you liked it."
+    ],
+    "correctAnswer": "Let's look for it together.",
+    "translation": "A: おばあちゃんが編んでくれたマフラーが見つからないんだ。 B: 一緒に探そう。学校の事務室で聞いてみられるよ。",
+    "explanation": "失くした物を一緒に探す提案が後の発言とつながる。"
+  },
+  {
+    "id": "c030",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "question": "A: How often do you clean the fish tank?\nB: (　) I usually do it on Sunday morning.",
+    "choices": [
+      "Once a week.",
+      "For a whole day.",
+      "About a year ago.",
+      "With a small brush."
+    ],
+    "correctAnswer": "Once a week.",
+    "translation": "A: 水槽はどのくらいの頻度で掃除するの？ B: 週に1回。たいてい日曜の朝にするよ。",
+    "explanation": "How often は頻度を尋ねる。日曜の朝にする習慣なので「週に1回」。"
   }
 ]

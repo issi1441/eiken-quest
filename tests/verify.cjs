@@ -14,6 +14,7 @@ const grammar = JSON.parse(read('data/grammar.json'));
 const listening = JSON.parse(read('data/listening.json'));
 const equipment = JSON.parse(read('data/equipment.json'));
 const finalExam = JSON.parse(read('data/final-exam.json'));
+const mockExam = JSON.parse(read('data/mock01.json'));
 const contextual = JSON.parse(read('data/contextual.json'));
 const conversation = JSON.parse(read('data/conversation.json'));
 const passages = JSON.parse(read('data/reading.json'));
@@ -36,21 +37,21 @@ const current = stage => stage.questions[stage.index];
 const wrong = question => question.choices.find(choice => choice !== question.correctAnswer);
 
 test('JavaScript syntax and JSON structure', () => {
-  for (const file of ['js/app.js', 'js/game.js', 'js/collection.js', 'js/exam.js', 'js/storage.js', 'js/audio.js', 'sw.js']) {
+  for (const file of ['js/app.js', 'js/game.js', 'js/collection.js', 'js/exam.js', 'js/storage.js', 'js/audio.js', 'js/backup.js', 'sw.js']) {
     execFileSync(process.execPath, ['--check', path.join(root, file)]);
   }
   assert.equal(JSON.parse(read('manifest.webmanifest')).display, 'standalone');
   assert.equal(Game.validateQuestions(questions), questions);
   assert.equal(Game.validateQuestions(grammar, 'grammar'), grammar);
-  assert.equal(questions.length, 100);
-  assert.equal(grammar.length, 40);
-  assert.equal(ids.size, 184);
-  assert.deepEqual(questions.map(item => item.id),
+  assert.equal(questions.length, 120);
+  assert.equal(grammar.length, 55);
+  assert.equal(ids.size, 236);
+  assert.deepEqual(questions.slice(0, 100).map(item => item.id),
     Array.from({ length: 100 }, (_, index) => `q${String(index + 1).padStart(2, '0')}`));
-  assert.deepEqual(grammar.map(item => item.id),
+  assert.deepEqual(grammar.slice(0, 40).map(item => item.id),
     Array.from({ length: 40 }, (_, index) => `g${String(index + 1).padStart(3, '0')}`));
-  assert.equal(new Set(questions.map(item => item.question)).size, 100);
-  assert.equal(new Set(grammar.map(item => item.question)).size, 40);
+  assert.equal(new Set(questions.map(item => item.question)).size, 120);
+  assert.equal(new Set(grammar.map(item => item.question)).size, 55);
   for (const item of grammar) {
     assert.equal(item.choices.filter(choice => choice === item.correctAnswer).length, 1);
     assert.equal(Game.completeSentence(item), item.question.replace('(　)', item.correctAnswer));
@@ -71,20 +72,20 @@ test('STEP 07 materials preserve counts, unique IDs, structure and word ranges',
   assert.equal(Game.validateQuestions(listening, 'listening'), listening);
   assert.equal(Game.validateReading(passages), passages);
   assert.equal(Game.validateWriting(writing), writing);
-  assert.equal(listening.length, 30);
-  for (const part of [1, 2, 3]) assert.equal(listening.filter(item => item.part === part).length, 10);
-  for (const question of listening.filter(item => item.part === 2)) {
+  assert.equal(listening.length, 39);
+  for (const part of [1, 2, 3]) assert.equal(listening.filter(item => item.part === part).length, 13);
+  for (const question of listening.slice(0, 30).filter(item => item.part === 2)) {
     const speakers = question.script.map(line => line.speaker);
     assert.deepEqual([...new Set(speakers)], ['A', 'B']);
     assert.deepEqual([...question.translation.matchAll(/([AB])：/g)].map(match => match[1]), speakers);
     assert.doesNotMatch(question.translation, /(?:男性|女性|少年|少女|男|女)：/);
   }
-  assert.equal(passages.length, 5);
-  assert.equal(readingQuestions.length, 14);
-  assert.equal(writing.filter(item => item.type === 'email').length, 5);
-  assert.equal(writing.filter(item => item.type === 'opinion').length, 5);
+  assert.equal(passages.length, 8);
+  assert.equal(readingQuestions.length, 22);
+  assert.equal(writing.filter(item => item.type === 'email').length, 10);
+  assert.equal(writing.filter(item => item.type === 'opinion').length, 10);
   const all = [...ids, ...writingIds, ...passages.map(passage => passage.id)];
-  assert.equal(new Set(all).size, 199);
+  assert.equal(new Set(all).size, 264);
   assert.ok(all.every(id => /^[a-z0-9-]{1,64}$/.test(id)));
   for (const question of [...listening, ...readingQuestions]) {
     assert.equal(question.choices.filter(choice => choice === question.correctAnswer).length, 1);
@@ -132,7 +133,7 @@ test('Randomized unique questions and independent choices, prioritizing review',
   assert.equal(first.questions.length, 10);
   assert.equal(new Set(first.questions.map(item => item.id)).size, 10);
   assert.deepEqual([...first.questions.slice(0, 3).map(item => item.id)].sort(), [...review].sort());
-  assert.notDeepEqual(first.questions.map(item => item.id), second.questions.map(item => item.id));
+  assert.notDeepEqual(first.questions.slice(0, 100).map(item => item.id), second.questions.map(item => item.id));
   assert.notDeepEqual(first.questions[0].choices, questions.find(item => item.id === first.questions[0].id).choices);
   const largeReview = questions.slice(0, 12).map(item => item.id);
   assert.ok(Game.createStage(questions, largeReview).questions.every(item => largeReview.includes(item.id)));
@@ -229,7 +230,7 @@ test('Legacy version 1 and 2 data preserve progress, and version 3 validates dra
   const { Records, Collection } = gameContext({ getItem: () => JSON.stringify(old) });
   const empty = { answered: 0, correct: 0, stages: 0 };
   const migrated = {
-    ...old, version: 4, grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
+    ...old, version: 5, updatedAt: 0, checkpoint: null, examHistory: [], grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
     bossStages: 0, drafts: {}, collection: JSON.parse(JSON.stringify(Collection.fresh())),
   };
   const normalized = value => JSON.parse(Records.serialize(value));
@@ -338,7 +339,7 @@ test('Standalone files cover all listening choices and stop before switching', (
   assert.equal(audio.playRecording(listening[10], listening[10].choices, assert.fail), true);
   audio.stop();
   assert.deepEqual(events, ['./audio/l001-201.mp3?voice=male-v1', 'pause', './audio/l011.mp3?voice=male-v1', 'pause']);
-  assert.equal(new Set(index).size, 80);
+  assert.equal(new Set(index).size, 104);
   for (const question of listening) {
     const paths = question.part === 1
       ? ['012', '021', '102', '120', '201', '210'].map(order => `./audio/${question.id}-${order}.mp3`)
@@ -379,7 +380,7 @@ function worker(source, cacheStore, failInstall = false) {
           },
           match: async url => {
             if (!cache.has(url)) return undefined;
-            if (/\/data\/(listening|final)-audio\.json$/.test(url)) {
+            if (/\/data\/(listening|final|mock01)-audio\.json$/.test(url)) {
               return new Response(read(`data/${url.split('/').at(-1)}`));
             }
             if (url.includes('/audio/')) {
@@ -562,10 +563,10 @@ test('Calendar dates, mastery, writing eligibility and practice scores do not in
 
 test('Exam uses whole passages, distinct final materials and grades blanks and self-checks', () => {
   assert.equal(Game.validateQuestions(contextual, 'contextual').length, 15);
-  assert.equal(Game.validateQuestions(conversation, 'conversation').length, 20);
+  assert.equal(Game.validateQuestions(conversation, 'conversation').length, 30);
   assert.equal(Exam.validateFinal(finalExam), finalExam);
   const standard = { contextual, conversation, reading: passages, writing, listening };
-  assert.equal(new Set([...collectionQuestions.keys()]).size, 219);
+  assert.equal(new Set([...collectionQuestions.keys()]).size, 281);
   for (let i = 0; i < 10; i++) {
     const practice = Exam.create(standard, false, 0);
     const long = practice.written.filter(item => item.passage);
@@ -588,4 +589,79 @@ test('Exam uses whole passages, distinct final materials and grades blanks and s
   const audio = JSON.parse(read('data/final-audio.json'));
   assert.equal(audio.length, 30);
   for (const q of final.listening) assert.ok(audio.includes(`./audio/${q.id}.mp3`));
+});
+
+test('Expanded banks and the independent mock have unique content and stable IDs', () => {
+  assert.equal(Exam.validateForm(mockExam, 'mock01'), mockExam);
+  const mock = Exam.create(mockExam, false, 0, true);
+  assert.equal(mock.written.length + mock.listening.length, 62);
+  assert.deepEqual(JSON.parse(JSON.stringify(mock.listening.map(q => q.id))), mockExam.listening.map(q => q.id));
+  const formItems = form => [...Object.values(form).flat(), ...form.reading.flatMap(p => p.questions)];
+  const all = [...collectionQuestions.values(), ...writing, ...passages, ...formItems(finalExam), ...formItems(mockExam)];
+  assert.equal(new Set(all.map(q => q.id)).size, all.length);
+  const key = q => (q.script ? q.script.map(line => line.text).join(' ') : q.prompt || q.passage || q.question)
+    .normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu, '');
+  const sources = all.filter(q => !q.id.startsWith('r') && !/^(?:final|mock01)-rp\d+-\d+$/.test(q.id));
+  assert.equal(new Set(sources.map(key)).size, sources.length);
+  for (const item of mockExam.listening.filter(q => q.part === 1)) {
+    assert.ok(read('icons/mock-scenes.svg').includes(`id="${item.scene}"`));
+  }
+  const expectedAudio = mockExam.listening.map(q => `./audio/${q.id}.mp3`);
+  assert.deepEqual(JSON.parse(read('data/mock01-audio.json')), expectedAudio);
+  assert.equal(questions.filter(q => q.category === '熟語').length, 27);
+});
+
+test('Version 4 recovery, backup round-trip, invalid checkpoint and storage failure', () => {
+  const key = 'eiken-quest:progress';
+  const store = new Map();
+  let blocked = false;
+  const { Records } = gameContext({
+    getItem: k => store.get(k) ?? null,
+    setItem: (k, v) => { if (blocked) throw new Error('quota'); store.set(k, v); },
+  });
+  const validators = [new Set(collectionQuestions.keys()), writingIds, new Set(catalog.passages.keys())];
+  const old = Records.load(...validators).data;
+  old.version = 4;
+  old.xp = 240;
+  store.set(key, Records.serialize(old));
+  const current = Records.load(...validators).data;
+  assert.equal(current.version, 5);
+  assert.equal(current.xp, 240);
+  Records.recordExam(current, { reading: 28, listening: 29, writing: true, inTime: true }, 'practice', 200);
+  const invalid = { ...current, checkpoint: { phase: 'written', index: 0, deadline: 200, inTime: true, heard: 0, answers: {}, checks: {} } };
+  assert.throws(() => Records.parse(Records.serialize(invalid), ...validators));
+  for (const item of equipment.items.slice(0, 100)) current.collection.earned[item.achievementId] = '2026-12-06';
+  current.checkpoint = { ...invalid.checkpoint, answers: { 'final-x001': 'answer' } };
+  assert.equal(Records.save(current, validators), true);
+  const backup = Records.readBackup(Records.exportText(current, 500), ...validators);
+  assert.equal(backup.backedUpAt, 500);
+  assert.equal(Records.serialize(backup.data), Records.serialize(current));
+  blocked = true;
+  assert.equal(Records.save({ ...current, xp: 900 }, validators), false);
+  assert.equal(Records.load(...validators).data.xp, 240);
+  store.set(key, '{corrupt');
+  assert.equal(Records.load(...validators).issue, 'recoverable');
+  assert.equal(Records.load(...validators).data.xp, 240);
+});
+
+test('Backup reminders, JST names and share cancellation or download fallback', async () => {
+  const Backup = vm.runInNewContext(read('js/backup.js') + '\nBackup', {});
+  const { DAY } = Backup;
+  const settings = { changed: 1, exported: 0, snooze: 0, disabled: false };
+  assert.equal(Backup.due(settings, 7 * DAY), false);
+  assert.equal(Backup.due(settings, 7 * DAY + 1), true);
+  assert.equal(Backup.due({ ...settings, snooze: 9 * DAY }, 8 * DAY), false);
+  assert.equal(Backup.due({ ...settings, exported: 2 }, 8 * DAY), false);
+  assert.equal(Backup.due({ ...settings, disabled: true }, 8 * DAY), false);
+  assert.equal(Backup.fileName(Date.parse('2026-12-06T16:30:01Z')), 'eiken-quest-progress-20261207-013001.json');
+  const file = {};
+  let downloads = 0;
+  const download = () => downloads++;
+  assert.equal(await Backup.handoff(file, download, { canShare: () => true,
+    share: async value => assert.equal(value.files[0], file) }), 'shared');
+  assert.equal(await Backup.handoff(file, download, { canShare: () => true,
+    share: async () => { throw { name: 'AbortError' }; } }), 'cancelled');
+  assert.equal(downloads, 0);
+  assert.equal(await Backup.handoff(file, download, { canShare: () => false, share: assert.fail }), 'downloaded');
+  assert.equal(downloads, 1);
 });

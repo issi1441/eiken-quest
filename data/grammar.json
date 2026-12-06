@@ -678,5 +678,260 @@
     "correctAnswer": "on",
     "translation": "私の誕生日は5月12日です。",
     "explanation": "具体的な日付の前には on を使う。"
+  },
+  {
+    "id": "g041",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "Can you tell me where the swimming pool (　)?",
+    "choices": [
+      "is",
+      "does",
+      "it",
+      "is it"
+    ],
+    "correctAnswer": "is",
+    "translation": "プールがどこにあるか教えてもらえますか。",
+    "explanation": "where 以下は「主語＋動詞」の語順。the swimming pool is が正しい。",
+    "grammar": "間接疑問文"
+  },
+  {
+    "id": "g042",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "This suitcase is much (　) than that one.",
+    "choices": [
+      "heavier",
+      "heavy",
+      "heaviest",
+      "most heavy"
+    ],
+    "correctAnswer": "heavier",
+    "translation": "このスーツケースはあれよりずっと重いです。",
+    "explanation": "than に続く相手との比較。much は比較級を強めて「ずっと」を表す。",
+    "grammar": "比較級"
+  },
+  {
+    "id": "g043",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "The vegetables (　) grown by students in our school garden.",
+    "choices": [
+      "are",
+      "is",
+      "be",
+      "do"
+    ],
+    "correctAnswer": "are",
+    "translation": "その野菜は私たちの学校の畑で生徒たちが育てています。",
+    "explanation": "受け身は be動詞＋過去分詞。vegetables が複数なので are を使う。",
+    "grammar": "受け身"
+  },
+  {
+    "id": "g044",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "Have you (　) eaten Thai food?",
+    "choices": [
+      "ever",
+      "next",
+      "last",
+      "yesterday"
+    ],
+    "correctAnswer": "ever",
+    "translation": "タイ料理を食べたことがありますか。",
+    "explanation": "ever は現在完了の疑問文で「これまでに」を表す。",
+    "grammar": "現在完了"
+  },
+  {
+    "id": "g045",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "Dad was (　) dinner when I got home.",
+    "choices": [
+      "making",
+      "made",
+      "makes",
+      "make"
+    ],
+    "correctAnswer": "making",
+    "translation": "私が帰宅したとき、お父さんは夕食を作っていました。",
+    "explanation": "過去のある時点で進行中の動作には was ＋動詞のing形を使う。",
+    "grammar": "過去進行形"
+  },
+  {
+    "id": "g046",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "Hana is good at (　) flowers.",
+    "choices": [
+      "drawing",
+      "draw",
+      "drew",
+      "has drawn"
+    ],
+    "correctAnswer": "drawing",
+    "translation": "ハナは花の絵を描くのが得意です。",
+    "explanation": "前置詞 at に動作を続ける場合は動名詞 drawing を使う。",
+    "grammar": "動名詞"
+  },
+  {
+    "id": "g047",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "I went to the post office (　) a letter.",
+    "choices": [
+      "to send",
+      "send",
+      "sent",
+      "have sent"
+    ],
+    "correctAnswer": "to send",
+    "translation": "手紙を出すために郵便局へ行きました。",
+    "explanation": "目的の「〜するために」は to ＋動詞の原形。",
+    "grammar": "不定詞"
+  },
+  {
+    "id": "g048",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "I'll take an umbrella (　) it rains tomorrow.",
+    "choices": [
+      "if",
+      "so",
+      "than",
+      "or"
+    ],
+    "correctAnswer": "if",
+    "translation": "明日雨が降ったら傘を持っていきます。",
+    "explanation": "if は「もし〜なら」という条件。未来のことでも if 節内は現在形を使う。",
+    "grammar": "接続詞"
+  },
+  {
+    "id": "g049",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "We stayed inside (　) the wind was very strong.",
+    "choices": [
+      "because",
+      "but",
+      "or",
+      "than"
+    ],
+    "correctAnswer": "because",
+    "translation": "風がとても強かったので、私たちは屋内にいました。",
+    "explanation": "屋内にいた理由を because でつなぐ。",
+    "grammar": "接続詞"
+  },
+  {
+    "id": "g050",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "Leo is the (　) runner on his team.",
+    "choices": [
+      "fastest",
+      "faster",
+      "fast",
+      "more fast"
+    ],
+    "correctAnswer": "fastest",
+    "translation": "レオはチームで一番速い走者です。",
+    "explanation": "the ＋最上級で「一番〜」。fast の最上級は fastest。",
+    "grammar": "最上級"
+  },
+  {
+    "id": "g051",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "My aunt wants me (　) her this Sunday.",
+    "choices": [
+      "to visit",
+      "visiting",
+      "visit",
+      "visited"
+    ],
+    "correctAnswer": "to visit",
+    "translation": "おばは今度の日曜日に私に来てほしいと思っています。",
+    "explanation": "want ＋人＋ to ＋動詞で「人に〜してほしい」。",
+    "grammar": "不定詞"
+  },
+  {
+    "id": "g052",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "Ken doesn't know how (　) this camera.",
+    "choices": [
+      "to use",
+      "using",
+      "use",
+      "used"
+    ],
+    "correctAnswer": "to use",
+    "translation": "ケンはこのカメラの使い方がわかりません。",
+    "explanation": "how to ＋動詞で「どうやって〜するか」「〜の仕方」。",
+    "grammar": "疑問詞＋不定詞"
+  },
+  {
+    "id": "g053",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "The boy (　) carries the blue bag is my brother.",
+    "choices": [
+      "who",
+      "when",
+      "where",
+      "what"
+    ],
+    "correctAnswer": "who",
+    "translation": "青いかばんを持っている男の子は私の弟です。",
+    "explanation": "人を説明し、後ろの節の主語になる関係代名詞 who を使う。",
+    "grammar": "関係代名詞"
+  },
+  {
+    "id": "g054",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "The small gloves are mine, and the large ones are (　).",
+    "choices": [
+      "hers",
+      "she",
+      "her",
+      "they"
+    ],
+    "correctAnswer": "hers",
+    "translation": "小さい手袋は私ので、大きい手袋は彼女のです。",
+    "explanation": "名詞を伴わずに「彼女のもの」を表す所有代名詞は hers。",
+    "grammar": "代名詞"
+  },
+  {
+    "id": "g055",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "question": "You were at the library yesterday, (　) you?",
+    "choices": [
+      "weren't",
+      "aren't",
+      "don't",
+      "didn't"
+    ],
+    "correctAnswer": "weren't",
+    "translation": "昨日、図書館にいたんですよね。",
+    "explanation": "肯定文の were に付ける確認の疑問には否定形 weren't を使う。",
+    "grammar": "付加疑問"
   }
 ]

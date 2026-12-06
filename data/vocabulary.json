@@ -1898,5 +1898,385 @@
     "example": "I used to play soccer every day.",
     "exampleTranslation": "以前は毎日サッカーをしていました。",
     "audioText": "used to"
+  },
+  {
+    "id": "v101",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "deliver",
+    "choices": [
+      "届ける",
+      "集める",
+      "受け取る",
+      "折りたたむ"
+    ],
+    "correctAnswer": "届ける",
+    "translation": "届ける",
+    "explanation": "deliver A to B は「AをBに届ける」。",
+    "example": "They deliver fresh bread to our school on Fridays.",
+    "exampleTranslation": "金曜日に焼きたてのパンを私たちの学校に届けてくれます。",
+    "audioText": "deliver"
+  },
+  {
+    "id": "v103",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "protect",
+    "choices": [
+      "守る",
+      "運ぶ",
+      "調べる",
+      "追いかける"
+    ],
+    "correctAnswer": "守る",
+    "translation": "守る",
+    "explanation": "protect A from B で「AをBから守る」。",
+    "example": "These glasses protect your eyes from the sun.",
+    "exampleTranslation": "この眼鏡は目を日差しから守ります。",
+    "audioText": "protect"
+  },
+  {
+    "id": "v106",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "notice",
+    "choices": [
+      "気づく",
+      "信じる",
+      "想像する",
+      "訪ねる"
+    ],
+    "correctAnswer": "気づく",
+    "translation": "気づく",
+    "explanation": "目や耳で変化などに気づいたときに使う。",
+    "example": "I noticed a small crack in the window.",
+    "exampleTranslation": "窓に小さなひびがあることに気づきました。",
+    "audioText": "notice"
+  },
+  {
+    "id": "v108",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "cross",
+    "choices": [
+      "渡る",
+      "離れる",
+      "落ちる",
+      "回る"
+    ],
+    "correctAnswer": "渡る",
+    "translation": "渡る",
+    "explanation": "道路や橋を横切るときは cross の直後に場所を置ける。",
+    "example": "Cross the street when the light turns green.",
+    "exampleTranslation": "信号が青になったら通りを渡ってください。",
+    "audioText": "cross"
+  },
+  {
+    "id": "v109",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "bakery",
+    "choices": [
+      "パン屋",
+      "薬局",
+      "花屋",
+      "書店"
+    ],
+    "correctAnswer": "パン屋",
+    "translation": "パン屋",
+    "explanation": "bread や cakes を焼いて売る店。",
+    "example": "The bakery near the park closes at six.",
+    "exampleTranslation": "公園の近くのパン屋は6時に閉まります。",
+    "audioText": "bakery"
+  },
+  {
+    "id": "v110",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "entrance",
+    "choices": [
+      "入口",
+      "階段",
+      "受付係",
+      "通路"
+    ],
+    "correctAnswer": "入口",
+    "translation": "入口",
+    "explanation": "建物などの入口。exit は「出口」。",
+    "example": "Let's meet at the museum entrance at ten.",
+    "exampleTranslation": "10時に博物館の入口で会いましょう。",
+    "audioText": "entrance"
+  },
+  {
+    "id": "v113",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "uniform",
+    "choices": [
+      "制服",
+      "寝間着",
+      "雨具",
+      "運動靴"
+    ],
+    "correctAnswer": "制服",
+    "translation": "制服",
+    "explanation": "学校や職場などで決まっている服。",
+    "example": "We wear our school uniforms on weekdays.",
+    "exampleTranslation": "私たちは平日に学校の制服を着ます。",
+    "audioText": "uniform"
+  },
+  {
+    "id": "v114",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "habit",
+    "choices": [
+      "習慣",
+      "目標",
+      "趣味",
+      "失敗"
+    ],
+    "correctAnswer": "習慣",
+    "translation": "習慣",
+    "explanation": "いつも繰り返してする行動。",
+    "example": "Reading before bed is a good habit.",
+    "exampleTranslation": "寝る前に本を読むのはよい習慣です。",
+    "audioText": "habit"
+  },
+  {
+    "id": "v115",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "quiet",
+    "choices": [
+      "静かな",
+      "眠そうな",
+      "温かい",
+      "狭い"
+    ],
+    "correctAnswer": "静かな",
+    "translation": "静かな",
+    "explanation": "音や声が少ない状態を表す。",
+    "example": "The bus was quiet early in the morning.",
+    "exampleTranslation": "朝早い時間、バスの中は静かでした。",
+    "audioText": "quiet"
+  },
+  {
+    "id": "v116",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "crowded",
+    "choices": [
+      "混雑した",
+      "広い",
+      "晴れた",
+      "空っぽの"
+    ],
+    "correctAnswer": "混雑した",
+    "translation": "混雑した",
+    "explanation": "crowded with A で「Aで混雑した」。",
+    "example": "The train was crowded after the game.",
+    "exampleTranslation": "試合の後、電車は混雑していました。",
+    "audioText": "crowded"
+  },
+  {
+    "id": "v117",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "safe",
+    "choices": [
+      "安全な",
+      "便利な",
+      "清潔な",
+      "有名な"
+    ],
+    "correctAnswer": "安全な",
+    "translation": "安全な",
+    "explanation": "危険がなく安心できるという意味。",
+    "example": "This path is safe for children to use.",
+    "exampleTranslation": "この道は子どもたちが通っても安全です。",
+    "audioText": "safe"
+  },
+  {
+    "id": "v118",
+    "grade": "3",
+    "category": "副詞",
+    "difficulty": "標準",
+    "question": "carefully",
+    "choices": [
+      "注意深く",
+      "すばやく",
+      "大声で",
+      "偶然に"
+    ],
+    "correctAnswer": "注意深く",
+    "translation": "注意深く",
+    "explanation": "careful に -ly が付いた副詞。動作のしかたを表す。",
+    "example": "Read the directions carefully before you start.",
+    "exampleTranslation": "始める前に説明をよく読んでください。",
+    "audioText": "carefully"
+  },
+  {
+    "id": "v120",
+    "grade": "3",
+    "category": "副詞",
+    "difficulty": "標準",
+    "question": "finally",
+    "choices": [
+      "ついに",
+      "すぐに",
+      "ふだんは",
+      "同時に"
+    ],
+    "correctAnswer": "ついに",
+    "translation": "ついに",
+    "explanation": "時間や手順を経て最後に起きたことを表す。",
+    "example": "After an hour, we finally found our seats.",
+    "exampleTranslation": "1時間後、私たちはようやく席を見つけました。",
+    "audioText": "finally"
+  },
+  {
+    "id": "v124",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "take medicine",
+    "choices": [
+      "薬を飲む",
+      "薬を買う",
+      "熱を測る",
+      "けがをする"
+    ],
+    "correctAnswer": "薬を飲む",
+    "translation": "薬を飲む",
+    "explanation": "ここでの take は、薬を服用するという意味。",
+    "example": "I take medicine after breakfast.",
+    "exampleTranslation": "私は朝食の後に薬を飲みます。",
+    "audioText": "take medicine"
+  },
+  {
+    "id": "v125",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "in front of",
+    "choices": [
+      "〜の前に",
+      "〜の後ろに",
+      "〜の中に",
+      "〜の周りに"
+    ],
+    "correctAnswer": "〜の前に",
+    "translation": "〜の前に",
+    "explanation": "位置関係を表す。in the front of は中の前方を指す場合がある。",
+    "example": "A blue bike is in front of the store.",
+    "exampleTranslation": "店の前に青い自転車があります。",
+    "audioText": "in front of"
+  },
+  {
+    "id": "v126",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "on foot",
+    "choices": [
+      "徒歩で",
+      "自転車で",
+      "電車で",
+      "車で"
+    ],
+    "correctAnswer": "徒歩で",
+    "translation": "徒歩で",
+    "explanation": "歩いて移動すること。by foot より on foot が一般的。",
+    "example": "We went to the beach on foot.",
+    "exampleTranslation": "私たちは歩いて海岸に行きました。",
+    "audioText": "on foot"
+  },
+  {
+    "id": "v127",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "be able to",
+    "choices": [
+      "〜することができる",
+      "〜する必要がある",
+      "〜したい",
+      "〜するつもりだ"
+    ],
+    "correctAnswer": "〜することができる",
+    "translation": "〜することができる",
+    "explanation": "to の後ろは動詞の原形。",
+    "example": "Nana will be able to join us tomorrow.",
+    "exampleTranslation": "ナナは明日、私たちに合流できるでしょう。",
+    "audioText": "be able to"
+  },
+  {
+    "id": "v128",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "take a break",
+    "choices": [
+      "ひと休みする",
+      "道に迷う",
+      "話し合う",
+      "順番を待つ"
+    ],
+    "correctAnswer": "ひと休みする",
+    "translation": "ひと休みする",
+    "explanation": "break はここでは「休憩」の意味。",
+    "example": "Let's take a break under that tree.",
+    "exampleTranslation": "あの木の下でひと休みしましょう。",
+    "audioText": "take a break"
+  },
+  {
+    "id": "v129",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "a few",
+    "choices": [
+      "少しの（数えられるもの）",
+      "すべての",
+      "同じ数の",
+      "ひとつもない"
+    ],
+    "correctAnswer": "少しの（数えられるもの）",
+    "translation": "少しの（数えられるもの）",
+    "explanation": "a few の後ろには複数形の数えられる名詞が来る。",
+    "example": "I bought a few apples at the market.",
+    "exampleTranslation": "市場でリンゴをいくつか買いました。",
+    "audioText": "a few"
+  },
+  {
+    "id": "v130",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "at first",
+    "choices": [
+      "最初は",
+      "最後は",
+      "一度に",
+      "しばらくの間"
+    ],
+    "correctAnswer": "最初は",
+    "translation": "最初は",
+    "explanation": "後で変化したことを続ける場合によく使う。",
+    "example": "At first, I did not know anyone in the class.",
+    "exampleTranslation": "最初はクラスに知っている人が一人もいませんでした。",
+    "audioText": "at first"
   }
 ]

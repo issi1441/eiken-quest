@@ -216,5 +216,131 @@
         "explanation": "簡単な英語と絵で意思疎通できた。"
       }
     ]
+  },
+  {
+    "id": "rp06",
+    "grade": "3",
+    "type": "notice",
+    "title": "A Night at the Science Museum",
+    "passage": "Friday, November 20\nThe doors open at 5:30 p.m. The first show starts at 6:00 p.m. in Room 2. Bring a notebook if you want to draw the stars. You can use a pencil from the museum. If the sky is clear, we will go outside after the show. If it rains, we will stay inside and watch a short film about the moon. Tickets are free, but please call us by Wednesday to get one.",
+    "translation": "11月20日（金）午後5時30分開場。最初のショーは午後6時に第2室で始まります。星を描きたければノートを持参してください。博物館の鉛筆が使えます。空が晴れていればショーの後は外へ行き、雨なら館内で月についての短い映画を見ます。券は無料ですが、水曜日までに電話で申し込んでください。",
+    "questions": [
+      {
+        "id": "rp06-1",
+        "question": "What should visitors bring if they want to draw the stars?",
+        "choices": [
+          "A notebook.",
+          "A pencil.",
+          "A ticket from last year.",
+          "A watch."
+        ],
+        "correctAnswer": "A notebook.",
+        "explanation": "描きたい人はノートを持参する。鉛筆は博物館にある。"
+      },
+      {
+        "id": "rp06-2",
+        "question": "What will visitors do if it rains?",
+        "choices": [
+          "Watch a film about the moon.",
+          "Wait outside the museum.",
+          "Draw pictures in Room 2.",
+          "Come back on Wednesday."
+        ],
+        "correctAnswer": "Watch a film about the moon.",
+        "explanation": "雨の場合は館内で月の映画を見る。"
+      }
+    ]
+  },
+  {
+    "id": "rp07",
+    "grade": "3",
+    "type": "email",
+    "title": "A Name for the School Garden",
+    "passage": "From: Oliver\nTo: Aki\nHi Aki,\nOur teacher asked us to choose a name for the school garden. I like your idea, the Green Corner. Could you make a sign with that name? We can use an old piece of wood from the art room. I will paint it yellow on Tuesday, so could you write the letters on Wednesday? We need to finish before the parents visit on Friday. I'll ask Jay to carry the sign to the garden. Thanks!\nOliver",
+    "translation": "オリバーからアキへ。先生に学校の庭の名前を考えるよう言われました。アキの案「緑のコーナー」が気に入っています。その名前の看板を作れますか。美術室にある古い板が使えます。私が火曜に黄色く塗るので、水曜に文字を書いてくれますか。金曜の保護者訪問までに完成させる必要があります。ジェイには看板を庭まで運んでくれるよう頼みます。ありがとう。",
+    "questions": [
+      {
+        "id": "rp07-1",
+        "question": "What will Oliver do on Tuesday?",
+        "choices": [
+          "Paint the wood yellow.",
+          "Write letters on the sign.",
+          "Show the garden to the parents.",
+          "Carry the sign to the garden."
+        ],
+        "correctAnswer": "Paint the wood yellow.",
+        "explanation": "オリバーは火曜に板を黄色く塗ると言っている。"
+      },
+      {
+        "id": "rp07-2",
+        "question": "What does Oliver want Aki to do on Wednesday?",
+        "choices": [
+          "Write the letters on the sign.",
+          "Choose a different name.",
+          "Buy a piece of wood.",
+          "Ask Jay to visit the garden."
+        ],
+        "correctAnswer": "Write the letters on the sign.",
+        "explanation": "アキは水曜に看板の文字を書くよう頼まれている。"
+      },
+      {
+        "id": "rp07-3",
+        "question": "Why does the sign need to be finished before Friday?",
+        "choices": [
+          "The parents will visit on Friday.",
+          "The art room will close on Friday.",
+          "Jay will leave on Friday.",
+          "The teacher will buy a sign on Friday."
+        ],
+        "correctAnswer": "The parents will visit on Friday.",
+        "explanation": "保護者が金曜に訪問するので、それまでに完成が必要。"
+      }
+    ]
+  },
+  {
+    "id": "rp08",
+    "grade": "3",
+    "type": "story",
+    "title": "A Jar of Rainwater",
+    "passage": "Maya noticed that a tomato plant on her balcony was getting dry. She watered it before school, but the soil was dry again in the afternoon. Her grandfather showed her how to collect rainwater in a large jar. He also told her to move the plant away from the hot wall. The next week was sunny, but Maya used the water she had collected on Sunday. Later she picked the first tomato and gave it to her grandfather. He cut it in half so they could taste it together.",
+    "translation": "マヤはベランダのトマトが乾いてきたことに気づきました。登校前に水をやっても、午後には土がまた乾いていました。祖父は大きな瓶に雨水をためる方法を教え、トマトを熱い壁から離すようにも言いました。翌週は晴れましたが、日曜にためた水を使えました。その後、最初に採れたトマトを祖父に渡しました。祖父は二人で味わえるよう半分に切りました。",
+    "questions": [
+      {
+        "id": "rp08-1",
+        "question": "Where was Maya's tomato plant?",
+        "choices": [
+          "On her balcony.",
+          "In the school garden.",
+          "In her grandfather's kitchen.",
+          "Beside the front door."
+        ],
+        "correctAnswer": "On her balcony.",
+        "explanation": "最初の文に on her balcony とある。"
+      },
+      {
+        "id": "rp08-2",
+        "question": "What did Maya's grandfather tell her to do with the plant?",
+        "choices": [
+          "Move it away from the hot wall.",
+          "Put it in the large jar.",
+          "Take it to school.",
+          "Water it only on Sundays."
+        ],
+        "correctAnswer": "Move it away from the hot wall.",
+        "explanation": "雨水をためる方法に加えて、鉢を壁から離すよう伝えている。"
+      },
+      {
+        "id": "rp08-3",
+        "question": "What did Maya do with the first tomato?",
+        "choices": [
+          "She gave it to her grandfather.",
+          "She took it to school.",
+          "She put it into a jar.",
+          "She sold it to a neighbor."
+        ],
+        "correctAnswer": "She gave it to her grandfather.",
+        "explanation": "最初の実は自分で食べ切らず、祖父に渡した。"
+      }
+    ]
   }
 ]

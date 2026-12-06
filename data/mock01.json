@@ -1,0 +1,1323 @@
+{
+  "contextual": [
+    {
+      "id": "mock01-x001",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "The street was very dark, so Mei took a (　) from her bag and turned it on.",
+      "choices": [
+        "notebook",
+        "wallet",
+        "brush",
+        "flashlight"
+      ],
+      "correctAnswer": "flashlight",
+      "translation": "通りがとても暗かったので、メイはかばんから懐中電灯を取り出し、つけました。",
+      "explanation": "暗い通りを照らせて、電源を入れられるのは flashlight。"
+    },
+    {
+      "id": "mock01-x002",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "The bus stop is just across the street. Please use the (　) to get there safely.",
+      "choices": [
+        "crosswalk",
+        "elevator",
+        "refrigerator",
+        "roof"
+      ],
+      "correctAnswer": "crosswalk",
+      "translation": "バス停は通りのすぐ向こうです。安全に行けるよう横断歩道を使ってください。",
+      "explanation": "道路を安全に横断する場所は crosswalk。"
+    },
+    {
+      "id": "mock01-x003",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Riku needs to (　) the date of his dentist appointment. He has a game that day.",
+      "choices": [
+        "close",
+        "change",
+        "carry",
+        "catch"
+      ],
+      "correctAnswer": "change",
+      "translation": "リクは歯医者の予約日を変える必要があります。その日に試合があるからです。",
+      "explanation": "予約の日に試合が入ったので、日程を change「変更する」。"
+    },
+    {
+      "id": "mock01-x004",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Mia could not open the jar because the lid was too (　).",
+      "choices": [
+        "short",
+        "soft",
+        "tight",
+        "empty"
+      ],
+      "correctAnswer": "tight",
+      "translation": "ふたがきつくて、ミアは瓶を開けられませんでした。",
+      "explanation": "きつく締まっていて開かないので tight。"
+    },
+    {
+      "id": "mock01-x005",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Did you (　) your wallet? It was under your seat on the bus.",
+      "choices": [
+        "teach",
+        "wear",
+        "grow",
+        "find"
+      ],
+      "correctAnswer": "find",
+      "translation": "財布は見つかった？ バスの座席の下にあったよ。",
+      "explanation": "なくした物を「見つける」なので find。"
+    },
+    {
+      "id": "mock01-x006",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "My cousin wants to become a nurse. She is (　) in helping people who are sick.",
+      "choices": [
+        "ready",
+        "afraid",
+        "full",
+        "interested"
+      ],
+      "correctAnswer": "interested",
+      "translation": "いとこは看護師になりたいと思っています。病気の人を助けることに関心があります。",
+      "explanation": "be interested in で「〜に関心がある」。"
+    },
+    {
+      "id": "mock01-x007",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Please hang the wet towel (　) the balcony so it can dry in the sun.",
+      "choices": [
+        "on",
+        "into",
+        "out of",
+        "from under"
+      ],
+      "correctAnswer": "on",
+      "translation": "日に当てて乾かせるよう、ぬれたタオルをベランダに干してください。",
+      "explanation": "on the balcony は「ベランダで」。into は内側への移動を表す。"
+    },
+    {
+      "id": "mock01-x008",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "I didn't want to (　) the last train, so I left the party early.",
+      "choices": [
+        "save",
+        "miss",
+        "hold",
+        "build"
+      ],
+      "correctAnswer": "miss",
+      "translation": "終電に乗り遅れたくなかったので、パーティーを早めに出ました。",
+      "explanation": "miss the train は「電車に乗り遅れる」。"
+    },
+    {
+      "id": "mock01-x009",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "The farmer gave us some (　) eggs. He collected them this morning.",
+      "choices": [
+        "quiet",
+        "final",
+        "fresh",
+        "famous"
+      ],
+      "correctAnswer": "fresh",
+      "translation": "農家の人が新鮮な卵をいくつかくれました。今朝集めたものです。",
+      "explanation": "今朝採れたばかりなので fresh が合う。"
+    },
+    {
+      "id": "mock01-x010",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "The team captain asked us to (　) at the school gate before the match.",
+      "choices": [
+        "draw",
+        "send",
+        "forget",
+        "meet"
+      ],
+      "correctAnswer": "meet",
+      "translation": "チームのキャプテンは試合前に校門に集まるよう私たちに言いました。",
+      "explanation": "場所と時間を決めて集まることを meet で表せる。"
+    },
+    {
+      "id": "mock01-x011",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Could you (　) the radio? I can't hear what the announcer is saying.",
+      "choices": [
+        "look after",
+        "write down",
+        "pick out",
+        "turn up"
+      ],
+      "correctAnswer": "turn up",
+      "translation": "ラジオの音量を上げてくれる？ アナウンサーが何を言っているのか聞こえないんだ。",
+      "explanation": "turn up は音量などを上げること。"
+    },
+    {
+      "id": "mock01-x012",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Yuna put the name of each plant on a small (　) next to it.",
+      "choices": [
+        "label",
+        "blanket",
+        "lunch",
+        "clock"
+      ],
+      "correctAnswer": "label",
+      "translation": "ユナはそれぞれの植物のとなりに小さな札を置き、名前を書きました。",
+      "explanation": "名前などの情報を示す札は label。"
+    },
+    {
+      "id": "mock01-x013",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "I want to make tea, but there isn't (　) hot water in the pot.",
+      "choices": [
+        "several",
+        "any",
+        "many",
+        "a few"
+      ],
+      "correctAnswer": "any",
+      "translation": "お茶を入れたいですが、ポットにお湯がありません。",
+      "explanation": "否定文で、数えられない water の量を示す any が合う。"
+    },
+    {
+      "id": "mock01-x014",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "The shop was closed, (　) we bought our lunch at the station instead.",
+      "choices": [
+        "if",
+        "when",
+        "so",
+        "unless"
+      ],
+      "correctAnswer": "so",
+      "translation": "店が閉まっていたので、代わりに駅で昼食を買いました。",
+      "explanation": "店が閉まっていた結果を so でつなぐ。"
+    },
+    {
+      "id": "mock01-x015",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Niko dropped a glass, but (　) it did not break.",
+      "choices": [
+        "early",
+        "carefully",
+        "slowly",
+        "luckily"
+      ],
+      "correctAnswer": "luckily",
+      "translation": "ニコはグラスを落としましたが、幸い割れませんでした。",
+      "explanation": "割れなかったというよい結果には luckily が自然。"
+    }
+  ],
+  "conversation": [
+    {
+      "id": "mock01-c001",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Could you feed my cat tomorrow morning?\nB: (　) I have to catch a flight very early.",
+      "choices": [
+        "Sure, I fed it last night.",
+        "It's a very old cat.",
+        "I'll buy some on my way home.",
+        "I'm sorry, I can't."
+      ],
+      "correctAnswer": "I'm sorry, I can't.",
+      "translation": "A: 明日の朝、うちの猫にえさをやってくれる？ B: ごめん、できないんだ。朝早く飛行機に乗らないといけなくて。",
+      "explanation": "後半が早朝の予定なので、依頼を断る返答が合う。"
+    },
+    {
+      "id": "mock01-c002",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: I'd like to return this jacket.\nB: (　)\nA: Yes, here it is.",
+      "choices": [
+        "Do you have the receipt?",
+        "Who made the jacket?",
+        "How long is the sleeve?",
+        "When did you see him?"
+      ],
+      "correctAnswer": "Do you have the receipt?",
+      "translation": "A: このジャケットを返品したいです。 B: レシートはお持ちですか。 A: はい、これです。",
+      "explanation": "返品の場面で、手元にあって示せる物を尋ねている。"
+    },
+    {
+      "id": "mock01-c003",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Look at the dark clouds above the field.\nB: (　) Let's take the chairs inside now.",
+      "choices": [
+        "The room is too warm.",
+        "It looks like rain.",
+        "I think you left it at home.",
+        "The game ended last week."
+      ],
+      "correctAnswer": "It looks like rain.",
+      "translation": "A: グラウンドの上の黒い雲を見て。 B: 雨が降りそうだね。今すぐいすを中に運ぼう。",
+      "explanation": "暗い雲といすを屋内に運ぶ提案は、雨が降りそうという判断につながる。"
+    },
+    {
+      "id": "mock01-c004",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Could you tell me how much it costs to join the art club?\nB: (　) But you'll need to bring your own pencils.",
+      "choices": [
+        "I joined it last month.",
+        "It meets on Thursdays.",
+        "It's free to join.",
+        "It's on the second floor."
+      ],
+      "correctAnswer": "It's free to join.",
+      "translation": "A: 美術部に入るのにいくらかかるか教えてもらえますか。 B: 入るのは無料です。ただし、自分の鉛筆は持ってきてください。",
+      "explanation": "how much は金額。It's free で「無料」と答えられる。"
+    },
+    {
+      "id": "mock01-c005",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Did you watch the soccer game last night?\nB: (　) Can you tell me who won?",
+      "choices": [
+        "Yes, it was my first time playing.",
+        "Yes, I saw them win.",
+        "No, but I already know the result.",
+        "No, I was doing my homework."
+      ],
+      "correctAnswer": "No, I was doing my homework.",
+      "translation": "A: 昨夜のサッカーの試合を見た？ B: ううん、宿題をしてたんだ。どっちが勝ったか教えてくれる？",
+      "explanation": "勝った側を知らないので、観戦せず、結果も知らない答えが合う。"
+    }
+  ],
+  "reading": [
+    {
+      "id": "mock01-rp01",
+      "grade": "3",
+      "type": "notice",
+      "title": "Repair Cafe at Pine Library",
+      "passage": "Saturday, May 16, from 10 a.m. to 2 p.m. in the meeting room. Bring one broken item that you can carry, such as a toy, a clock, or a bag. Volunteers will show you how to fix it. We cannot work on phones or computers. There is no charge. The last time to bring an item is 1:30 p.m. While you wait, you can have tea in the reading room.",
+      "translation": "5月16日（土）午前10時から午後2時、会議室で開催します。おもちゃ、時計、かばんなど、自分で持ち運べる壊れた物を1点持参してください。ボランティアが直し方を教えます。携帯電話とパソコンは扱えません。無料です。持ち込みは午後1時30分まで。待つ間は閲覧室でお茶を飲めます。",
+      "questions": [
+        {
+          "id": "mock01-rp01-1",
+          "question": "Which item can a visitor bring for repair?",
+          "choices": [
+            "A computer.",
+            "A phone.",
+            "A large refrigerator.",
+            "A broken clock."
+          ],
+          "correctAnswer": "A broken clock.",
+          "explanation": "時計は持ち込める物の例。携帯電話とパソコンは対象外で、運べない大型品も条件から外れる。"
+        },
+        {
+          "id": "mock01-rp01-2",
+          "question": "When is the latest time to bring an item?",
+          "choices": [
+            "At 1:30 p.m.",
+            "At 2 p.m.",
+            "At 10 a.m.",
+            "At 2:30 p.m."
+          ],
+          "correctAnswer": "At 1:30 p.m.",
+          "explanation": "イベント終了は午後2時だが、持ち込みの締め切りは午後1時30分。"
+        }
+      ]
+    },
+    {
+      "id": "mock01-rp02",
+      "grade": "3",
+      "type": "email",
+      "title": "The Class Film",
+      "passage": "From: Hana\nTo: Tom\nOur class is making a short film about the town. On Monday, Mr. Hall will record his story about the old train station. I planned to film in the park, but the garden behind the library is quieter. Can you bring your camera there at four? Leave the big light at school. I'll bring a small light and two chairs. After we finish, you can give the video to Ms. Brown in Room 12 on Tuesday. She needs it before lunch.\nHana",
+      "translation": "ハナからトムへ。クラスで町についての短い映画を制作しています。月曜にホールさんが昔の駅の思い出を録音します。私は公園で撮るつもりでしたが、図書館裏の庭のほうが静かです。4時にそこへカメラを持ってきてくれますか。大きな照明は学校に置いておいてください。私が小さな照明といす2脚を持っていきます。終わったら、火曜に12号室にいるブラウン先生に映像を渡せます。先生は昼食前に必要です。",
+      "questions": [
+        {
+          "id": "mock01-rp02-1",
+          "question": "Where does Hana want to record the film?",
+          "choices": [
+            "In the park.",
+            "In the garden behind the library.",
+            "At the old train station.",
+            "In Room 12."
+          ],
+          "correctAnswer": "In the garden behind the library.",
+          "explanation": "公園は当初の予定。撮影するのは図書館裏の庭。"
+        },
+        {
+          "id": "mock01-rp02-2",
+          "question": "What should Tom bring?",
+          "choices": [
+            "A big light.",
+            "A train ticket.",
+            "His camera.",
+            "Two chairs."
+          ],
+          "correctAnswer": "His camera.",
+          "explanation": "トムはカメラを持参するよう頼まれている。小さい照明といすはハナが持ってくる。"
+        },
+        {
+          "id": "mock01-rp02-3",
+          "question": "When does Ms. Brown need the video?",
+          "choices": [
+            "After lunch on Tuesday.",
+            "On Monday at four.",
+            "Before school on Monday.",
+            "Before lunch on Tuesday."
+          ],
+          "correctAnswer": "Before lunch on Tuesday.",
+          "explanation": "火曜日に渡し、その日の昼食前までに必要だとある。"
+        }
+      ]
+    },
+    {
+      "id": "mock01-rp03",
+      "grade": "3",
+      "type": "story",
+      "title": "The Blue Pots",
+      "passage": "Lena and her brother Jiro wanted to help clean the river near their home. On Saturday morning they met a group of volunteers at a bridge. Lena looked for plastic bags on the path, while Jiro carried the full bags to a small truck. At noon the volunteers stopped for lunch. A member of the group showed them how to turn empty plastic bottles into pots. She cut large holes in the sides and filled them with soil. Lena took two pots home and painted them blue. She planted flowers in one and gave the other to Jiro. The next month, people began meeting at the bridge again, this time to take care of flowers along the path. Lena brought her first flowers there in her blue pot.",
+      "translation": "レナと弟のジロウは自宅近くの川の清掃を手伝いたいと思いました。土曜の朝、橋でボランティアの人たちと会いました。レナは道でビニール袋を探し、ジロウはごみでいっぱいになった袋を小さなトラックまで運びました。正午に作業を止めて昼食を取りました。メンバーの一人が、空のペットボトルを植木鉢に変える方法を見せてくれました。側面に大きな穴を開けて土を入れました。レナは2つ持ち帰って青く塗りました。片方に花を植え、もう片方をジロウに渡しました。翌月、今度は道沿いの花の世話をするために、また橋に人が集まり始めました。レナは自分の青い鉢に入れた最初の花をそこに持っていきました。",
+      "questions": [
+        {
+          "id": "mock01-rp03-1",
+          "question": "Where did Lena and Jiro first meet the volunteers?",
+          "choices": [
+            "Inside a shop.",
+            "At a garden center.",
+            "At a train station.",
+            "At a bridge."
+          ],
+          "correctAnswer": "At a bridge.",
+          "explanation": "土曜日の朝、橋でボランティアと会った。"
+        },
+        {
+          "id": "mock01-rp03-2",
+          "question": "What did Jiro do in the morning?",
+          "choices": [
+            "He carried full bags to a truck.",
+            "He painted pots blue.",
+            "He planted flowers beside the path.",
+            "He cut holes in bottles."
+          ],
+          "correctAnswer": "He carried full bags to a truck.",
+          "explanation": "レナは道で袋を探し、ジロウはいっぱいになった袋をトラックまで運んだ。"
+        },
+        {
+          "id": "mock01-rp03-3",
+          "question": "What were the pots made from?",
+          "choices": [
+            "Old shoes.",
+            "Empty plastic bottles.",
+            "Wood from the truck.",
+            "Glass jars."
+          ],
+          "correctAnswer": "Empty plastic bottles.",
+          "explanation": "昼食時に空のペットボトルを植木鉢にする方法を見せてもらった。"
+        },
+        {
+          "id": "mock01-rp03-4",
+          "question": "What did Lena give to Jiro?",
+          "choices": [
+            "A bag of flowers.",
+            "A bottle of blue paint.",
+            "One of the pots she painted.",
+            "The truck keys."
+          ],
+          "correctAnswer": "One of the pots she painted.",
+          "explanation": "2つの鉢を青く塗り、片方をジロウに渡した。"
+        },
+        {
+          "id": "mock01-rp03-5",
+          "question": "Why did people meet at the bridge the next month?",
+          "choices": [
+            "To paint the bridge blue.",
+            "To pick up their trucks.",
+            "To buy lunch from Lena.",
+            "To take care of flowers along the path."
+          ],
+          "correctAnswer": "To take care of flowers along the path.",
+          "explanation": "翌月は道沿いの花の世話をするためにまた集まった。"
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "mock01-we01",
+      "grade": "3",
+      "type": "email",
+      "prompt": "Hi!\nI am making a book about places where my friends like to study. Where do you usually study? Why do you like studying there?\nYour friend,\nJamie",
+      "questions": [
+        "Where do you usually study?",
+        "Why do you like studying there?"
+      ],
+      "sample": "I usually study in my room. I like it because it is quiet, and my books are already on my desk.",
+      "checkpoints": [
+        "ふだん勉強する場所",
+        "その場所が好きな理由"
+      ],
+      "minWords": 15,
+      "maxWords": 25
+    },
+    {
+      "id": "mock01-wo01",
+      "grade": "3",
+      "type": "opinion",
+      "prompt": "Which do you like better, taking pictures or drawing pictures?",
+      "sample": "I like taking pictures better. First, it is easy to take a picture when I am traveling. Second, I can send my pictures to my grandmother right away.",
+      "checkpoints": [
+        "自分の意見",
+        "理由1",
+        "理由2"
+      ],
+      "minWords": 25,
+      "maxWords": 35
+    }
+  ],
+  "listening": [
+    {
+      "id": "mock01-l001",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "There are many good books here."
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "I know. I want to borrow this one. How long can I keep it?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "In the blue bag.",
+        "At the front desk.",
+        "For two weeks."
+      ],
+      "correctAnswer": "For two weeks.",
+      "translation": "「ここにはいい本がたくさんあるね」「そうだね。この本を借りたいんだけど、どのくらい借りられる？」／2週間だよ。",
+      "explanation": "How long は貸し出し期間。",
+      "scene": "library"
+    },
+    {
+      "id": "mock01-l002",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Look at these sandwiches."
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "They look good. Which one has cheese in it?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "They cost three dollars.",
+        "The one on the left.",
+        "I'll have tea, please."
+      ],
+      "correctAnswer": "The one on the left.",
+      "translation": "「このサンドイッチを見て」「おいしそう。どれにチーズが入ってる？」／左側のだよ。",
+      "explanation": "どのサンドイッチかを場所で示す。",
+      "scene": "sandwiches"
+    },
+    {
+      "id": "mock01-l003",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Are you ready to practice?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "Almost. Could you open the window first?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "Sure. I'll open it now.",
+        "No, I can't play the piano.",
+        "Yes. I bought it yesterday."
+      ],
+      "correctAnswer": "Sure. I'll open it now.",
+      "translation": "「練習の準備はできた？」「もう少し。先に窓を開けてくれる？」／いいよ。今開けるね。",
+      "explanation": "窓を開ける依頼に応じる。",
+      "scene": "music"
+    },
+    {
+      "id": "mock01-l004",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "I bought a ticket for the show."
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "Great. What time does the show end?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "Near the station.",
+        "It costs five dollars.",
+        "At eight thirty."
+      ],
+      "correctAnswer": "At eight thirty.",
+      "translation": "「ショーのチケットを買ったよ」「いいね。何時に終わるの？」／8時半だよ。",
+      "explanation": "終わる時刻を尋ねている。",
+      "scene": "stage"
+    },
+    {
+      "id": "mock01-l005",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Are you going to the pool?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "Yes, but I forgot my towel. Do you have an extra one?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "I went there last week.",
+        "Yes. You can use this one.",
+        "No, my room is upstairs."
+      ],
+      "correctAnswer": "Yes. You can use this one.",
+      "translation": "「プールに行くの？」「うん、でもタオルを忘れた。予備を持ってる？」／うん。これを使っていいよ。",
+      "explanation": "タオルを貸せることを伝える。",
+      "scene": "pool"
+    },
+    {
+      "id": "mock01-l006",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "We need to send this box today."
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "I'll take it to the post office. Is it far from here?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "Yes, I got it last month.",
+        "Put it under the desk.",
+        "No, it's just around the corner."
+      ],
+      "correctAnswer": "No, it's just around the corner.",
+      "translation": "「今日この箱を送らないと」「郵便局に持って行くよ。ここから遠い？」／ううん、角を曲がってすぐだよ。",
+      "explanation": "郵便局までの距離を答える。",
+      "scene": "post"
+    },
+    {
+      "id": "mock01-l007",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "The science club meets today."
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "I'd like to go. Where should I meet you?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "I took it to school.",
+        "In front of the science room.",
+        "At four thirty tomorrow."
+      ],
+      "correctAnswer": "In front of the science room.",
+      "translation": "「今日は科学部の集まりがあるよ」「行きたいな。どこで会えばいい？」／理科室の前だよ。",
+      "explanation": "Where に場所で答える。",
+      "scene": "science"
+    },
+    {
+      "id": "mock01-l008",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Are you bringing your bike to the park?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "No, it's broken. Can we walk there instead?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "Yes. It's only ten minutes away.",
+        "No, it's my sister's bike.",
+        "I rode it two days ago."
+      ],
+      "correctAnswer": "Yes. It's only ten minutes away.",
+      "translation": "「公園に自転車で行く？」「ううん、壊れてる。代わりに歩いて行ける？」／うん、10分しかかからないよ。",
+      "explanation": "徒歩に変更する提案への返答。",
+      "scene": "bike"
+    },
+    {
+      "id": "mock01-l009",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "The soup is in the kitchen."
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "Thanks. Is there a spoon I can use?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "No, I don't go there often.",
+        "I had soup for lunch yesterday.",
+        "Yes. There's one by the bowl."
+      ],
+      "correctAnswer": "Yes. There's one by the bowl.",
+      "translation": "「スープは台所だよ」「ありがとう。使えるスプーンはある？」／あるよ。お椀のそばに1本あるよ。",
+      "explanation": "使えるスプーンの有無と場所を答える。",
+      "scene": "kitchen"
+    },
+    {
+      "id": "mock01-l010",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Your drawing looks great."
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "Thank you. Would you like to see another one?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "They left at noon.",
+        "Yes, please.",
+        "On the second floor."
+      ],
+      "correctAnswer": "Yes, please.",
+      "translation": "「君の絵、すてきだね」「ありがとう。もう1枚見る？」／うん、ぜひ。",
+      "explanation": "もう1枚見るという申し出を受ける。",
+      "scene": "gallery"
+    },
+    {
+      "id": "mock01-l011",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Is the match on Saturday, Evan?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "It was on Saturday, but now it's on Sunday. The field is wet."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "Then I'll tell my dad to come on Sunday."
+        }
+      ],
+      "question": "When will the match take place?",
+      "choices": [
+        "On Saturday.",
+        "On Monday.",
+        "On Friday.",
+        "On Sunday."
+      ],
+      "correctAnswer": "On Sunday.",
+      "translation": "「試合は土曜日、エバン？」「土曜だったけど日曜に変わったよ。グラウンドがぬれていてね」「じゃあお父さんに日曜に来るよう伝えるよ」。質問：試合はいつ行われますか。",
+      "explanation": "当初の土曜から日曜へ変更された。"
+    },
+    {
+      "id": "mock01-l012",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "We need flowers for the table, Luis."
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "I bought some this morning. They are in a bag by the door."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "I'll put them in a glass of water."
+        }
+      ],
+      "question": "Where are the flowers now?",
+      "choices": [
+        "In a bag by the door.",
+        "In a glass of water.",
+        "On the table.",
+        "In the garden."
+      ],
+      "correctAnswer": "In a bag by the door.",
+      "translation": "「テーブルに花が必要だね、ルイス」「今日の朝に買ったよ。ドアのそばの袋に入ってる」「コップに水を入れて生けるね」。質問：今、花はどこにありますか。",
+      "explanation": "これから水に入れるので、今はまだドアのそばの袋にある。"
+    },
+    {
+      "id": "mock01-l013",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Would you like to buy this watch, Ren?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "It's nice, but I need a new backpack for school."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "The backpacks are on the second floor."
+        }
+      ],
+      "question": "What does Ren need to buy?",
+      "choices": [
+        "A pair of shoes.",
+        "A backpack.",
+        "A watch.",
+        "A school uniform."
+      ],
+      "correctAnswer": "A backpack.",
+      "translation": "「この腕時計を買う、レン？」「いい時計だけど、学校用の新しいリュックが必要なんだ」「リュックは2階にあるよ」。質問：レンは何を買う必要がありますか。",
+      "explanation": "腕時計ではなく通学用のリュックが必要。"
+    },
+    {
+      "id": "mock01-l014",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Have you seen my camera, Leo?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "It isn't on the shelf. I saw it next to the piano."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "Thanks. I want to take a picture of our dog."
+        }
+      ],
+      "question": "Where did Leo see the camera?",
+      "choices": [
+        "Near the dog.",
+        "In the kitchen.",
+        "Next to the piano.",
+        "On the shelf."
+      ],
+      "correctAnswer": "Next to the piano.",
+      "translation": "「私のカメラを見た、レオ？」「棚にはないよ。ピアノのそばで見たよ」「ありがとう。うちの犬の写真を撮りたいんだ」。質問：レオはどこでカメラを見ましたか。",
+      "explanation": "next to the piano が場所。"
+    },
+    {
+      "id": "mock01-l015",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Did you go to the beach with Roy yesterday?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "No. Roy and I played ping pong in his garage. It was too cold at the beach."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "I see. Maybe we can go together next weekend."
+        }
+      ],
+      "question": "What did they do yesterday?",
+      "choices": [
+        "They went to the beach.",
+        "They washed a car.",
+        "They watched a game.",
+        "They played ping pong."
+      ],
+      "correctAnswer": "They played ping pong.",
+      "translation": "「昨日ロイと海に行った？」「ううん。ロイの家の車庫で卓球をした。海岸は寒すぎたよ」「そうなんだ。来週末は一緒に海へ行けるかもね」。質問：昨日二人は何をしましたか。",
+      "explanation": "海へは行かず車庫で卓球をした。"
+    },
+    {
+      "id": "mock01-l016",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "What time should I come to your house, Kai?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "Come at seven. I finish my homework at six, but dinner isn't ready until seven."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "Okay. I'll bring some bread."
+        }
+      ],
+      "question": "What time should the visitor come?",
+      "choices": [
+        "At five.",
+        "At six.",
+        "At eight.",
+        "At seven."
+      ],
+      "correctAnswer": "At seven.",
+      "translation": "「何時に家に行けばいい、カイ？」「7時に来て。宿題は6時に終わるけど、夕食は7時までできないよ」「わかった。パンを持っていくよ」。質問：来客は何時に行けばよいですか。",
+      "explanation": "Come at seven と頼んでいる。"
+    },
+    {
+      "id": "mock01-l017",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Do you want juice with your lunch, Lucas?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "I'll have water today. I have soccer practice, and I want to save the juice for after practice."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "Sure. Here's your glass."
+        }
+      ],
+      "question": "What will Lucas drink with lunch?",
+      "choices": [
+        "Water.",
+        "Juice.",
+        "Milk.",
+        "Tea."
+      ],
+      "correctAnswer": "Water.",
+      "translation": "「昼食にジュースはどう、ルーカス？」「今日は水にするよ。サッカーの練習があるから、ジュースは練習の後にとっておきたいんだ」「いいよ。グラスをどうぞ」。質問：ルーカスは昼食と一緒に何を飲みますか。",
+      "explanation": "昼食には水、ジュースは練習の後。"
+    },
+    {
+      "id": "mock01-l018",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Did you make cookies for the party?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "Not yet. I bought some butter, but I forgot the sugar."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "I'll get it. The store is open until eight."
+        }
+      ],
+      "question": "What does the speaker offer to buy?",
+      "choices": [
+        "Milk.",
+        "Sugar.",
+        "Butter.",
+        "Cookies."
+      ],
+      "correctAnswer": "Sugar.",
+      "translation": "「パーティーのクッキーを作った？」「まだ。バターは買ったけど砂糖を忘れたよ」「買ってくるよ。店は8時まで開いてる」。質問：話し手が買うと申し出た物は何ですか。",
+      "explanation": "I'll get it の it は買い忘れた砂糖。"
+    },
+    {
+      "id": "mock01-l019",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Which train goes to the stadium?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "The ten fifteen train does, but it leaves from platform four today."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "Thanks. I was waiting at platform two."
+        }
+      ],
+      "question": "Where should the traveler wait for the train?",
+      "choices": [
+        "At platform one.",
+        "At platform five.",
+        "At platform four.",
+        "At platform two."
+      ],
+      "correctAnswer": "At platform four.",
+      "translation": "「どの電車が競技場に行きますか」「10時15分の電車です。ただ、今日は4番線から出ます」「ありがとう。2番線で待っていました」。質問：旅行者はどこで待つべきですか。",
+      "explanation": "今日の発車番線は4番線。"
+    },
+    {
+      "id": "mock01-l020",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "Speaker A",
+          "text": "Where will you eat lunch, Omar?"
+        },
+        {
+          "speaker": "Speaker B",
+          "text": "I wanted to eat in the park, but it started to rain. I'll eat in the school dining room."
+        },
+        {
+          "speaker": "Speaker A",
+          "text": "I'll join you there."
+        }
+      ],
+      "question": "Where will Omar eat lunch?",
+      "choices": [
+        "In the park.",
+        "At his home.",
+        "At a restaurant.",
+        "In the school dining room."
+      ],
+      "correctAnswer": "In the school dining room.",
+      "translation": "「どこで昼食を食べる、オマル？」「公園にしたかったけど、雨が降り始めたよ。学校の食堂で食べるね」「じゃあそこで合流するよ」。質問：オマルはどこで昼食を食べますか。",
+      "explanation": "公園から学校の食堂へ変更した。"
+    },
+    {
+      "id": "mock01-l021",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "Mina wanted to learn to draw birds. She began by looking at pictures in books. Last month she started visiting a river near her house. Now she watches birds there every Sunday and draws them in a notebook."
+        }
+      ],
+      "question": "Where does Mina watch birds on Sundays?",
+      "choices": [
+        "At the library.",
+        "In her classroom.",
+        "At a museum.",
+        "At a river."
+      ],
+      "correctAnswer": "At a river.",
+      "translation": "ミナは鳥を描けるようになりたいと思いました。まず本で鳥の絵を見ました。先月、自宅近くの川へ通い始めました。今は毎週日曜にそこで鳥を観察し、ノートに描きます。質問：ミナは日曜にどこで鳥を見ますか。",
+      "explanation": "there は直前に出てくる自宅近くの川。"
+    },
+    {
+      "id": "mock01-l022",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "There will be a bike race in Hill Park this Sunday. Riders must wear helmets. The race begins at nine, but riders should arrive at eight forty to get a number. Families can watch from the grass near the gate."
+        }
+      ],
+      "question": "Why should riders arrive early?",
+      "choices": [
+        "To get a number.",
+        "To buy a bike.",
+        "To watch another race.",
+        "To eat breakfast."
+      ],
+      "correctAnswer": "To get a number.",
+      "translation": "今度の日曜にヒル公園で自転車レースがあります。参加者はヘルメットを着用してください。レースは9時からですが、番号を受け取るため8時40分に来てください。家族は門の近くの芝生から観戦できます。質問：参加者はなぜ早く来るべきですか。",
+      "explanation": "番号を受け取るため。"
+    },
+    {
+      "id": "mock01-l023",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "Tomas found an old guitar at home. It belonged to his uncle. One string was broken, so Tomas took the guitar to a music shop. Now he practices with his uncle on Friday evenings."
+        }
+      ],
+      "question": "Why did Tomas take the guitar to a shop?",
+      "choices": [
+        "His uncle worked there.",
+        "A string was broken.",
+        "It was too small.",
+        "He wanted to sell it."
+      ],
+      "correctAnswer": "A string was broken.",
+      "translation": "トマスは家で古いギターを見つけました。それはおじのものでした。弦が1本切れていたので、楽器店に持っていきました。今は金曜の夕方におじと練習しています。質問：トマスがギターを店に持っていったのはなぜですか。",
+      "explanation": "one string was broken が理由。"
+    },
+    {
+      "id": "mock01-l024",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "Our town museum is free on Wednesdays. The front door is being repaired this week, so visitors should go in through the garden. There is a sign by the street that shows the way to the garden."
+        }
+      ],
+      "question": "How should visitors enter the museum this week?",
+      "choices": [
+        "Through the shop next door.",
+        "Through the parking lot.",
+        "Through the garden.",
+        "Through the front door."
+      ],
+      "correctAnswer": "Through the garden.",
+      "translation": "町の博物館は水曜が無料です。今週は正面玄関を修理しているので、来館者は庭から入ってください。通りのそばに庭への道を示す看板があります。質問：今週はどこから博物館に入るべきですか。",
+      "explanation": "正面玄関は修理中なので庭から入る。"
+    },
+    {
+      "id": "mock01-l025",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "Yui promised to make a cake for her brother on Friday. She woke up with a cold that day, so her father made the cake. Yui felt better in the evening and helped put candles on it."
+        }
+      ],
+      "question": "Who made the cake?",
+      "choices": [
+        "Yui.",
+        "Yui's brother.",
+        "Yui's friend.",
+        "Yui's father."
+      ],
+      "correctAnswer": "Yui's father.",
+      "translation": "ユイは金曜に弟のためにケーキを作ると約束しました。その日、風邪をひいて目を覚ましたので、お父さんがケーキを作りました。夕方にユイの具合はよくなり、ろうそくを立てるのを手伝いました。質問：ケーキは誰が作りましたか。",
+      "explanation": "ケーキを焼いたのは父。ユイはろうそくを立てるのを手伝った。"
+    },
+    {
+      "id": "mock01-l026",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "Aki has a small garden. He grows beans and carrots there. Last year rabbits ate his carrots. This spring he put a fence around the garden. Now the rabbits cannot get in."
+        }
+      ],
+      "question": "Why did Aki put up a fence?",
+      "choices": [
+        "To grow taller beans.",
+        "To help his neighbors.",
+        "To stop the wind.",
+        "To keep rabbits out."
+      ],
+      "correctAnswer": "To keep rabbits out.",
+      "translation": "アキには小さな畑があり、豆とニンジンを育てています。去年はウサギがニンジンを食べました。今年の春、畑の周りに柵を立てました。今はウサギが入れません。質問：なぜアキは柵を立てたのですか。",
+      "explanation": "畑にウサギが入らないようにするため。"
+    },
+    {
+      "id": "mock01-l027",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "Megan was going to read a book at home. Her friend asked her to go to a concert instead. Megan looked for two tickets online, but only one ticket was left. They decided to watch a film together."
+        }
+      ],
+      "question": "Why did they decide to watch a film?",
+      "choices": [
+        "Only one concert ticket was left.",
+        "The concert was too far away.",
+        "The film was about books.",
+        "The concert started very late."
+      ],
+      "correctAnswer": "Only one concert ticket was left.",
+      "translation": "メーガンは家で本を読むつもりでした。友達に代わりにコンサートへ行こうと誘われました。ネットで券を2枚探しましたが、1枚しか残っていませんでした。二人は一緒に映画を見ることにしました。質問：なぜ映画を見ることにしたのですか。",
+      "explanation": "二人分必要だったが、コンサートの券は1枚だけだった。"
+    },
+    {
+      "id": "mock01-l028",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "Last summer, Emil helped at a bakery in his town. He started work at seven each morning. First he put the bread into paper bags. Then he wrote the prices on small signs. On Fridays he also cleaned the windows."
+        }
+      ],
+      "question": "What did Emil do first each morning?",
+      "choices": [
+        "He baked cakes for customers.",
+        "He put bread into paper bags.",
+        "He wrote prices on signs.",
+        "He cleaned the windows."
+      ],
+      "correctAnswer": "He put bread into paper bags.",
+      "translation": "エミルは昨夏、町のパン屋を手伝いました。毎朝7時に仕事を始め、最初にパンを紙袋に入れました。次に小さな札に値段を書きました。金曜には窓も掃除しました。質問：エミルが毎朝最初にした仕事は何ですか。",
+      "explanation": "first の直後の文にパンを袋に入れるとある。"
+    },
+    {
+      "id": "mock01-l029",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "The library has a new rule. Children can borrow five books at a time. Please return your books within three weeks. If you need more time, call the library before the books are due."
+        }
+      ],
+      "question": "What can children do if they need the books longer?",
+      "choices": [
+        "Ask for a new card.",
+        "Take five more books home.",
+        "Call the library before the return date.",
+        "Buy the books from the library."
+      ],
+      "correctAnswer": "Call the library before the return date.",
+      "translation": "図書館に新しい決まりがあります。子どもは一度に本を5冊借りられます。3週間以内に返してください。もっと長く借りたい場合は返却期限前に図書館へ電話してください。質問：もっと長く借りたいときはどうできますか。",
+      "explanation": "期限の前に図書館へ連絡する。"
+    },
+    {
+      "id": "mock01-l030",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "Narrator",
+          "text": "Ben's class wanted to raise money for the animal shelter. They first planned to wash cars, but the water at school was turned off for repairs. They sold used books instead and gave the money to the shelter the next day."
+        }
+      ],
+      "question": "How did the class raise money?",
+      "choices": [
+        "By washing cars.",
+        "By repairing the school.",
+        "By walking the animals.",
+        "By selling used books."
+      ],
+      "correctAnswer": "By selling used books.",
+      "translation": "ベンのクラスは動物保護施設のためにお金を集めようとしました。最初は車を洗う予定でしたが、修理で学校の水が止まっていました。代わりに古本を売り、その翌日にお金を施設へ渡しました。質問：クラスはどうやってお金を集めましたか。",
+      "explanation": "水が使えず、代わりに古本を売った。"
+    }
+  ]
+}

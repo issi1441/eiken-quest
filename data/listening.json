@@ -738,5 +738,237 @@
     "translation": "今週土曜に図書館で本の販売会があります。子供向けの本は1冊1ドルです。売上は図書館の新しい本を買うために使われます。",
     "explanation": "お金の用途は新しい本の購入。",
     "category": "リスニング"
+  },
+  {
+    "id": "l031",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 1,
+    "script": [
+      {
+        "speaker": "Speaker A",
+        "text": "Do you have an extra pencil? I left mine at home."
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "Yes. You can use this one.",
+      "I live next to the park.",
+      "It starts in June."
+    ],
+    "correctAnswer": "Yes. You can use this one.",
+    "translation": "予備の鉛筆を持ってる？ 自分のを家に置いてきたんだ。／うん。これを使っていいよ。",
+    "explanation": "extra は「予備の」。鉛筆を貸す申し出が自然。"
+  },
+  {
+    "id": "l032",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 1,
+    "script": [
+      {
+        "speaker": "Speaker A",
+        "text": "I'm making some soup. Could you wash these carrots for me?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "Sure. I'll wash them now.",
+      "No, I went home by bus.",
+      "There are two spoons on the table."
+    ],
+    "correctAnswer": "Sure. I'll wash them now.",
+    "translation": "スープを作っているんだ。このニンジンを洗ってくれる？／いいよ。今洗うね。",
+    "explanation": "Could you は依頼。them は carrots を指す。"
+  },
+  {
+    "id": "l033",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 1,
+    "script": [
+      {
+        "speaker": "Speaker A",
+        "text": "Excuse me, is this the bus for the art museum?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "No, you need bus number five.",
+      "Yes, I can paint the wall.",
+      "The museum is very old."
+    ],
+    "correctAnswer": "No, you need bus number five.",
+    "translation": "すみません、このバスは美術館行きですか。／いいえ、5番のバスに乗ってください。",
+    "explanation": "行き先の確認なので、違う場合に正しいバスを教える返答が自然。"
+  },
+  {
+    "id": "l034",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 2,
+    "script": [
+      {
+        "speaker": "Speaker A",
+        "text": "Did you bring the basketball, Noah?"
+      },
+      {
+        "speaker": "Speaker B",
+        "text": "No, I brought two bottles of water. Yuki has the ball."
+      },
+      {
+        "speaker": "Speaker A",
+        "text": "Great. I'll put the water beside the bench."
+      }
+    ],
+    "question": "What did Noah bring?",
+    "choices": [
+      "Two bottles of water.",
+      "A basketball.",
+      "A bench.",
+      "Two towels."
+    ],
+    "correctAnswer": "Two bottles of water.",
+    "translation": "「ノア、バスケットボール持ってきた？」「ううん、水を2本持ってきた。ボールはユキが持ってるよ」「よかった。水はベンチの横に置くね」。質問：ノアは何を持ってきましたか。",
+    "explanation": "ノアが持参したのは a basketball ではなく two bottles of water。"
+  },
+  {
+    "id": "l035",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 2,
+    "script": [
+      {
+        "speaker": "Speaker A",
+        "text": "Would you like to meet at the station at ten?"
+      },
+      {
+        "speaker": "Speaker B",
+        "text": "I have a piano lesson until ten. How about eleven?"
+      },
+      {
+        "speaker": "Speaker A",
+        "text": "That's fine. Let's meet by the ticket office."
+      }
+    ],
+    "question": "What time will they meet?",
+    "choices": [
+      "At eleven.",
+      "At ten.",
+      "At nine.",
+      "At twelve."
+    ],
+    "correctAnswer": "At eleven.",
+    "translation": "「10時に駅で会う？」「10時までピアノのレッスンがあるんだ。11時はどう？」「いいよ。切符売り場のそばで会おう」。質問：何時に会いますか。",
+    "explanation": "10時の提案を変更し、11時に同意している。"
+  },
+  {
+    "id": "l036",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 2,
+    "script": [
+      {
+        "speaker": "Speaker A",
+        "text": "How was the lake, Ben?"
+      },
+      {
+        "speaker": "Speaker B",
+        "text": "We didn't go to the lake. It was too windy, so we visited a small museum instead."
+      },
+      {
+        "speaker": "Speaker A",
+        "text": "Did you enjoy it?"
+      },
+      {
+        "speaker": "Speaker B",
+        "text": "Yes. I bought a postcard for my sister."
+      }
+    ],
+    "question": "Where did Ben go instead of the lake?",
+    "choices": [
+      "To a small museum.",
+      "To a sports center.",
+      "To the post office.",
+      "To his sister's house."
+    ],
+    "correctAnswer": "To a small museum.",
+    "translation": "「湖はどうだった、ベン？」「湖には行かなかったよ。風が強すぎたから、代わりに小さな博物館に行った」「楽しかった？」「うん。妹に絵はがきを買ったよ」。質問：ベンは湖の代わりにどこへ行きましたか。",
+    "explanation": "instead は「その代わりに」。代わりに行った場所は博物館。"
+  },
+  {
+    "id": "l037",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 3,
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Kim planned to go skating on Saturday. She forgot her gloves, so she went back home. When she got to the skating rink, her friend Jo was waiting by the door."
+      }
+    ],
+    "question": "Why did Kim go back home?",
+    "choices": [
+      "She forgot her gloves.",
+      "She left her skates at the rink.",
+      "Her friend was at home.",
+      "The skating rink was closed."
+    ],
+    "correctAnswer": "She forgot her gloves.",
+    "translation": "キムは土曜にスケートへ行くつもりでした。手袋を忘れたので家に戻りました。スケート場に着くと友達のジョーがドアのそばで待っていました。質問：キムが家に戻ったのはなぜですか。",
+    "explanation": "forgot her gloves が、so she went back home の理由。"
+  },
+  {
+    "id": "l038",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 3,
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "There is a new book box in Oak Park. Anyone can take a book home. You do not have to bring a book to use the box. Please put the lid back on the box so the books stay dry."
+      }
+    ],
+    "question": "What should people do after they use the box?",
+    "choices": [
+      "Put the lid back on the box.",
+      "Bring back the same book.",
+      "Pay at the park office.",
+      "Leave the box open."
+    ],
+    "correctAnswer": "Put the lid back on the box.",
+    "translation": "オーク公園には新しい本の箱があります。だれでも本を持って帰れます。箱を利用するときに本を持ってくる必要はありません。本がぬれないよう箱のふたを元に戻してください。質問：箱を使った後、何をすべきですか。",
+    "explanation": "最後の文でふたを元に戻すよう頼んでいる。"
+  },
+  {
+    "id": "l039",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 3,
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Hiro and his cousin were making a birdhouse. Hiro cut the wood, and his cousin painted it green. They wanted to put it in a tree, but the paint was still wet. They waited until the next morning."
+      }
+    ],
+    "question": "Why did they wait until the next morning?",
+    "choices": [
+      "The paint was still wet.",
+      "The tree was too tall.",
+      "They needed more wood.",
+      "They had lost the birdhouse."
+    ],
+    "correctAnswer": "The paint was still wet.",
+    "translation": "ヒロといとこは鳥の巣箱を作っていました。ヒロが木を切り、いとこが緑色に塗りました。木に取り付けたかったのですが、塗料がまだ乾いていませんでした。二人は翌朝まで待ちました。質問：なぜ翌朝まで待ちましたか。",
+    "explanation": "the paint was still wet が待った理由。"
   }
 ]

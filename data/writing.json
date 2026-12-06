@@ -153,5 +153,160 @@
     ],
     "minWords": 25,
     "maxWords": 35
+  },
+  {
+    "id": "we06",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI heard you helped at a festival last weekend. What did you do there? Who helped you?\nYour friend,\nNora",
+    "questions": [
+      "What did you do there?",
+      "Who helped you?"
+    ],
+    "sample": "I sold cookies at the school festival. My cousin Yui helped me, and we gave the money to the library.",
+    "checkpoints": [
+      "担当したこと",
+      "一緒に手伝った人"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we07",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI want to start reading in English. I heard that you read English books. What kind of book should I read first? Where can I find one?\nYour friend,\nFinn",
+    "questions": [
+      "What kind of book should I read first?",
+      "Where can I find one?"
+    ],
+    "sample": "You should start with a short story about animals. You can find a book like that at our town library.",
+    "checkpoints": [
+      "すすめる本の種類",
+      "本を見つけられる場所"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we08",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nWe are going to make lunch together on Sunday. What would you like to make? What should I bring?\nYour friend,\nElena",
+    "questions": [
+      "What would you like to make?",
+      "What should I bring?"
+    ],
+    "sample": "I would like to make vegetable soup. Please bring two carrots and some onions. I already have potatoes at home.",
+    "checkpoints": [
+      "一緒に作りたい物",
+      "持ってきてほしい物"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we09",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI am visiting your city this winter. I want to spend a day outside. Where should I go? What can I do there?\nYour friend,\nSam",
+    "questions": [
+      "Where should I go?",
+      "What can I do there?"
+    ],
+    "sample": "You should go to Lake Park. You can go skating there in winter, and the park has a place to rent skates.",
+    "checkpoints": [
+      "訪れる場所",
+      "そこでできること"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we10",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nI heard you made a present for your friend. What did you make? How long did it take?\nYour friend,\nLiam",
+    "questions": [
+      "What did you make?",
+      "How long did it take?"
+    ],
+    "sample": "I made a small photo book for my friend. It took about two hours because I chose the pictures carefully.",
+    "checkpoints": [
+      "作った物",
+      "かかった時間"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "wo06",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Do you think students should learn to cook at school?",
+    "sample": "Yes, I think students should learn to cook at school. First, they can make healthy meals for themselves. Second, cooking together teaches students how to work as a team.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo07",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Which do you like better, visiting a museum or visiting a zoo?",
+    "sample": "I like visiting a museum better. First, I can learn about things that people used long ago. Second, I can enjoy looking at the museum's pictures even on rainy days.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo08",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Do you like reading a book before bed?",
+    "sample": "Yes, I like reading a book before bed. First, it helps me relax after a busy day. Second, I can learn new words when I read a little every night.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo09",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Would you like to visit another country with your family?",
+    "sample": "Yes, I would like to visit another country with my family. First, I want to try local food. Second, I can use English when I talk to people there.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo10",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Do you think parks should have more trees?",
+    "sample": "Yes, I think parks should have more trees. First, trees give people shade on hot days. Second, birds can use the trees to build their nests and raise their young.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
   }
 ]
