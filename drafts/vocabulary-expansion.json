@@ -1,0 +1,6655 @@
+{
+  "status": "draft-not-for-runtime",
+  "note": "追加候補。既存170件と見出し語が重複しないことを検証済み。各語の意味・品詞・級相当性、自然な例文と訳、解説・選択肢は統合前に校閲する。800語・200熟語は本アプリ独自の目標数で公式語彙リストではない。",
+  "baseCount": 170,
+  "targets": {
+    "words": 800,
+    "idioms": 200
+  },
+  "counts": {
+    "words": 670,
+    "idioms": 160
+  },
+  "items": [
+    {
+      "id": "vx0001",
+      "grade": "3",
+      "question": "achieve",
+      "category": "動詞",
+      "translation": "達成する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0002",
+      "grade": "3",
+      "question": "add",
+      "category": "動詞",
+      "translation": "加える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0003",
+      "grade": "3",
+      "question": "admire",
+      "category": "動詞",
+      "translation": "感心する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0004",
+      "grade": "3",
+      "question": "advise",
+      "category": "動詞",
+      "translation": "助言する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0005",
+      "grade": "3",
+      "question": "agree",
+      "category": "動詞",
+      "translation": "同意する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0006",
+      "grade": "3",
+      "question": "answer",
+      "category": "動詞",
+      "translation": "答える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0007",
+      "grade": "3",
+      "question": "apologize",
+      "category": "動詞",
+      "translation": "謝る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0008",
+      "grade": "3",
+      "question": "ask",
+      "category": "動詞",
+      "translation": "尋ねる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0009",
+      "grade": "3",
+      "question": "attend",
+      "category": "動詞",
+      "translation": "出席する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0010",
+      "grade": "3",
+      "question": "attack",
+      "category": "動詞",
+      "translation": "攻撃する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0011",
+      "grade": "3",
+      "question": "begin",
+      "category": "動詞",
+      "translation": "始まる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0012",
+      "grade": "3",
+      "question": "belong",
+      "category": "動詞",
+      "translation": "所属する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0013",
+      "grade": "3",
+      "question": "break",
+      "category": "動詞",
+      "translation": "壊す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0014",
+      "grade": "3",
+      "question": "bring",
+      "category": "動詞",
+      "translation": "持ってくる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0015",
+      "grade": "3",
+      "question": "build",
+      "category": "動詞",
+      "translation": "建てる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0016",
+      "grade": "3",
+      "question": "burn",
+      "category": "動詞",
+      "translation": "燃える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0017",
+      "grade": "3",
+      "question": "buy",
+      "category": "動詞",
+      "translation": "買う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0018",
+      "grade": "3",
+      "question": "call",
+      "category": "動詞",
+      "translation": "電話する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0019",
+      "grade": "3",
+      "question": "cancel",
+      "category": "動詞",
+      "translation": "取り消す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0020",
+      "grade": "3",
+      "question": "carry",
+      "category": "動詞",
+      "translation": "運ぶ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0021",
+      "grade": "3",
+      "question": "catch",
+      "category": "動詞",
+      "translation": "捕まえる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0022",
+      "grade": "3",
+      "question": "celebrate",
+      "category": "動詞",
+      "translation": "祝う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0023",
+      "grade": "3",
+      "question": "change",
+      "category": "動詞",
+      "translation": "変える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0024",
+      "grade": "3",
+      "question": "check",
+      "category": "動詞",
+      "translation": "確認する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0025",
+      "grade": "3",
+      "question": "clean",
+      "category": "動詞",
+      "translation": "掃除する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0026",
+      "grade": "3",
+      "question": "climb",
+      "category": "動詞",
+      "translation": "登る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0027",
+      "grade": "3",
+      "question": "close",
+      "category": "動詞",
+      "translation": "閉じる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0028",
+      "grade": "3",
+      "question": "cook",
+      "category": "動詞",
+      "translation": "料理する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0029",
+      "grade": "3",
+      "question": "copy",
+      "category": "動詞",
+      "translation": "写す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0030",
+      "grade": "3",
+      "question": "count",
+      "category": "動詞",
+      "translation": "数える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0031",
+      "grade": "3",
+      "question": "cover",
+      "category": "動詞",
+      "translation": "覆う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0032",
+      "grade": "3",
+      "question": "create",
+      "category": "動詞",
+      "translation": "作り出す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0033",
+      "grade": "3",
+      "question": "cry",
+      "category": "動詞",
+      "translation": "泣く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0034",
+      "grade": "3",
+      "question": "cut",
+      "category": "動詞",
+      "translation": "切る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0035",
+      "grade": "3",
+      "question": "dance",
+      "category": "動詞",
+      "translation": "踊る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0036",
+      "grade": "3",
+      "question": "depend",
+      "category": "動詞",
+      "translation": "頼る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0037",
+      "grade": "3",
+      "question": "describe",
+      "category": "動詞",
+      "translation": "描写する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0038",
+      "grade": "3",
+      "question": "develop",
+      "category": "動詞",
+      "translation": "発展させる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0039",
+      "grade": "3",
+      "question": "die",
+      "category": "動詞",
+      "translation": "死ぬ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0040",
+      "grade": "3",
+      "question": "disagree",
+      "category": "動詞",
+      "translation": "意見が合わない",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0041",
+      "grade": "3",
+      "question": "drop",
+      "category": "動詞",
+      "translation": "落とす",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0042",
+      "grade": "3",
+      "question": "earn",
+      "category": "動詞",
+      "translation": "稼ぐ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0043",
+      "grade": "3",
+      "question": "eat",
+      "category": "動詞",
+      "translation": "食べる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0044",
+      "grade": "3",
+      "question": "enjoy",
+      "category": "動詞",
+      "translation": "楽しむ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0045",
+      "grade": "3",
+      "question": "escape",
+      "category": "動詞",
+      "translation": "逃げる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0046",
+      "grade": "3",
+      "question": "exchange",
+      "category": "動詞",
+      "translation": "交換する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0047",
+      "grade": "3",
+      "question": "expect",
+      "category": "動詞",
+      "translation": "予期する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0048",
+      "grade": "3",
+      "question": "fail",
+      "category": "動詞",
+      "translation": "失敗する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0049",
+      "grade": "3",
+      "question": "feed",
+      "category": "動詞",
+      "translation": "えさを与える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0050",
+      "grade": "3",
+      "question": "feel",
+      "category": "動詞",
+      "translation": "感じる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0051",
+      "grade": "3",
+      "question": "fight",
+      "category": "動詞",
+      "translation": "戦う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0052",
+      "grade": "3",
+      "question": "fix",
+      "category": "動詞",
+      "translation": "直す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0053",
+      "grade": "3",
+      "question": "fly",
+      "category": "動詞",
+      "translation": "飛ぶ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0054",
+      "grade": "3",
+      "question": "grow",
+      "category": "動詞",
+      "translation": "育つ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0055",
+      "grade": "3",
+      "question": "hang",
+      "category": "動詞",
+      "translation": "つるす",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0056",
+      "grade": "3",
+      "question": "hate",
+      "category": "動詞",
+      "translation": "嫌う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0057",
+      "grade": "3",
+      "question": "hear",
+      "category": "動詞",
+      "translation": "聞こえる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0058",
+      "grade": "3",
+      "question": "help",
+      "category": "動詞",
+      "translation": "手伝う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0059",
+      "grade": "3",
+      "question": "hold",
+      "category": "動詞",
+      "translation": "握る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0060",
+      "grade": "3",
+      "question": "hope",
+      "category": "動詞",
+      "translation": "望む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0061",
+      "grade": "3",
+      "question": "hurt",
+      "category": "動詞",
+      "translation": "傷つける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0062",
+      "grade": "3",
+      "question": "imagine",
+      "category": "動詞",
+      "translation": "想像する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0063",
+      "grade": "3",
+      "question": "include",
+      "category": "動詞",
+      "translation": "含む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0064",
+      "grade": "3",
+      "question": "increase",
+      "category": "動詞",
+      "translation": "増える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0065",
+      "grade": "3",
+      "question": "interview",
+      "category": "動詞",
+      "translation": "面接する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0066",
+      "grade": "3",
+      "question": "invent",
+      "category": "動詞",
+      "translation": "発明する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0067",
+      "grade": "3",
+      "question": "kill",
+      "category": "動詞",
+      "translation": "殺す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0068",
+      "grade": "3",
+      "question": "knock",
+      "category": "動詞",
+      "translation": "ノックする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0069",
+      "grade": "3",
+      "question": "laugh",
+      "category": "動詞",
+      "translation": "笑う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0070",
+      "grade": "3",
+      "question": "leave",
+      "category": "動詞",
+      "translation": "去る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0071",
+      "grade": "3",
+      "question": "let",
+      "category": "動詞",
+      "translation": "〜させる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0072",
+      "grade": "3",
+      "question": "lie",
+      "category": "動詞",
+      "translation": "横たわる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0073",
+      "grade": "3",
+      "question": "lift",
+      "category": "動詞",
+      "translation": "持ち上げる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0074",
+      "grade": "3",
+      "question": "listen",
+      "category": "動詞",
+      "translation": "耳を傾ける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0075",
+      "grade": "3",
+      "question": "live",
+      "category": "動詞",
+      "translation": "住む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0076",
+      "grade": "3",
+      "question": "look",
+      "category": "動詞",
+      "translation": "見る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0077",
+      "grade": "3",
+      "question": "love",
+      "category": "動詞",
+      "translation": "大好きである",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0078",
+      "grade": "3",
+      "question": "manage",
+      "category": "動詞",
+      "translation": "何とかやり遂げる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0079",
+      "grade": "3",
+      "question": "marry",
+      "category": "動詞",
+      "translation": "結婚する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0080",
+      "grade": "3",
+      "question": "meet",
+      "category": "動詞",
+      "translation": "会う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0081",
+      "grade": "3",
+      "question": "mention",
+      "category": "動詞",
+      "translation": "言及する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0082",
+      "grade": "3",
+      "question": "move",
+      "category": "動詞",
+      "translation": "移動する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0083",
+      "grade": "3",
+      "question": "need",
+      "category": "動詞",
+      "translation": "必要とする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0084",
+      "grade": "3",
+      "question": "open",
+      "category": "動詞",
+      "translation": "開ける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0085",
+      "grade": "3",
+      "question": "paint",
+      "category": "動詞",
+      "translation": "絵を描く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0086",
+      "grade": "3",
+      "question": "pay",
+      "category": "動詞",
+      "translation": "支払う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0087",
+      "grade": "3",
+      "question": "perform",
+      "category": "動詞",
+      "translation": "演じる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0088",
+      "grade": "3",
+      "question": "play",
+      "category": "動詞",
+      "translation": "遊ぶ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0089",
+      "grade": "3",
+      "question": "point",
+      "category": "動詞",
+      "translation": "指し示す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0090",
+      "grade": "3",
+      "question": "prefer",
+      "category": "動詞",
+      "translation": "より好む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0091",
+      "grade": "3",
+      "question": "print",
+      "category": "動詞",
+      "translation": "印刷する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0092",
+      "grade": "3",
+      "question": "produce",
+      "category": "動詞",
+      "translation": "生産する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0093",
+      "grade": "3",
+      "question": "pull",
+      "category": "動詞",
+      "translation": "引く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0094",
+      "grade": "3",
+      "question": "push",
+      "category": "動詞",
+      "translation": "押す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0095",
+      "grade": "3",
+      "question": "put",
+      "category": "動詞",
+      "translation": "置く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0096",
+      "grade": "3",
+      "question": "raise",
+      "category": "動詞",
+      "translation": "上げる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0097",
+      "grade": "3",
+      "question": "read",
+      "category": "動詞",
+      "translation": "読む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0098",
+      "grade": "3",
+      "question": "record",
+      "category": "動詞",
+      "translation": "記録する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0099",
+      "grade": "3",
+      "question": "recycle",
+      "category": "動詞",
+      "translation": "再利用する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0100",
+      "grade": "3",
+      "question": "reduce",
+      "category": "動詞",
+      "translation": "減らす",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0101",
+      "grade": "3",
+      "question": "relax",
+      "category": "動詞",
+      "translation": "くつろぐ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0102",
+      "grade": "3",
+      "question": "repeat",
+      "category": "動詞",
+      "translation": "繰り返す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0103",
+      "grade": "3",
+      "question": "rest",
+      "category": "動詞",
+      "translation": "休む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0104",
+      "grade": "3",
+      "question": "ride",
+      "category": "動詞",
+      "translation": "乗る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0105",
+      "grade": "3",
+      "question": "rise",
+      "category": "動詞",
+      "translation": "上昇する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0106",
+      "grade": "3",
+      "question": "run",
+      "category": "動詞",
+      "translation": "走る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0107",
+      "grade": "3",
+      "question": "say",
+      "category": "動詞",
+      "translation": "言う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0108",
+      "grade": "3",
+      "question": "search",
+      "category": "動詞",
+      "translation": "捜す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0109",
+      "grade": "3",
+      "question": "sell",
+      "category": "動詞",
+      "translation": "売る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0110",
+      "grade": "3",
+      "question": "send",
+      "category": "動詞",
+      "translation": "送る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0111",
+      "grade": "3",
+      "question": "serve",
+      "category": "動詞",
+      "translation": "提供する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0112",
+      "grade": "3",
+      "question": "shake",
+      "category": "動詞",
+      "translation": "振る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0113",
+      "grade": "3",
+      "question": "show",
+      "category": "動詞",
+      "translation": "見せる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0114",
+      "grade": "3",
+      "question": "shout",
+      "category": "動詞",
+      "translation": "叫ぶ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0115",
+      "grade": "3",
+      "question": "sing",
+      "category": "動詞",
+      "translation": "歌う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0116",
+      "grade": "3",
+      "question": "sit",
+      "category": "動詞",
+      "translation": "座る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0117",
+      "grade": "3",
+      "question": "smile",
+      "category": "動詞",
+      "translation": "ほほえむ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0118",
+      "grade": "3",
+      "question": "snow",
+      "category": "動詞",
+      "translation": "雪が降る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0119",
+      "grade": "3",
+      "question": "sound",
+      "category": "動詞",
+      "translation": "〜に聞こえる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0120",
+      "grade": "3",
+      "question": "speak",
+      "category": "動詞",
+      "translation": "話す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0121",
+      "grade": "3",
+      "question": "start",
+      "category": "動詞",
+      "translation": "始める",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0122",
+      "grade": "3",
+      "question": "stay",
+      "category": "動詞",
+      "translation": "滞在する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0123",
+      "grade": "3",
+      "question": "steal",
+      "category": "動詞",
+      "translation": "盗む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0124",
+      "grade": "3",
+      "question": "stop",
+      "category": "動詞",
+      "translation": "止まる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0125",
+      "grade": "3",
+      "question": "study",
+      "category": "動詞",
+      "translation": "勉強する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0126",
+      "grade": "3",
+      "question": "succeed",
+      "category": "動詞",
+      "translation": "成功する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0127",
+      "grade": "3",
+      "question": "swim",
+      "category": "動詞",
+      "translation": "泳ぐ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0128",
+      "grade": "3",
+      "question": "teach",
+      "category": "動詞",
+      "translation": "教える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0129",
+      "grade": "3",
+      "question": "tell",
+      "category": "動詞",
+      "translation": "伝える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0130",
+      "grade": "3",
+      "question": "thank",
+      "category": "動詞",
+      "translation": "感謝する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0131",
+      "grade": "3",
+      "question": "think",
+      "category": "動詞",
+      "translation": "考える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0132",
+      "grade": "3",
+      "question": "throw",
+      "category": "動詞",
+      "translation": "投げる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0133",
+      "grade": "3",
+      "question": "touch",
+      "category": "動詞",
+      "translation": "触れる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0134",
+      "grade": "3",
+      "question": "train",
+      "category": "動詞",
+      "translation": "訓練する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0135",
+      "grade": "3",
+      "question": "try",
+      "category": "動詞",
+      "translation": "試みる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0136",
+      "grade": "3",
+      "question": "turn",
+      "category": "動詞",
+      "translation": "曲がる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0137",
+      "grade": "3",
+      "question": "understand",
+      "category": "動詞",
+      "translation": "理解する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0138",
+      "grade": "3",
+      "question": "use",
+      "category": "動詞",
+      "translation": "使う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0139",
+      "grade": "3",
+      "question": "wait",
+      "category": "動詞",
+      "translation": "待つ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0140",
+      "grade": "3",
+      "question": "walk",
+      "category": "動詞",
+      "translation": "歩く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0141",
+      "grade": "3",
+      "question": "wash",
+      "category": "動詞",
+      "translation": "洗う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0142",
+      "grade": "3",
+      "question": "watch",
+      "category": "動詞",
+      "translation": "じっと見る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0143",
+      "grade": "3",
+      "question": "wear",
+      "category": "動詞",
+      "translation": "身につけている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0144",
+      "grade": "3",
+      "question": "win",
+      "category": "動詞",
+      "translation": "勝つ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0145",
+      "grade": "3",
+      "question": "wish",
+      "category": "動詞",
+      "translation": "願う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0146",
+      "grade": "3",
+      "question": "work",
+      "category": "動詞",
+      "translation": "働く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0147",
+      "grade": "3",
+      "question": "worry",
+      "category": "動詞",
+      "translation": "心配する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0148",
+      "grade": "3",
+      "question": "write",
+      "category": "動詞",
+      "translation": "書く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0149",
+      "grade": "3",
+      "question": "act",
+      "category": "動詞",
+      "translation": "行動する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0150",
+      "grade": "3",
+      "question": "announce",
+      "category": "動詞",
+      "translation": "発表する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0151",
+      "grade": "3",
+      "question": "arrange",
+      "category": "動詞",
+      "translation": "手配する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0152",
+      "grade": "3",
+      "question": "boil",
+      "category": "動詞",
+      "translation": "沸騰する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0153",
+      "grade": "3",
+      "question": "breathe",
+      "category": "動詞",
+      "translation": "呼吸する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0154",
+      "grade": "3",
+      "question": "brush",
+      "category": "動詞",
+      "translation": "ブラシをかける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0155",
+      "grade": "3",
+      "question": "communicate",
+      "category": "動詞",
+      "translation": "意思を伝え合う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0156",
+      "grade": "3",
+      "question": "complete",
+      "category": "動詞",
+      "translation": "完成させる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0157",
+      "grade": "3",
+      "question": "connect",
+      "category": "動詞",
+      "translation": "つなぐ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0158",
+      "grade": "3",
+      "question": "control",
+      "category": "動詞",
+      "translation": "制御する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0159",
+      "grade": "3",
+      "question": "cost",
+      "category": "動詞",
+      "translation": "費用がかかる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0160",
+      "grade": "3",
+      "question": "damage",
+      "category": "動詞",
+      "translation": "損傷させる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0161",
+      "grade": "3",
+      "question": "design",
+      "category": "動詞",
+      "translation": "設計する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0162",
+      "grade": "3",
+      "question": "divide",
+      "category": "動詞",
+      "translation": "分ける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0163",
+      "grade": "3",
+      "question": "dry",
+      "category": "動詞",
+      "translation": "乾かす",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0164",
+      "grade": "3",
+      "question": "encourage",
+      "category": "動詞",
+      "translation": "励ます",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0165",
+      "grade": "3",
+      "question": "exercise",
+      "category": "動詞",
+      "translation": "運動する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0166",
+      "grade": "3",
+      "question": "exist",
+      "category": "動詞",
+      "translation": "存在する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0167",
+      "grade": "3",
+      "question": "express",
+      "category": "動詞",
+      "translation": "表現する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0168",
+      "grade": "3",
+      "question": "face",
+      "category": "動詞",
+      "translation": "直面する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0169",
+      "grade": "3",
+      "question": "flow",
+      "category": "動詞",
+      "translation": "流れる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0170",
+      "grade": "3",
+      "question": "fold",
+      "category": "動詞",
+      "translation": "折りたたむ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0171",
+      "grade": "3",
+      "question": "greet",
+      "category": "動詞",
+      "translation": "あいさつする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0172",
+      "grade": "3",
+      "question": "guide",
+      "category": "動詞",
+      "translation": "案内する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0173",
+      "grade": "3",
+      "question": "heat",
+      "category": "動詞",
+      "translation": "加熱する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0174",
+      "grade": "3",
+      "question": "impress",
+      "category": "動詞",
+      "translation": "感銘を与える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0175",
+      "grade": "3",
+      "question": "inform",
+      "category": "動詞",
+      "translation": "知らせる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0176",
+      "grade": "3",
+      "question": "last",
+      "category": "動詞",
+      "translation": "続く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0177",
+      "grade": "3",
+      "question": "mark",
+      "category": "動詞",
+      "translation": "印をつける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0178",
+      "grade": "3",
+      "question": "measure",
+      "category": "動詞",
+      "translation": "測る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0179",
+      "grade": "3",
+      "question": "mix",
+      "category": "動詞",
+      "translation": "混ぜる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0180",
+      "grade": "3",
+      "question": "name",
+      "category": "動詞",
+      "translation": "名付ける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0181",
+      "grade": "3",
+      "question": "pack",
+      "category": "動詞",
+      "translation": "荷造りする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0182",
+      "grade": "3",
+      "question": "park",
+      "category": "動詞",
+      "translation": "駐車する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0183",
+      "grade": "3",
+      "question": "plant",
+      "category": "動詞",
+      "translation": "植える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0184",
+      "grade": "3",
+      "question": "pour",
+      "category": "動詞",
+      "translation": "注ぐ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0185",
+      "grade": "3",
+      "question": "press",
+      "category": "動詞",
+      "translation": "押す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0186",
+      "grade": "3",
+      "question": "prevent",
+      "category": "動詞",
+      "translation": "防ぐ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0187",
+      "grade": "3",
+      "question": "realize",
+      "category": "動詞",
+      "translation": "気づく",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0188",
+      "grade": "3",
+      "question": "recommend",
+      "category": "動詞",
+      "translation": "勧める",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0189",
+      "grade": "3",
+      "question": "remove",
+      "category": "動詞",
+      "translation": "取り除く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0190",
+      "grade": "3",
+      "question": "replace",
+      "category": "動詞",
+      "translation": "取り替える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0191",
+      "grade": "3",
+      "question": "report",
+      "category": "動詞",
+      "translation": "報告する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0192",
+      "grade": "3",
+      "question": "rescue",
+      "category": "動詞",
+      "translation": "救助する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0193",
+      "grade": "3",
+      "question": "respect",
+      "category": "動詞",
+      "translation": "尊敬する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0194",
+      "grade": "3",
+      "question": "ring",
+      "category": "動詞",
+      "translation": "鳴る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0195",
+      "grade": "3",
+      "question": "roll",
+      "category": "動詞",
+      "translation": "転がる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0196",
+      "grade": "3",
+      "question": "separate",
+      "category": "動詞",
+      "translation": "分ける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0197",
+      "grade": "3",
+      "question": "set",
+      "category": "動詞",
+      "translation": "設置する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0198",
+      "grade": "3",
+      "question": "smell",
+      "category": "動詞",
+      "translation": "においがする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0199",
+      "grade": "3",
+      "question": "sort",
+      "category": "動詞",
+      "translation": "分類する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0200",
+      "grade": "3",
+      "question": "spread",
+      "category": "動詞",
+      "translation": "広がる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0201",
+      "grade": "3",
+      "question": "ability",
+      "category": "名詞",
+      "translation": "能力",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0202",
+      "grade": "3",
+      "question": "activity",
+      "category": "名詞",
+      "translation": "活動",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0203",
+      "grade": "3",
+      "question": "actor",
+      "category": "名詞",
+      "translation": "俳優",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0204",
+      "grade": "3",
+      "question": "actress",
+      "category": "名詞",
+      "translation": "女優",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0205",
+      "grade": "3",
+      "question": "adult",
+      "category": "名詞",
+      "translation": "大人",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0206",
+      "grade": "3",
+      "question": "advantage",
+      "category": "名詞",
+      "translation": "利点",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0207",
+      "grade": "3",
+      "question": "advertisement",
+      "category": "名詞",
+      "translation": "広告",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0208",
+      "grade": "3",
+      "question": "age",
+      "category": "名詞",
+      "translation": "年齢",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0209",
+      "grade": "3",
+      "question": "air",
+      "category": "名詞",
+      "translation": "空気",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0210",
+      "grade": "3",
+      "question": "airport",
+      "category": "名詞",
+      "translation": "空港",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0211",
+      "grade": "3",
+      "question": "album",
+      "category": "名詞",
+      "translation": "アルバム",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0212",
+      "grade": "3",
+      "question": "animal",
+      "category": "名詞",
+      "translation": "動物",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0213",
+      "grade": "3",
+      "question": "area",
+      "category": "名詞",
+      "translation": "地域",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0214",
+      "grade": "3",
+      "question": "art",
+      "category": "名詞",
+      "translation": "芸術",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0215",
+      "grade": "3",
+      "question": "article",
+      "category": "名詞",
+      "translation": "記事",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0216",
+      "grade": "3",
+      "question": "artist",
+      "category": "名詞",
+      "translation": "芸術家",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0217",
+      "grade": "3",
+      "question": "audience",
+      "category": "名詞",
+      "translation": "観客",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0218",
+      "grade": "3",
+      "question": "autumn",
+      "category": "名詞",
+      "translation": "秋",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0219",
+      "grade": "3",
+      "question": "bag",
+      "category": "名詞",
+      "translation": "かばん",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0220",
+      "grade": "3",
+      "question": "ball",
+      "category": "名詞",
+      "translation": "ボール",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0221",
+      "grade": "3",
+      "question": "bank",
+      "category": "名詞",
+      "translation": "銀行",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0222",
+      "grade": "3",
+      "question": "baseball",
+      "category": "名詞",
+      "translation": "野球",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0223",
+      "grade": "3",
+      "question": "basket",
+      "category": "名詞",
+      "translation": "かご",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0224",
+      "grade": "3",
+      "question": "basketball",
+      "category": "名詞",
+      "translation": "バスケットボール",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0225",
+      "grade": "3",
+      "question": "bathroom",
+      "category": "名詞",
+      "translation": "浴室",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0226",
+      "grade": "3",
+      "question": "beach",
+      "category": "名詞",
+      "translation": "浜辺",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0227",
+      "grade": "3",
+      "question": "bedroom",
+      "category": "名詞",
+      "translation": "寝室",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0228",
+      "grade": "3",
+      "question": "bell",
+      "category": "名詞",
+      "translation": "ベル",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0229",
+      "grade": "3",
+      "question": "bicycle",
+      "category": "名詞",
+      "translation": "自転車",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0230",
+      "grade": "3",
+      "question": "bird",
+      "category": "名詞",
+      "translation": "鳥",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0231",
+      "grade": "3",
+      "question": "birthday",
+      "category": "名詞",
+      "translation": "誕生日",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0232",
+      "grade": "3",
+      "question": "blanket",
+      "category": "名詞",
+      "translation": "毛布",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0233",
+      "grade": "3",
+      "question": "board",
+      "category": "名詞",
+      "translation": "板",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0234",
+      "grade": "3",
+      "question": "boat",
+      "category": "名詞",
+      "translation": "ボート",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0235",
+      "grade": "3",
+      "question": "body",
+      "category": "名詞",
+      "translation": "体",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0236",
+      "grade": "3",
+      "question": "bone",
+      "category": "名詞",
+      "translation": "骨",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0237",
+      "grade": "3",
+      "question": "bookstore",
+      "category": "名詞",
+      "translation": "書店",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0238",
+      "grade": "3",
+      "question": "bottle",
+      "category": "名詞",
+      "translation": "びん",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0239",
+      "grade": "3",
+      "question": "bowl",
+      "category": "名詞",
+      "translation": "鉢",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0240",
+      "grade": "3",
+      "question": "box",
+      "category": "名詞",
+      "translation": "箱",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0241",
+      "grade": "3",
+      "question": "boy",
+      "category": "名詞",
+      "translation": "男の子",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0242",
+      "grade": "3",
+      "question": "bread",
+      "category": "名詞",
+      "translation": "パン",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0243",
+      "grade": "3",
+      "question": "breakfast",
+      "category": "名詞",
+      "translation": "朝食",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0244",
+      "grade": "3",
+      "question": "brother",
+      "category": "名詞",
+      "translation": "兄弟",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0245",
+      "grade": "3",
+      "question": "building",
+      "category": "名詞",
+      "translation": "建物",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0246",
+      "grade": "3",
+      "question": "bus",
+      "category": "名詞",
+      "translation": "バス",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0247",
+      "grade": "3",
+      "question": "business",
+      "category": "名詞",
+      "translation": "事業",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0248",
+      "grade": "3",
+      "question": "butter",
+      "category": "名詞",
+      "translation": "バター",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0249",
+      "grade": "3",
+      "question": "button",
+      "category": "名詞",
+      "translation": "ボタン",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0250",
+      "grade": "3",
+      "question": "cafe",
+      "category": "名詞",
+      "translation": "喫茶店",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0251",
+      "grade": "3",
+      "question": "cake",
+      "category": "名詞",
+      "translation": "ケーキ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0252",
+      "grade": "3",
+      "question": "calendar",
+      "category": "名詞",
+      "translation": "カレンダー",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0253",
+      "grade": "3",
+      "question": "camera",
+      "category": "名詞",
+      "translation": "カメラ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0254",
+      "grade": "3",
+      "question": "capital",
+      "category": "名詞",
+      "translation": "首都",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0255",
+      "grade": "3",
+      "question": "captain",
+      "category": "名詞",
+      "translation": "主将",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0256",
+      "grade": "3",
+      "question": "car",
+      "category": "名詞",
+      "translation": "自動車",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0257",
+      "grade": "3",
+      "question": "card",
+      "category": "名詞",
+      "translation": "カード",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0258",
+      "grade": "3",
+      "question": "care",
+      "category": "名詞",
+      "translation": "世話",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0259",
+      "grade": "3",
+      "question": "carpet",
+      "category": "名詞",
+      "translation": "じゅうたん",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0260",
+      "grade": "3",
+      "question": "cart",
+      "category": "名詞",
+      "translation": "手押し車",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0261",
+      "grade": "3",
+      "question": "case",
+      "category": "名詞",
+      "translation": "事例",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0262",
+      "grade": "3",
+      "question": "cat",
+      "category": "名詞",
+      "translation": "猫",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0263",
+      "grade": "3",
+      "question": "center",
+      "category": "名詞",
+      "translation": "中心",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0264",
+      "grade": "3",
+      "question": "chair",
+      "category": "名詞",
+      "translation": "いす",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0265",
+      "grade": "3",
+      "question": "challenge",
+      "category": "名詞",
+      "translation": "課題",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0266",
+      "grade": "3",
+      "question": "character",
+      "category": "名詞",
+      "translation": "登場人物",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0267",
+      "grade": "3",
+      "question": "child",
+      "category": "名詞",
+      "translation": "子ども",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0268",
+      "grade": "3",
+      "question": "city",
+      "category": "名詞",
+      "translation": "都市",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0269",
+      "grade": "3",
+      "question": "class",
+      "category": "名詞",
+      "translation": "授業",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0270",
+      "grade": "3",
+      "question": "classmate",
+      "category": "名詞",
+      "translation": "級友",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0271",
+      "grade": "3",
+      "question": "classroom",
+      "category": "名詞",
+      "translation": "教室",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0272",
+      "grade": "3",
+      "question": "clock",
+      "category": "名詞",
+      "translation": "時計",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0273",
+      "grade": "3",
+      "question": "clothes",
+      "category": "名詞",
+      "translation": "衣服",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0274",
+      "grade": "3",
+      "question": "club",
+      "category": "名詞",
+      "translation": "クラブ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0275",
+      "grade": "3",
+      "question": "coach",
+      "category": "名詞",
+      "translation": "指導者",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0276",
+      "grade": "3",
+      "question": "coat",
+      "category": "名詞",
+      "translation": "コート",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0277",
+      "grade": "3",
+      "question": "coffee",
+      "category": "名詞",
+      "translation": "コーヒー",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0278",
+      "grade": "3",
+      "question": "coin",
+      "category": "名詞",
+      "translation": "硬貨",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0279",
+      "grade": "3",
+      "question": "college",
+      "category": "名詞",
+      "translation": "大学",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0280",
+      "grade": "3",
+      "question": "color",
+      "category": "名詞",
+      "translation": "色",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0281",
+      "grade": "3",
+      "question": "company",
+      "category": "名詞",
+      "translation": "会社",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0282",
+      "grade": "3",
+      "question": "competition",
+      "category": "名詞",
+      "translation": "競技会",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0283",
+      "grade": "3",
+      "question": "computer",
+      "category": "名詞",
+      "translation": "コンピューター",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0284",
+      "grade": "3",
+      "question": "concert",
+      "category": "名詞",
+      "translation": "演奏会",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0285",
+      "grade": "3",
+      "question": "corner",
+      "category": "名詞",
+      "translation": "角",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0286",
+      "grade": "3",
+      "question": "costume",
+      "category": "名詞",
+      "translation": "衣装",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0287",
+      "grade": "3",
+      "question": "country",
+      "category": "名詞",
+      "translation": "国",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0288",
+      "grade": "3",
+      "question": "course",
+      "category": "名詞",
+      "translation": "講座",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0289",
+      "grade": "3",
+      "question": "cousin",
+      "category": "名詞",
+      "translation": "いとこ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0290",
+      "grade": "3",
+      "question": "cup",
+      "category": "名詞",
+      "translation": "カップ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0291",
+      "grade": "3",
+      "question": "customer",
+      "category": "名詞",
+      "translation": "客",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0292",
+      "grade": "3",
+      "question": "daughter",
+      "category": "名詞",
+      "translation": "娘",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0293",
+      "grade": "3",
+      "question": "day",
+      "category": "名詞",
+      "translation": "日",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0294",
+      "grade": "3",
+      "question": "desk",
+      "category": "名詞",
+      "translation": "机",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0295",
+      "grade": "3",
+      "question": "dictionary",
+      "category": "名詞",
+      "translation": "辞書",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0296",
+      "grade": "3",
+      "question": "dinner",
+      "category": "名詞",
+      "translation": "夕食",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0297",
+      "grade": "3",
+      "question": "disease",
+      "category": "名詞",
+      "translation": "病気",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0298",
+      "grade": "3",
+      "question": "dish",
+      "category": "名詞",
+      "translation": "皿",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0299",
+      "grade": "3",
+      "question": "doctor",
+      "category": "名詞",
+      "translation": "医師",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0300",
+      "grade": "3",
+      "question": "dog",
+      "category": "名詞",
+      "translation": "犬",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0301",
+      "grade": "3",
+      "question": "door",
+      "category": "名詞",
+      "translation": "ドア",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0302",
+      "grade": "3",
+      "question": "dream",
+      "category": "名詞",
+      "translation": "夢",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0303",
+      "grade": "3",
+      "question": "driver",
+      "category": "名詞",
+      "translation": "運転手",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0304",
+      "grade": "3",
+      "question": "earth",
+      "category": "名詞",
+      "translation": "地球",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0305",
+      "grade": "3",
+      "question": "education",
+      "category": "名詞",
+      "translation": "教育",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0306",
+      "grade": "3",
+      "question": "egg",
+      "category": "名詞",
+      "translation": "卵",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0307",
+      "grade": "3",
+      "question": "email",
+      "category": "名詞",
+      "translation": "電子メール",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0308",
+      "grade": "3",
+      "question": "energy",
+      "category": "名詞",
+      "translation": "エネルギー",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0309",
+      "grade": "3",
+      "question": "engine",
+      "category": "名詞",
+      "translation": "エンジン",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0310",
+      "grade": "3",
+      "question": "engineer",
+      "category": "名詞",
+      "translation": "技術者",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0311",
+      "grade": "3",
+      "question": "example",
+      "category": "名詞",
+      "translation": "例",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0312",
+      "grade": "3",
+      "question": "excuse",
+      "category": "名詞",
+      "translation": "言い訳",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0313",
+      "grade": "3",
+      "question": "eye",
+      "category": "名詞",
+      "translation": "目",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0314",
+      "grade": "3",
+      "question": "family",
+      "category": "名詞",
+      "translation": "家族",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0315",
+      "grade": "3",
+      "question": "farm",
+      "category": "名詞",
+      "translation": "農場",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0316",
+      "grade": "3",
+      "question": "farmer",
+      "category": "名詞",
+      "translation": "農家",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0317",
+      "grade": "3",
+      "question": "father",
+      "category": "名詞",
+      "translation": "父",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0318",
+      "grade": "3",
+      "question": "field",
+      "category": "名詞",
+      "translation": "野原",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0319",
+      "grade": "3",
+      "question": "film",
+      "category": "名詞",
+      "translation": "映画",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0320",
+      "grade": "3",
+      "question": "finger",
+      "category": "名詞",
+      "translation": "指",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0321",
+      "grade": "3",
+      "question": "fire",
+      "category": "名詞",
+      "translation": "火",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0322",
+      "grade": "3",
+      "question": "fish",
+      "category": "名詞",
+      "translation": "魚",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0323",
+      "grade": "3",
+      "question": "flag",
+      "category": "名詞",
+      "translation": "旗",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0324",
+      "grade": "3",
+      "question": "floor",
+      "category": "名詞",
+      "translation": "床",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0325",
+      "grade": "3",
+      "question": "flower",
+      "category": "名詞",
+      "translation": "花",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0326",
+      "grade": "3",
+      "question": "food",
+      "category": "名詞",
+      "translation": "食べ物",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0327",
+      "grade": "3",
+      "question": "forest",
+      "category": "名詞",
+      "translation": "森林",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0328",
+      "grade": "3",
+      "question": "fork",
+      "category": "名詞",
+      "translation": "フォーク",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0329",
+      "grade": "3",
+      "question": "friend",
+      "category": "名詞",
+      "translation": "友達",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0330",
+      "grade": "3",
+      "question": "friendship",
+      "category": "名詞",
+      "translation": "友情",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0331",
+      "grade": "3",
+      "question": "fruit",
+      "category": "名詞",
+      "translation": "果物",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0332",
+      "grade": "3",
+      "question": "game",
+      "category": "名詞",
+      "translation": "試合",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0333",
+      "grade": "3",
+      "question": "garden",
+      "category": "名詞",
+      "translation": "庭",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0334",
+      "grade": "3",
+      "question": "gate",
+      "category": "名詞",
+      "translation": "門",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0335",
+      "grade": "3",
+      "question": "gift",
+      "category": "名詞",
+      "translation": "贈り物",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0336",
+      "grade": "3",
+      "question": "girl",
+      "category": "名詞",
+      "translation": "女の子",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0337",
+      "grade": "3",
+      "question": "glass",
+      "category": "名詞",
+      "translation": "コップ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0338",
+      "grade": "3",
+      "question": "goal",
+      "category": "名詞",
+      "translation": "目標",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0339",
+      "grade": "3",
+      "question": "grade",
+      "category": "名詞",
+      "translation": "学年",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0340",
+      "grade": "3",
+      "question": "grandfather",
+      "category": "名詞",
+      "translation": "祖父",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0341",
+      "grade": "3",
+      "question": "grandmother",
+      "category": "名詞",
+      "translation": "祖母",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0342",
+      "grade": "3",
+      "question": "grass",
+      "category": "名詞",
+      "translation": "草",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0343",
+      "grade": "3",
+      "question": "group",
+      "category": "名詞",
+      "translation": "集団",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0344",
+      "grade": "3",
+      "question": "guest",
+      "category": "名詞",
+      "translation": "客",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0345",
+      "grade": "3",
+      "question": "guitar",
+      "category": "名詞",
+      "translation": "ギター",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0346",
+      "grade": "3",
+      "question": "hair",
+      "category": "名詞",
+      "translation": "髪",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0347",
+      "grade": "3",
+      "question": "hall",
+      "category": "名詞",
+      "translation": "広間",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0348",
+      "grade": "3",
+      "question": "hand",
+      "category": "名詞",
+      "translation": "手",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0349",
+      "grade": "3",
+      "question": "hat",
+      "category": "名詞",
+      "translation": "帽子",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0350",
+      "grade": "3",
+      "question": "head",
+      "category": "名詞",
+      "translation": "頭",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0351",
+      "grade": "3",
+      "question": "heart",
+      "category": "名詞",
+      "translation": "心",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0352",
+      "grade": "3",
+      "question": "hill",
+      "category": "名詞",
+      "translation": "丘",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0353",
+      "grade": "3",
+      "question": "home",
+      "category": "名詞",
+      "translation": "家",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0354",
+      "grade": "3",
+      "question": "homework",
+      "category": "名詞",
+      "translation": "宿題",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0355",
+      "grade": "3",
+      "question": "hospital",
+      "category": "名詞",
+      "translation": "病院",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0356",
+      "grade": "3",
+      "question": "hotel",
+      "category": "名詞",
+      "translation": "ホテル",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0357",
+      "grade": "3",
+      "question": "hour",
+      "category": "名詞",
+      "translation": "時間",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0358",
+      "grade": "3",
+      "question": "house",
+      "category": "名詞",
+      "translation": "家屋",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0359",
+      "grade": "3",
+      "question": "idea",
+      "category": "名詞",
+      "translation": "考え",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0360",
+      "grade": "3",
+      "question": "insect",
+      "category": "名詞",
+      "translation": "昆虫",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0361",
+      "grade": "3",
+      "question": "island",
+      "category": "名詞",
+      "translation": "島",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0362",
+      "grade": "3",
+      "question": "job",
+      "category": "名詞",
+      "translation": "仕事",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0363",
+      "grade": "3",
+      "question": "juice",
+      "category": "名詞",
+      "translation": "ジュース",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0364",
+      "grade": "3",
+      "question": "key",
+      "category": "名詞",
+      "translation": "鍵",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0365",
+      "grade": "3",
+      "question": "kitchen",
+      "category": "名詞",
+      "translation": "台所",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0366",
+      "grade": "3",
+      "question": "knife",
+      "category": "名詞",
+      "translation": "ナイフ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0367",
+      "grade": "3",
+      "question": "lake",
+      "category": "名詞",
+      "translation": "湖",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0368",
+      "grade": "3",
+      "question": "lamp",
+      "category": "名詞",
+      "translation": "ランプ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0369",
+      "grade": "3",
+      "question": "letter",
+      "category": "名詞",
+      "translation": "手紙",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0370",
+      "grade": "3",
+      "question": "library",
+      "category": "名詞",
+      "translation": "図書館",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0371",
+      "grade": "3",
+      "question": "life",
+      "category": "名詞",
+      "translation": "生活",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0372",
+      "grade": "3",
+      "question": "light",
+      "category": "名詞",
+      "translation": "光",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0373",
+      "grade": "3",
+      "question": "line",
+      "category": "名詞",
+      "translation": "列",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0374",
+      "grade": "3",
+      "question": "list",
+      "category": "名詞",
+      "translation": "一覧",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0375",
+      "grade": "3",
+      "question": "lesson",
+      "category": "名詞",
+      "translation": "授業",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0376",
+      "grade": "3",
+      "question": "lunch",
+      "category": "名詞",
+      "translation": "昼食",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0377",
+      "grade": "3",
+      "question": "machine",
+      "category": "名詞",
+      "translation": "機械",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0378",
+      "grade": "3",
+      "question": "magazine",
+      "category": "名詞",
+      "translation": "雑誌",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0379",
+      "grade": "3",
+      "question": "map",
+      "category": "名詞",
+      "translation": "地図",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0380",
+      "grade": "3",
+      "question": "market",
+      "category": "名詞",
+      "translation": "市場",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0381",
+      "grade": "3",
+      "question": "match",
+      "category": "名詞",
+      "translation": "試合",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0382",
+      "grade": "3",
+      "question": "meal",
+      "category": "名詞",
+      "translation": "食事",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0383",
+      "grade": "3",
+      "question": "meeting",
+      "category": "名詞",
+      "translation": "会議",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0384",
+      "grade": "3",
+      "question": "member",
+      "category": "名詞",
+      "translation": "一員",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0385",
+      "grade": "3",
+      "question": "memory",
+      "category": "名詞",
+      "translation": "記憶",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0386",
+      "grade": "3",
+      "question": "milk",
+      "category": "名詞",
+      "translation": "牛乳",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0387",
+      "grade": "3",
+      "question": "minute",
+      "category": "名詞",
+      "translation": "分",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0388",
+      "grade": "3",
+      "question": "model",
+      "category": "名詞",
+      "translation": "模型",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0389",
+      "grade": "3",
+      "question": "money",
+      "category": "名詞",
+      "translation": "お金",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0390",
+      "grade": "3",
+      "question": "month",
+      "category": "名詞",
+      "translation": "月",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0391",
+      "grade": "3",
+      "question": "moon",
+      "category": "名詞",
+      "translation": "月",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0392",
+      "grade": "3",
+      "question": "morning",
+      "category": "名詞",
+      "translation": "朝",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0393",
+      "grade": "3",
+      "question": "mother",
+      "category": "名詞",
+      "translation": "母",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0394",
+      "grade": "3",
+      "question": "mountain",
+      "category": "名詞",
+      "translation": "山",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0395",
+      "grade": "3",
+      "question": "mouse",
+      "category": "名詞",
+      "translation": "ネズミ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0396",
+      "grade": "3",
+      "question": "movie",
+      "category": "名詞",
+      "translation": "映画",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0397",
+      "grade": "3",
+      "question": "museum",
+      "category": "名詞",
+      "translation": "博物館",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0398",
+      "grade": "3",
+      "question": "music",
+      "category": "名詞",
+      "translation": "音楽",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0399",
+      "grade": "3",
+      "question": "news",
+      "category": "名詞",
+      "translation": "ニュース",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0400",
+      "grade": "3",
+      "question": "newspaper",
+      "category": "名詞",
+      "translation": "新聞",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0401",
+      "grade": "3",
+      "question": "night",
+      "category": "名詞",
+      "translation": "夜",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0402",
+      "grade": "3",
+      "question": "noise",
+      "category": "名詞",
+      "translation": "騒音",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0403",
+      "grade": "3",
+      "question": "nurse",
+      "category": "名詞",
+      "translation": "看護師",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0404",
+      "grade": "3",
+      "question": "ocean",
+      "category": "名詞",
+      "translation": "大洋",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0405",
+      "grade": "3",
+      "question": "office",
+      "category": "名詞",
+      "translation": "事務所",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0406",
+      "grade": "3",
+      "question": "orange",
+      "category": "名詞",
+      "translation": "オレンジ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0407",
+      "grade": "3",
+      "question": "page",
+      "category": "名詞",
+      "translation": "ページ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0408",
+      "grade": "3",
+      "question": "paper",
+      "category": "名詞",
+      "translation": "紙",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0409",
+      "grade": "3",
+      "question": "parent",
+      "category": "名詞",
+      "translation": "親",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0410",
+      "grade": "3",
+      "question": "party",
+      "category": "名詞",
+      "translation": "パーティー",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0411",
+      "grade": "3",
+      "question": "peace",
+      "category": "名詞",
+      "translation": "平和",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0412",
+      "grade": "3",
+      "question": "pen",
+      "category": "名詞",
+      "translation": "ペン",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0413",
+      "grade": "3",
+      "question": "pencil",
+      "category": "名詞",
+      "translation": "鉛筆",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0414",
+      "grade": "3",
+      "question": "people",
+      "category": "名詞",
+      "translation": "人々",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0415",
+      "grade": "3",
+      "question": "person",
+      "category": "名詞",
+      "translation": "人",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0416",
+      "grade": "3",
+      "question": "pet",
+      "category": "名詞",
+      "translation": "ペット",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0417",
+      "grade": "3",
+      "question": "phone",
+      "category": "名詞",
+      "translation": "電話",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0418",
+      "grade": "3",
+      "question": "photo",
+      "category": "名詞",
+      "translation": "写真",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0419",
+      "grade": "3",
+      "question": "piano",
+      "category": "名詞",
+      "translation": "ピアノ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0420",
+      "grade": "3",
+      "question": "picture",
+      "category": "名詞",
+      "translation": "絵",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0421",
+      "grade": "3",
+      "question": "piece",
+      "category": "名詞",
+      "translation": "一片",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0422",
+      "grade": "3",
+      "question": "place",
+      "category": "名詞",
+      "translation": "場所",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0423",
+      "grade": "3",
+      "question": "plane",
+      "category": "名詞",
+      "translation": "飛行機",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0424",
+      "grade": "3",
+      "question": "player",
+      "category": "名詞",
+      "translation": "選手",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0425",
+      "grade": "3",
+      "question": "police",
+      "category": "名詞",
+      "translation": "警察",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0426",
+      "grade": "3",
+      "question": "pool",
+      "category": "名詞",
+      "translation": "プール",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0427",
+      "grade": "3",
+      "question": "postcard",
+      "category": "名詞",
+      "translation": "はがき",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0428",
+      "grade": "3",
+      "question": "present",
+      "category": "名詞",
+      "translation": "贈り物",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0429",
+      "grade": "3",
+      "question": "problem",
+      "category": "名詞",
+      "translation": "問題",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0430",
+      "grade": "3",
+      "question": "program",
+      "category": "名詞",
+      "translation": "番組",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0431",
+      "grade": "3",
+      "question": "project",
+      "category": "名詞",
+      "translation": "計画",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0432",
+      "grade": "3",
+      "question": "question",
+      "category": "名詞",
+      "translation": "質問",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0433",
+      "grade": "3",
+      "question": "radio",
+      "category": "名詞",
+      "translation": "ラジオ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0434",
+      "grade": "3",
+      "question": "rain",
+      "category": "名詞",
+      "translation": "雨",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0435",
+      "grade": "3",
+      "question": "restaurant",
+      "category": "名詞",
+      "translation": "レストラン",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0436",
+      "grade": "3",
+      "question": "rice",
+      "category": "名詞",
+      "translation": "米",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0437",
+      "grade": "3",
+      "question": "river",
+      "category": "名詞",
+      "translation": "川",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0438",
+      "grade": "3",
+      "question": "road",
+      "category": "名詞",
+      "translation": "道路",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0439",
+      "grade": "3",
+      "question": "room",
+      "category": "名詞",
+      "translation": "部屋",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0440",
+      "grade": "3",
+      "question": "rope",
+      "category": "名詞",
+      "translation": "ロープ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0441",
+      "grade": "3",
+      "question": "school",
+      "category": "名詞",
+      "translation": "学校",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0442",
+      "grade": "3",
+      "question": "science",
+      "category": "名詞",
+      "translation": "科学",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0443",
+      "grade": "3",
+      "question": "scientist",
+      "category": "名詞",
+      "translation": "科学者",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0444",
+      "grade": "3",
+      "question": "season",
+      "category": "名詞",
+      "translation": "季節",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0445",
+      "grade": "3",
+      "question": "seat",
+      "category": "名詞",
+      "translation": "座席",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0446",
+      "grade": "3",
+      "question": "ship",
+      "category": "名詞",
+      "translation": "船",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0447",
+      "grade": "3",
+      "question": "shirt",
+      "category": "名詞",
+      "translation": "シャツ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0448",
+      "grade": "3",
+      "question": "shoe",
+      "category": "名詞",
+      "translation": "靴",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0449",
+      "grade": "3",
+      "question": "shop",
+      "category": "名詞",
+      "translation": "店",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0450",
+      "grade": "3",
+      "question": "side",
+      "category": "名詞",
+      "translation": "側",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0451",
+      "grade": "3",
+      "question": "sister",
+      "category": "名詞",
+      "translation": "姉妹",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0452",
+      "grade": "3",
+      "question": "sky",
+      "category": "名詞",
+      "translation": "空",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0453",
+      "grade": "3",
+      "question": "son",
+      "category": "名詞",
+      "translation": "息子",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0454",
+      "grade": "3",
+      "question": "song",
+      "category": "名詞",
+      "translation": "歌",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0455",
+      "grade": "3",
+      "question": "soup",
+      "category": "名詞",
+      "translation": "スープ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0456",
+      "grade": "3",
+      "question": "space",
+      "category": "名詞",
+      "translation": "宇宙",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0457",
+      "grade": "3",
+      "question": "sport",
+      "category": "名詞",
+      "translation": "スポーツ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0458",
+      "grade": "3",
+      "question": "spring",
+      "category": "名詞",
+      "translation": "春",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0459",
+      "grade": "3",
+      "question": "square",
+      "category": "名詞",
+      "translation": "広場",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0460",
+      "grade": "3",
+      "question": "star",
+      "category": "名詞",
+      "translation": "星",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0461",
+      "grade": "3",
+      "question": "station",
+      "category": "名詞",
+      "translation": "駅",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0462",
+      "grade": "3",
+      "question": "stone",
+      "category": "名詞",
+      "translation": "石",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0463",
+      "grade": "3",
+      "question": "store",
+      "category": "名詞",
+      "translation": "店",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0464",
+      "grade": "3",
+      "question": "story",
+      "category": "名詞",
+      "translation": "物語",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0465",
+      "grade": "3",
+      "question": "street",
+      "category": "名詞",
+      "translation": "通り",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0466",
+      "grade": "3",
+      "question": "student",
+      "category": "名詞",
+      "translation": "生徒",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0467",
+      "grade": "3",
+      "question": "subject",
+      "category": "名詞",
+      "translation": "教科",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0468",
+      "grade": "3",
+      "question": "sugar",
+      "category": "名詞",
+      "translation": "砂糖",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0469",
+      "grade": "3",
+      "question": "summer",
+      "category": "名詞",
+      "translation": "夏",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0470",
+      "grade": "3",
+      "question": "sun",
+      "category": "名詞",
+      "translation": "太陽",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0471",
+      "grade": "3",
+      "question": "table",
+      "category": "名詞",
+      "translation": "テーブル",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0472",
+      "grade": "3",
+      "question": "teacher",
+      "category": "名詞",
+      "translation": "教師",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0473",
+      "grade": "3",
+      "question": "team",
+      "category": "名詞",
+      "translation": "チーム",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0474",
+      "grade": "3",
+      "question": "technology",
+      "category": "名詞",
+      "translation": "技術",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0475",
+      "grade": "3",
+      "question": "telephone",
+      "category": "名詞",
+      "translation": "電話",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0476",
+      "grade": "3",
+      "question": "tent",
+      "category": "名詞",
+      "translation": "テント",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0477",
+      "grade": "3",
+      "question": "test",
+      "category": "名詞",
+      "translation": "試験",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0478",
+      "grade": "3",
+      "question": "ticket",
+      "category": "名詞",
+      "translation": "切符",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0479",
+      "grade": "3",
+      "question": "time",
+      "category": "名詞",
+      "translation": "時間",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0480",
+      "grade": "3",
+      "question": "tool",
+      "category": "名詞",
+      "translation": "道具",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0481",
+      "grade": "3",
+      "question": "town",
+      "category": "名詞",
+      "translation": "町",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0482",
+      "grade": "3",
+      "question": "tree",
+      "category": "名詞",
+      "translation": "木",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0483",
+      "grade": "3",
+      "question": "trip",
+      "category": "名詞",
+      "translation": "旅行",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0484",
+      "grade": "3",
+      "question": "umbrella",
+      "category": "名詞",
+      "translation": "傘",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0485",
+      "grade": "3",
+      "question": "uncle",
+      "category": "名詞",
+      "translation": "おじ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0486",
+      "grade": "3",
+      "question": "university",
+      "category": "名詞",
+      "translation": "大学",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0487",
+      "grade": "3",
+      "question": "vacation",
+      "category": "名詞",
+      "translation": "休暇",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0488",
+      "grade": "3",
+      "question": "vegetable",
+      "category": "名詞",
+      "translation": "野菜",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0489",
+      "grade": "3",
+      "question": "video",
+      "category": "名詞",
+      "translation": "動画",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0490",
+      "grade": "3",
+      "question": "village",
+      "category": "名詞",
+      "translation": "村",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0491",
+      "grade": "3",
+      "question": "voice",
+      "category": "名詞",
+      "translation": "声",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0492",
+      "grade": "3",
+      "question": "wall",
+      "category": "名詞",
+      "translation": "壁",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0493",
+      "grade": "3",
+      "question": "water",
+      "category": "名詞",
+      "translation": "水",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0494",
+      "grade": "3",
+      "question": "way",
+      "category": "名詞",
+      "translation": "道",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0495",
+      "grade": "3",
+      "question": "weather",
+      "category": "名詞",
+      "translation": "天気",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0496",
+      "grade": "3",
+      "question": "week",
+      "category": "名詞",
+      "translation": "週",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0497",
+      "grade": "3",
+      "question": "window",
+      "category": "名詞",
+      "translation": "窓",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0498",
+      "grade": "3",
+      "question": "winter",
+      "category": "名詞",
+      "translation": "冬",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0499",
+      "grade": "3",
+      "question": "woman",
+      "category": "名詞",
+      "translation": "女性",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0500",
+      "grade": "3",
+      "question": "wood",
+      "category": "名詞",
+      "translation": "木材",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0501",
+      "grade": "3",
+      "question": "able",
+      "category": "形容詞",
+      "translation": "〜できる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0502",
+      "grade": "3",
+      "question": "active",
+      "category": "形容詞",
+      "translation": "活動的な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0503",
+      "grade": "3",
+      "question": "afraid",
+      "category": "形容詞",
+      "translation": "恐れている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0504",
+      "grade": "3",
+      "question": "alive",
+      "category": "形容詞",
+      "translation": "生きている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0505",
+      "grade": "3",
+      "question": "alone",
+      "category": "形容詞",
+      "translation": "ひとりで",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0506",
+      "grade": "3",
+      "question": "amazing",
+      "category": "形容詞",
+      "translation": "驚くべき",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0507",
+      "grade": "3",
+      "question": "angry",
+      "category": "形容詞",
+      "translation": "怒っている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0508",
+      "grade": "3",
+      "question": "asleep",
+      "category": "形容詞",
+      "translation": "眠っている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0509",
+      "grade": "3",
+      "question": "awake",
+      "category": "形容詞",
+      "translation": "目が覚めている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0510",
+      "grade": "3",
+      "question": "bad",
+      "category": "形容詞",
+      "translation": "悪い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0511",
+      "grade": "3",
+      "question": "beautiful",
+      "category": "形容詞",
+      "translation": "美しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0512",
+      "grade": "3",
+      "question": "best",
+      "category": "形容詞",
+      "translation": "最もよい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0513",
+      "grade": "3",
+      "question": "big",
+      "category": "形容詞",
+      "translation": "大きい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0514",
+      "grade": "3",
+      "question": "boring",
+      "category": "形容詞",
+      "translation": "退屈な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0515",
+      "grade": "3",
+      "question": "brave",
+      "category": "形容詞",
+      "translation": "勇敢な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0516",
+      "grade": "3",
+      "question": "busy",
+      "category": "形容詞",
+      "translation": "忙しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0517",
+      "grade": "3",
+      "question": "calm",
+      "category": "形容詞",
+      "translation": "落ち着いた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0518",
+      "grade": "3",
+      "question": "careful",
+      "category": "形容詞",
+      "translation": "注意深い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0519",
+      "grade": "3",
+      "question": "cheap",
+      "category": "形容詞",
+      "translation": "安い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0520",
+      "grade": "3",
+      "question": "cheerful",
+      "category": "形容詞",
+      "translation": "陽気な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0521",
+      "grade": "3",
+      "question": "clear",
+      "category": "形容詞",
+      "translation": "明らかな",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0522",
+      "grade": "3",
+      "question": "clever",
+      "category": "形容詞",
+      "translation": "賢い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0523",
+      "grade": "3",
+      "question": "cold",
+      "category": "形容詞",
+      "translation": "寒い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0524",
+      "grade": "3",
+      "question": "cool",
+      "category": "形容詞",
+      "translation": "涼しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0525",
+      "grade": "3",
+      "question": "correct",
+      "category": "形容詞",
+      "translation": "正しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0526",
+      "grade": "3",
+      "question": "dark",
+      "category": "形容詞",
+      "translation": "暗い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0527",
+      "grade": "3",
+      "question": "deep",
+      "category": "形容詞",
+      "translation": "深い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0528",
+      "grade": "3",
+      "question": "delicious",
+      "category": "形容詞",
+      "translation": "おいしい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0529",
+      "grade": "3",
+      "question": "difficult",
+      "category": "形容詞",
+      "translation": "難しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0530",
+      "grade": "3",
+      "question": "dirty",
+      "category": "形容詞",
+      "translation": "汚れた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0531",
+      "grade": "3",
+      "question": "easy",
+      "category": "形容詞",
+      "translation": "簡単な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0532",
+      "grade": "3",
+      "question": "equal",
+      "category": "形容詞",
+      "translation": "等しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0533",
+      "grade": "3",
+      "question": "excellent",
+      "category": "形容詞",
+      "translation": "すばらしい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0534",
+      "grade": "3",
+      "question": "excited",
+      "category": "形容詞",
+      "translation": "わくわくしている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0535",
+      "grade": "3",
+      "question": "expensive",
+      "category": "形容詞",
+      "translation": "値段が高い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0536",
+      "grade": "3",
+      "question": "fast",
+      "category": "形容詞",
+      "translation": "速い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0537",
+      "grade": "3",
+      "question": "favorite",
+      "category": "形容詞",
+      "translation": "お気に入りの",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0538",
+      "grade": "3",
+      "question": "fine",
+      "category": "形容詞",
+      "translation": "元気な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0539",
+      "grade": "3",
+      "question": "fit",
+      "category": "形容詞",
+      "translation": "健康な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0540",
+      "grade": "3",
+      "question": "friendly",
+      "category": "形容詞",
+      "translation": "友好的な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0541",
+      "grade": "3",
+      "question": "full",
+      "category": "形容詞",
+      "translation": "いっぱいの",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0542",
+      "grade": "3",
+      "question": "funny",
+      "category": "形容詞",
+      "translation": "おかしい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0543",
+      "grade": "3",
+      "question": "gentle",
+      "category": "形容詞",
+      "translation": "優しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0544",
+      "grade": "3",
+      "question": "glad",
+      "category": "形容詞",
+      "translation": "うれしい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0545",
+      "grade": "3",
+      "question": "great",
+      "category": "形容詞",
+      "translation": "すばらしい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0546",
+      "grade": "3",
+      "question": "happy",
+      "category": "形容詞",
+      "translation": "幸せな",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0547",
+      "grade": "3",
+      "question": "hard",
+      "category": "形容詞",
+      "translation": "硬い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0548",
+      "grade": "3",
+      "question": "heavy",
+      "category": "形容詞",
+      "translation": "重い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0549",
+      "grade": "3",
+      "question": "high",
+      "category": "形容詞",
+      "translation": "高い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0550",
+      "grade": "3",
+      "question": "honest",
+      "category": "形容詞",
+      "translation": "正直な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0551",
+      "grade": "3",
+      "question": "hot",
+      "category": "形容詞",
+      "translation": "暑い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0552",
+      "grade": "3",
+      "question": "hungry",
+      "category": "形容詞",
+      "translation": "空腹の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0553",
+      "grade": "3",
+      "question": "ill",
+      "category": "形容詞",
+      "translation": "病気の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0554",
+      "grade": "3",
+      "question": "interested",
+      "category": "形容詞",
+      "translation": "興味を持った",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0555",
+      "grade": "3",
+      "question": "interesting",
+      "category": "形容詞",
+      "translation": "興味深い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0556",
+      "grade": "3",
+      "question": "kind",
+      "category": "形容詞",
+      "translation": "親切な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0557",
+      "grade": "3",
+      "question": "large",
+      "category": "形容詞",
+      "translation": "大きい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0558",
+      "grade": "3",
+      "question": "late",
+      "category": "形容詞",
+      "translation": "遅い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0559",
+      "grade": "3",
+      "question": "lazy",
+      "category": "形容詞",
+      "translation": "怠け者の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0560",
+      "grade": "3",
+      "question": "little",
+      "category": "形容詞",
+      "translation": "小さい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0561",
+      "grade": "3",
+      "question": "long",
+      "category": "形容詞",
+      "translation": "長い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0562",
+      "grade": "3",
+      "question": "loud",
+      "category": "形容詞",
+      "translation": "音が大きい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0563",
+      "grade": "3",
+      "question": "low",
+      "category": "形容詞",
+      "translation": "低い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0564",
+      "grade": "3",
+      "question": "lucky",
+      "category": "形容詞",
+      "translation": "幸運な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0565",
+      "grade": "3",
+      "question": "main",
+      "category": "形容詞",
+      "translation": "主な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0566",
+      "grade": "3",
+      "question": "modern",
+      "category": "形容詞",
+      "translation": "現代の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0567",
+      "grade": "3",
+      "question": "natural",
+      "category": "形容詞",
+      "translation": "自然の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0568",
+      "grade": "3",
+      "question": "near",
+      "category": "形容詞",
+      "translation": "近い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0569",
+      "grade": "3",
+      "question": "new",
+      "category": "形容詞",
+      "translation": "新しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0570",
+      "grade": "3",
+      "question": "nice",
+      "category": "形容詞",
+      "translation": "すてきな",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0571",
+      "grade": "3",
+      "question": "noisy",
+      "category": "形容詞",
+      "translation": "騒がしい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0572",
+      "grade": "3",
+      "question": "old",
+      "category": "形容詞",
+      "translation": "古い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0573",
+      "grade": "3",
+      "question": "popular",
+      "category": "形容詞",
+      "translation": "人気のある",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0574",
+      "grade": "3",
+      "question": "poor",
+      "category": "形容詞",
+      "translation": "貧しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0575",
+      "grade": "3",
+      "question": "pretty",
+      "category": "形容詞",
+      "translation": "かわいらしい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0576",
+      "grade": "3",
+      "question": "private",
+      "category": "形容詞",
+      "translation": "私的な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0577",
+      "grade": "3",
+      "question": "quick",
+      "category": "形容詞",
+      "translation": "素早い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0578",
+      "grade": "3",
+      "question": "ready",
+      "category": "形容詞",
+      "translation": "準備ができた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0579",
+      "grade": "3",
+      "question": "real",
+      "category": "形容詞",
+      "translation": "本物の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0580",
+      "grade": "3",
+      "question": "rich",
+      "category": "形容詞",
+      "translation": "裕福な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0581",
+      "grade": "3",
+      "question": "right",
+      "category": "形容詞",
+      "translation": "正しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0582",
+      "grade": "3",
+      "question": "round",
+      "category": "形容詞",
+      "translation": "丸い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0583",
+      "grade": "3",
+      "question": "sad",
+      "category": "形容詞",
+      "translation": "悲しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0584",
+      "grade": "3",
+      "question": "serious",
+      "category": "形容詞",
+      "translation": "真剣な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0585",
+      "grade": "3",
+      "question": "short",
+      "category": "形容詞",
+      "translation": "短い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0586",
+      "grade": "3",
+      "question": "shy",
+      "category": "形容詞",
+      "translation": "恥ずかしがりの",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0587",
+      "grade": "3",
+      "question": "sick",
+      "category": "形容詞",
+      "translation": "病気の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0588",
+      "grade": "3",
+      "question": "simple",
+      "category": "形容詞",
+      "translation": "簡単な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0589",
+      "grade": "3",
+      "question": "slow",
+      "category": "形容詞",
+      "translation": "遅い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0590",
+      "grade": "3",
+      "question": "small",
+      "category": "形容詞",
+      "translation": "小さい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0591",
+      "grade": "3",
+      "question": "soft",
+      "category": "形容詞",
+      "translation": "柔らかい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0592",
+      "grade": "3",
+      "question": "sorry",
+      "category": "形容詞",
+      "translation": "申し訳なく思う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0593",
+      "grade": "3",
+      "question": "strange",
+      "category": "形容詞",
+      "translation": "奇妙な",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0594",
+      "grade": "3",
+      "question": "strong",
+      "category": "形容詞",
+      "translation": "強い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0595",
+      "grade": "3",
+      "question": "sure",
+      "category": "形容詞",
+      "translation": "確信している",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0596",
+      "grade": "3",
+      "question": "surprised",
+      "category": "形容詞",
+      "translation": "驚いた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0597",
+      "grade": "3",
+      "question": "sweet",
+      "category": "形容詞",
+      "translation": "甘い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0598",
+      "grade": "3",
+      "question": "tall",
+      "category": "形容詞",
+      "translation": "背が高い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0599",
+      "grade": "3",
+      "question": "terrible",
+      "category": "形容詞",
+      "translation": "ひどい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0600",
+      "grade": "3",
+      "question": "thin",
+      "category": "形容詞",
+      "translation": "薄い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0601",
+      "grade": "3",
+      "question": "thirsty",
+      "category": "形容詞",
+      "translation": "のどが渇いた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0602",
+      "grade": "3",
+      "question": "tired",
+      "category": "形容詞",
+      "translation": "疲れた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0603",
+      "grade": "3",
+      "question": "true",
+      "category": "形容詞",
+      "translation": "本当の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0604",
+      "grade": "3",
+      "question": "usual",
+      "category": "形容詞",
+      "translation": "いつもの",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0605",
+      "grade": "3",
+      "question": "warm",
+      "category": "形容詞",
+      "translation": "暖かい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0606",
+      "grade": "3",
+      "question": "weak",
+      "category": "形容詞",
+      "translation": "弱い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0607",
+      "grade": "3",
+      "question": "wet",
+      "category": "形容詞",
+      "translation": "ぬれた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0608",
+      "grade": "3",
+      "question": "wrong",
+      "category": "形容詞",
+      "translation": "間違った",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0609",
+      "grade": "3",
+      "question": "young",
+      "category": "形容詞",
+      "translation": "若い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0610",
+      "grade": "3",
+      "question": "ancient",
+      "category": "形容詞",
+      "translation": "古代の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0611",
+      "grade": "3",
+      "question": "again",
+      "category": "副詞",
+      "translation": "再び",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0612",
+      "grade": "3",
+      "question": "almost",
+      "category": "副詞",
+      "translation": "ほとんど",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0613",
+      "grade": "3",
+      "question": "also",
+      "category": "副詞",
+      "translation": "〜もまた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0614",
+      "grade": "3",
+      "question": "always",
+      "category": "副詞",
+      "translation": "いつも",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0615",
+      "grade": "3",
+      "question": "away",
+      "category": "副詞",
+      "translation": "離れて",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0616",
+      "grade": "3",
+      "question": "back",
+      "category": "副詞",
+      "translation": "戻って",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0617",
+      "grade": "3",
+      "question": "before",
+      "category": "副詞",
+      "translation": "以前に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0618",
+      "grade": "3",
+      "question": "below",
+      "category": "副詞",
+      "translation": "下に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0619",
+      "grade": "3",
+      "question": "besides",
+      "category": "副詞",
+      "translation": "そのうえ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0620",
+      "grade": "3",
+      "question": "certainly",
+      "category": "副詞",
+      "translation": "確かに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0621",
+      "grade": "3",
+      "question": "clearly",
+      "category": "副詞",
+      "translation": "はっきりと",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0622",
+      "grade": "3",
+      "question": "completely",
+      "category": "副詞",
+      "translation": "完全に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0623",
+      "grade": "3",
+      "question": "directly",
+      "category": "副詞",
+      "translation": "直接",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0624",
+      "grade": "3",
+      "question": "early",
+      "category": "副詞",
+      "translation": "早く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0625",
+      "grade": "3",
+      "question": "easily",
+      "category": "副詞",
+      "translation": "簡単に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0626",
+      "grade": "3",
+      "question": "else",
+      "category": "副詞",
+      "translation": "ほかに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0627",
+      "grade": "3",
+      "question": "ever",
+      "category": "副詞",
+      "translation": "今までに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0628",
+      "grade": "3",
+      "question": "everywhere",
+      "category": "副詞",
+      "translation": "至る所で",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0629",
+      "grade": "3",
+      "question": "far",
+      "category": "副詞",
+      "translation": "遠くに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0630",
+      "grade": "3",
+      "question": "first",
+      "category": "副詞",
+      "translation": "最初に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0631",
+      "grade": "3",
+      "question": "forward",
+      "category": "副詞",
+      "translation": "前へ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0632",
+      "grade": "3",
+      "question": "hardly",
+      "category": "副詞",
+      "translation": "ほとんど〜ない",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0633",
+      "grade": "3",
+      "question": "here",
+      "category": "副詞",
+      "translation": "ここに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0634",
+      "grade": "3",
+      "question": "honestly",
+      "category": "副詞",
+      "translation": "正直に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0635",
+      "grade": "3",
+      "question": "however",
+      "category": "副詞",
+      "translation": "しかし",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0636",
+      "grade": "3",
+      "question": "immediately",
+      "category": "副詞",
+      "translation": "すぐに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0637",
+      "grade": "3",
+      "question": "indeed",
+      "category": "副詞",
+      "translation": "実際に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0638",
+      "grade": "3",
+      "question": "inside",
+      "category": "副詞",
+      "translation": "内側に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0639",
+      "grade": "3",
+      "question": "just",
+      "category": "副詞",
+      "translation": "ちょうど",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0640",
+      "grade": "3",
+      "question": "later",
+      "category": "副詞",
+      "translation": "後で",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0641",
+      "grade": "3",
+      "question": "loudly",
+      "category": "副詞",
+      "translation": "大声で",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0642",
+      "grade": "3",
+      "question": "maybe",
+      "category": "副詞",
+      "translation": "たぶん",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0643",
+      "grade": "3",
+      "question": "nearly",
+      "category": "副詞",
+      "translation": "ほとんど",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0644",
+      "grade": "3",
+      "question": "never",
+      "category": "副詞",
+      "translation": "決して〜ない",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0645",
+      "grade": "3",
+      "question": "normally",
+      "category": "副詞",
+      "translation": "普通は",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0646",
+      "grade": "3",
+      "question": "now",
+      "category": "副詞",
+      "translation": "今",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0647",
+      "grade": "3",
+      "question": "often",
+      "category": "副詞",
+      "translation": "しばしば",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0648",
+      "grade": "3",
+      "question": "once",
+      "category": "副詞",
+      "translation": "一度",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0649",
+      "grade": "3",
+      "question": "only",
+      "category": "副詞",
+      "translation": "ただ〜だけ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0650",
+      "grade": "3",
+      "question": "outside",
+      "category": "副詞",
+      "translation": "外で",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0651",
+      "grade": "3",
+      "question": "across",
+      "category": "その他",
+      "translation": "〜を横切って",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0652",
+      "grade": "3",
+      "question": "against",
+      "category": "その他",
+      "translation": "〜に反対して",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0653",
+      "grade": "3",
+      "question": "among",
+      "category": "その他",
+      "translation": "〜の間で",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0654",
+      "grade": "3",
+      "question": "around",
+      "category": "その他",
+      "translation": "〜の周りに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0655",
+      "grade": "3",
+      "question": "behind",
+      "category": "その他",
+      "translation": "〜の後ろに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0656",
+      "grade": "3",
+      "question": "beside",
+      "category": "その他",
+      "translation": "〜のそばに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0657",
+      "grade": "3",
+      "question": "between",
+      "category": "その他",
+      "translation": "〜の間に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0658",
+      "grade": "3",
+      "question": "during",
+      "category": "その他",
+      "translation": "〜の間に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0659",
+      "grade": "3",
+      "question": "except",
+      "category": "その他",
+      "translation": "〜を除いて",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0660",
+      "grade": "3",
+      "question": "from",
+      "category": "その他",
+      "translation": "〜から",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0661",
+      "grade": "3",
+      "question": "into",
+      "category": "その他",
+      "translation": "〜の中へ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0662",
+      "grade": "3",
+      "question": "through",
+      "category": "その他",
+      "translation": "〜を通って",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0663",
+      "grade": "3",
+      "question": "toward",
+      "category": "その他",
+      "translation": "〜の方へ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0664",
+      "grade": "3",
+      "question": "under",
+      "category": "その他",
+      "translation": "〜の下に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0665",
+      "grade": "3",
+      "question": "until",
+      "category": "その他",
+      "translation": "〜まで",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0666",
+      "grade": "3",
+      "question": "without",
+      "category": "その他",
+      "translation": "〜なしに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0667",
+      "grade": "3",
+      "question": "although",
+      "category": "その他",
+      "translation": "〜だけれども",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0668",
+      "grade": "3",
+      "question": "because",
+      "category": "その他",
+      "translation": "〜なので",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0669",
+      "grade": "3",
+      "question": "if",
+      "category": "その他",
+      "translation": "もし〜なら",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0670",
+      "grade": "3",
+      "question": "since",
+      "category": "その他",
+      "translation": "〜以来",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0671",
+      "grade": "3",
+      "question": "a lot of",
+      "category": "熟語",
+      "translation": "たくさんの",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0672",
+      "grade": "3",
+      "question": "a little",
+      "category": "熟語",
+      "translation": "少しの",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0673",
+      "grade": "3",
+      "question": "a pair of",
+      "category": "熟語",
+      "translation": "一組の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0674",
+      "grade": "3",
+      "question": "a piece of",
+      "category": "熟語",
+      "translation": "一片の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0675",
+      "grade": "3",
+      "question": "after all",
+      "category": "熟語",
+      "translation": "結局",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0676",
+      "grade": "3",
+      "question": "all day",
+      "category": "熟語",
+      "translation": "一日中",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0677",
+      "grade": "3",
+      "question": "all over",
+      "category": "熟語",
+      "translation": "至る所に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0678",
+      "grade": "3",
+      "question": "all right",
+      "category": "熟語",
+      "translation": "大丈夫",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0679",
+      "grade": "3",
+      "question": "all the time",
+      "category": "熟語",
+      "translation": "いつも",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0680",
+      "grade": "3",
+      "question": "along with",
+      "category": "熟語",
+      "translation": "〜と一緒に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0681",
+      "grade": "3",
+      "question": "as a result",
+      "category": "熟語",
+      "translation": "その結果",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0682",
+      "grade": "3",
+      "question": "as for",
+      "category": "熟語",
+      "translation": "〜については",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0683",
+      "grade": "3",
+      "question": "as well",
+      "category": "熟語",
+      "translation": "〜もまた",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0684",
+      "grade": "3",
+      "question": "as well as",
+      "category": "熟語",
+      "translation": "〜に加えて",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0685",
+      "grade": "3",
+      "question": "ask for",
+      "category": "熟語",
+      "translation": "〜を求める",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0686",
+      "grade": "3",
+      "question": "at last",
+      "category": "熟語",
+      "translation": "ついに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0687",
+      "grade": "3",
+      "question": "at once",
+      "category": "熟語",
+      "translation": "すぐに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0688",
+      "grade": "3",
+      "question": "at the end of",
+      "category": "熟語",
+      "translation": "〜の終わりに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0689",
+      "grade": "3",
+      "question": "at the same time",
+      "category": "熟語",
+      "translation": "同時に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0690",
+      "grade": "3",
+      "question": "away from",
+      "category": "熟語",
+      "translation": "〜から離れて",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0691",
+      "grade": "3",
+      "question": "be absent from",
+      "category": "熟語",
+      "translation": "〜を欠席する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0692",
+      "grade": "3",
+      "question": "be angry with",
+      "category": "熟語",
+      "translation": "〜に腹を立てる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0693",
+      "grade": "3",
+      "question": "be bad at",
+      "category": "熟語",
+      "translation": "〜が苦手だ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0694",
+      "grade": "3",
+      "question": "be busy with",
+      "category": "熟語",
+      "translation": "〜で忙しい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0695",
+      "grade": "3",
+      "question": "be careful of",
+      "category": "熟語",
+      "translation": "〜に気をつける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0696",
+      "grade": "3",
+      "question": "be different from",
+      "category": "熟語",
+      "translation": "〜と異なる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0697",
+      "grade": "3",
+      "question": "be famous for",
+      "category": "熟語",
+      "translation": "〜で有名だ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0698",
+      "grade": "3",
+      "question": "be full of",
+      "category": "熟語",
+      "translation": "〜でいっぱいだ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0699",
+      "grade": "3",
+      "question": "be glad to",
+      "category": "熟語",
+      "translation": "喜んで〜する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0700",
+      "grade": "3",
+      "question": "be kind to",
+      "category": "熟語",
+      "translation": "〜に親切だ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0701",
+      "grade": "3",
+      "question": "be late for",
+      "category": "熟語",
+      "translation": "〜に遅れる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0702",
+      "grade": "3",
+      "question": "be ready for",
+      "category": "熟語",
+      "translation": "〜の準備ができている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0703",
+      "grade": "3",
+      "question": "be similar to",
+      "category": "熟語",
+      "translation": "〜に似ている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0704",
+      "grade": "3",
+      "question": "be sorry for",
+      "category": "熟語",
+      "translation": "〜を気の毒に思う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0705",
+      "grade": "3",
+      "question": "be sure to",
+      "category": "熟語",
+      "translation": "必ず〜する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0706",
+      "grade": "3",
+      "question": "be surprised at",
+      "category": "熟語",
+      "translation": "〜に驚く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0707",
+      "grade": "3",
+      "question": "be tired of",
+      "category": "熟語",
+      "translation": "〜に飽きている",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0708",
+      "grade": "3",
+      "question": "be worried about",
+      "category": "熟語",
+      "translation": "〜を心配している",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0709",
+      "grade": "3",
+      "question": "belong to",
+      "category": "熟語",
+      "translation": "〜に所属する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0710",
+      "grade": "3",
+      "question": "both A and B",
+      "category": "熟語",
+      "translation": "AもBも",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0711",
+      "grade": "3",
+      "question": "break down",
+      "category": "熟語",
+      "translation": "故障する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0712",
+      "grade": "3",
+      "question": "bring back",
+      "category": "熟語",
+      "translation": "持ち帰る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0713",
+      "grade": "3",
+      "question": "by bus",
+      "category": "熟語",
+      "translation": "バスで",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0714",
+      "grade": "3",
+      "question": "by oneself",
+      "category": "熟語",
+      "translation": "ひとりで",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0715",
+      "grade": "3",
+      "question": "by the way",
+      "category": "熟語",
+      "translation": "ところで",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0716",
+      "grade": "3",
+      "question": "call back",
+      "category": "熟語",
+      "translation": "電話をかけ直す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0717",
+      "grade": "3",
+      "question": "call for",
+      "category": "熟語",
+      "translation": "〜を要求する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0718",
+      "grade": "3",
+      "question": "calm down",
+      "category": "熟語",
+      "translation": "落ち着く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0719",
+      "grade": "3",
+      "question": "care about",
+      "category": "熟語",
+      "translation": "〜を気にかける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0720",
+      "grade": "3",
+      "question": "catch up with",
+      "category": "熟語",
+      "translation": "〜に追いつく",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0721",
+      "grade": "3",
+      "question": "check in",
+      "category": "熟語",
+      "translation": "受付を済ませる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0722",
+      "grade": "3",
+      "question": "check out",
+      "category": "熟語",
+      "translation": "チェックアウトする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0723",
+      "grade": "3",
+      "question": "cheer up",
+      "category": "熟語",
+      "translation": "元気になる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0724",
+      "grade": "3",
+      "question": "clean up",
+      "category": "熟語",
+      "translation": "片づける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0725",
+      "grade": "3",
+      "question": "come back",
+      "category": "熟語",
+      "translation": "戻ってくる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0726",
+      "grade": "3",
+      "question": "come from",
+      "category": "熟語",
+      "translation": "〜の出身だ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0727",
+      "grade": "3",
+      "question": "come in",
+      "category": "熟語",
+      "translation": "中に入る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0728",
+      "grade": "3",
+      "question": "come on",
+      "category": "熟語",
+      "translation": "さあ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0729",
+      "grade": "3",
+      "question": "come true",
+      "category": "熟語",
+      "translation": "実現する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0730",
+      "grade": "3",
+      "question": "come up with",
+      "category": "熟語",
+      "translation": "〜を思いつく",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0731",
+      "grade": "3",
+      "question": "cut down",
+      "category": "熟語",
+      "translation": "切り倒す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0732",
+      "grade": "3",
+      "question": "day by day",
+      "category": "熟語",
+      "translation": "日ごとに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0733",
+      "grade": "3",
+      "question": "depend on",
+      "category": "熟語",
+      "translation": "〜に頼る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0734",
+      "grade": "3",
+      "question": "do one's best",
+      "category": "熟語",
+      "translation": "最善を尽くす",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0735",
+      "grade": "3",
+      "question": "each other",
+      "category": "熟語",
+      "translation": "お互い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0736",
+      "grade": "3",
+      "question": "eat out",
+      "category": "熟語",
+      "translation": "外食する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0737",
+      "grade": "3",
+      "question": "end up",
+      "category": "熟語",
+      "translation": "結局〜になる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0738",
+      "grade": "3",
+      "question": "even if",
+      "category": "熟語",
+      "translation": "たとえ〜でも",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0739",
+      "grade": "3",
+      "question": "every day",
+      "category": "熟語",
+      "translation": "毎日",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0740",
+      "grade": "3",
+      "question": "far from",
+      "category": "熟語",
+      "translation": "〜から遠く離れて",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0741",
+      "grade": "3",
+      "question": "feel like",
+      "category": "熟語",
+      "translation": "〜したい気がする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0742",
+      "grade": "3",
+      "question": "fill in",
+      "category": "熟語",
+      "translation": "記入する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0743",
+      "grade": "3",
+      "question": "first of all",
+      "category": "熟語",
+      "translation": "まず第一に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0744",
+      "grade": "3",
+      "question": "for a long time",
+      "category": "熟語",
+      "translation": "長い間",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0745",
+      "grade": "3",
+      "question": "for a while",
+      "category": "熟語",
+      "translation": "しばらく",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0746",
+      "grade": "3",
+      "question": "for free",
+      "category": "熟語",
+      "translation": "無料で",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0747",
+      "grade": "3",
+      "question": "for the first time",
+      "category": "熟語",
+      "translation": "初めて",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0748",
+      "grade": "3",
+      "question": "from now on",
+      "category": "熟語",
+      "translation": "今後は",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0749",
+      "grade": "3",
+      "question": "get back",
+      "category": "熟語",
+      "translation": "戻る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0750",
+      "grade": "3",
+      "question": "get better",
+      "category": "熟語",
+      "translation": "よくなる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0751",
+      "grade": "3",
+      "question": "get dressed",
+      "category": "熟語",
+      "translation": "服を着る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0752",
+      "grade": "3",
+      "question": "get off",
+      "category": "熟語",
+      "translation": "降りる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0753",
+      "grade": "3",
+      "question": "get on",
+      "category": "熟語",
+      "translation": "乗る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0754",
+      "grade": "3",
+      "question": "get out of",
+      "category": "熟語",
+      "translation": "〜から出る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0755",
+      "grade": "3",
+      "question": "get ready for",
+      "category": "熟語",
+      "translation": "〜の準備をする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0756",
+      "grade": "3",
+      "question": "get to",
+      "category": "熟語",
+      "translation": "〜に着く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0757",
+      "grade": "3",
+      "question": "get up",
+      "category": "熟語",
+      "translation": "起き上がる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0758",
+      "grade": "3",
+      "question": "give back",
+      "category": "熟語",
+      "translation": "返す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0759",
+      "grade": "3",
+      "question": "give away",
+      "category": "熟語",
+      "translation": "無料で譲る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0760",
+      "grade": "3",
+      "question": "go ahead",
+      "category": "熟語",
+      "translation": "どうぞ先に進む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0761",
+      "grade": "3",
+      "question": "go away",
+      "category": "熟語",
+      "translation": "立ち去る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0762",
+      "grade": "3",
+      "question": "go back",
+      "category": "熟語",
+      "translation": "戻る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0763",
+      "grade": "3",
+      "question": "go for a walk",
+      "category": "熟語",
+      "translation": "散歩に行く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0764",
+      "grade": "3",
+      "question": "go out",
+      "category": "熟語",
+      "translation": "外出する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0765",
+      "grade": "3",
+      "question": "go shopping",
+      "category": "熟語",
+      "translation": "買い物に行く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0766",
+      "grade": "3",
+      "question": "go to bed",
+      "category": "熟語",
+      "translation": "寝る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0767",
+      "grade": "3",
+      "question": "go through",
+      "category": "熟語",
+      "translation": "〜を通り抜ける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0768",
+      "grade": "3",
+      "question": "go well",
+      "category": "熟語",
+      "translation": "うまくいく",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0769",
+      "grade": "3",
+      "question": "grow up",
+      "category": "熟語",
+      "translation": "成長する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0770",
+      "grade": "3",
+      "question": "had better",
+      "category": "熟語",
+      "translation": "〜した方がよい",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0771",
+      "grade": "3",
+      "question": "hang out",
+      "category": "熟語",
+      "translation": "一緒に時間を過ごす",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0772",
+      "grade": "3",
+      "question": "have a good time",
+      "category": "熟語",
+      "translation": "楽しい時間を過ごす",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0773",
+      "grade": "3",
+      "question": "have a look",
+      "category": "熟語",
+      "translation": "ちょっと見る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0774",
+      "grade": "3",
+      "question": "have a rest",
+      "category": "熟語",
+      "translation": "休憩する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0775",
+      "grade": "3",
+      "question": "have lunch",
+      "category": "熟語",
+      "translation": "昼食をとる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0776",
+      "grade": "3",
+      "question": "hear from",
+      "category": "熟語",
+      "translation": "〜から便りがある",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0777",
+      "grade": "3",
+      "question": "hear of",
+      "category": "熟語",
+      "translation": "〜のことを聞く",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0778",
+      "grade": "3",
+      "question": "help oneself to",
+      "category": "熟語",
+      "translation": "〜を自由に取って食べる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0779",
+      "grade": "3",
+      "question": "hold on",
+      "category": "熟語",
+      "translation": "少し待つ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0780",
+      "grade": "3",
+      "question": "how about",
+      "category": "熟語",
+      "translation": "〜はどうですか",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0781",
+      "grade": "3",
+      "question": "how long",
+      "category": "熟語",
+      "translation": "どのくらいの期間",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0782",
+      "grade": "3",
+      "question": "how many",
+      "category": "熟語",
+      "translation": "いくつ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0783",
+      "grade": "3",
+      "question": "how much",
+      "category": "熟語",
+      "translation": "どれくらいの量",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0784",
+      "grade": "3",
+      "question": "in a minute",
+      "category": "熟語",
+      "translation": "すぐに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0785",
+      "grade": "3",
+      "question": "in fact",
+      "category": "熟語",
+      "translation": "実際には",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0786",
+      "grade": "3",
+      "question": "in order to",
+      "category": "熟語",
+      "translation": "〜するために",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0787",
+      "grade": "3",
+      "question": "in the future",
+      "category": "熟語",
+      "translation": "将来",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0788",
+      "grade": "3",
+      "question": "in the middle of",
+      "category": "熟語",
+      "translation": "〜の真ん中に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0789",
+      "grade": "3",
+      "question": "in the morning",
+      "category": "熟語",
+      "translation": "朝に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0790",
+      "grade": "3",
+      "question": "in time",
+      "category": "熟語",
+      "translation": "間に合って",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0791",
+      "grade": "3",
+      "question": "instead of",
+      "category": "熟語",
+      "translation": "〜の代わりに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0792",
+      "grade": "3",
+      "question": "just in case",
+      "category": "熟語",
+      "translation": "念のため",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0793",
+      "grade": "3",
+      "question": "keep in touch",
+      "category": "熟語",
+      "translation": "連絡を取り合う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0794",
+      "grade": "3",
+      "question": "keep on",
+      "category": "熟語",
+      "translation": "〜し続ける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0795",
+      "grade": "3",
+      "question": "kind of",
+      "category": "熟語",
+      "translation": "一種の",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0796",
+      "grade": "3",
+      "question": "knock on",
+      "category": "熟語",
+      "translation": "〜をノックする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0797",
+      "grade": "3",
+      "question": "later on",
+      "category": "熟語",
+      "translation": "後になって",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0798",
+      "grade": "3",
+      "question": "leave for",
+      "category": "熟語",
+      "translation": "〜へ向けて出発する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0799",
+      "grade": "3",
+      "question": "let me know",
+      "category": "熟語",
+      "translation": "私に知らせてください",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0800",
+      "grade": "3",
+      "question": "listen to",
+      "category": "熟語",
+      "translation": "〜に耳を傾ける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0801",
+      "grade": "3",
+      "question": "look after",
+      "category": "熟語",
+      "translation": "〜の世話をする",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0802",
+      "grade": "3",
+      "question": "look at",
+      "category": "熟語",
+      "translation": "〜を見る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0803",
+      "grade": "3",
+      "question": "look like",
+      "category": "熟語",
+      "translation": "〜のように見える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0804",
+      "grade": "3",
+      "question": "look out",
+      "category": "熟語",
+      "translation": "気をつける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0805",
+      "grade": "3",
+      "question": "look around",
+      "category": "熟語",
+      "translation": "見回す",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0806",
+      "grade": "3",
+      "question": "lots of",
+      "category": "熟語",
+      "translation": "たくさんの",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0807",
+      "grade": "3",
+      "question": "make a mistake",
+      "category": "熟語",
+      "translation": "間違える",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0808",
+      "grade": "3",
+      "question": "make friends with",
+      "category": "熟語",
+      "translation": "〜と友達になる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0809",
+      "grade": "3",
+      "question": "make sure",
+      "category": "熟語",
+      "translation": "確かめる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0810",
+      "grade": "3",
+      "question": "make up one's mind",
+      "category": "熟語",
+      "translation": "決心する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0811",
+      "grade": "3",
+      "question": "more than",
+      "category": "熟語",
+      "translation": "〜より多い",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0812",
+      "grade": "3",
+      "question": "next to",
+      "category": "熟語",
+      "translation": "〜の隣に",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0813",
+      "grade": "3",
+      "question": "not at all",
+      "category": "熟語",
+      "translation": "全く〜ない",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0814",
+      "grade": "3",
+      "question": "not only A but also B",
+      "category": "熟語",
+      "translation": "AだけでなくBも",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0815",
+      "grade": "3",
+      "question": "of course",
+      "category": "熟語",
+      "translation": "もちろん",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0816",
+      "grade": "3",
+      "question": "on purpose",
+      "category": "熟語",
+      "translation": "わざと",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0817",
+      "grade": "3",
+      "question": "on sale",
+      "category": "熟語",
+      "translation": "販売中で",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0818",
+      "grade": "3",
+      "question": "once a week",
+      "category": "熟語",
+      "translation": "週に一度",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0819",
+      "grade": "3",
+      "question": "one day",
+      "category": "熟語",
+      "translation": "ある日",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0820",
+      "grade": "3",
+      "question": "out of",
+      "category": "熟語",
+      "translation": "〜の外へ",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0821",
+      "grade": "3",
+      "question": "over and over",
+      "category": "熟語",
+      "translation": "何度も",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0822",
+      "grade": "3",
+      "question": "pay attention to",
+      "category": "熟語",
+      "translation": "〜に注意を払う",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0823",
+      "grade": "3",
+      "question": "put on",
+      "category": "熟語",
+      "translation": "身につける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0824",
+      "grade": "3",
+      "question": "put off",
+      "category": "熟語",
+      "translation": "延期する",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0825",
+      "grade": "3",
+      "question": "read aloud",
+      "category": "熟語",
+      "translation": "声に出して読む",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0826",
+      "grade": "3",
+      "question": "right away",
+      "category": "熟語",
+      "translation": "すぐに",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0827",
+      "grade": "3",
+      "question": "run after",
+      "category": "熟語",
+      "translation": "〜を追いかける",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0828",
+      "grade": "3",
+      "question": "run away",
+      "category": "熟語",
+      "translation": "逃げる",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0829",
+      "grade": "3",
+      "question": "see off",
+      "category": "熟語",
+      "translation": "見送る",
+      "difficulty": "要校閲"
+    },
+    {
+      "id": "vx0830",
+      "grade": "3",
+      "question": "send for",
+      "category": "熟語",
+      "translation": "〜を呼びにやる",
+      "difficulty": "要校閲"
+    }
+  ]
+}
