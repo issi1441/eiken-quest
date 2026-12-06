@@ -1,0 +1,382 @@
+[
+  {
+    "id": "q01",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基本",
+    "question": "decide",
+    "choices": [
+      "借りる",
+      "決める",
+      "運ぶ",
+      "片づける"
+    ],
+    "correctAnswer": "決める",
+    "translation": "決める",
+    "explanation": "decide to ＋ 動詞の原形で「〜することに決める」。",
+    "example": "We decided to walk to the library.",
+    "exampleTranslation": "私たちは図書館まで歩いて行くことに決めました。",
+    "audioText": "decide"
+  },
+  {
+    "id": "q02",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基本",
+    "question": "borrow",
+    "choices": [
+      "貸す",
+      "借りる",
+      "売る",
+      "捨てる"
+    ],
+    "correctAnswer": "借りる",
+    "translation": "借りる",
+    "explanation": "借りる人が主語。borrow A from B は「BからAを借りる」。",
+    "example": "Can I borrow a pencil from you?",
+    "exampleTranslation": "鉛筆を1本借りてもいいですか。",
+    "audioText": "borrow"
+  },
+  {
+    "id": "q03",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基本",
+    "question": "return",
+    "choices": [
+      "買う",
+      "返す",
+      "集める",
+      "壊す"
+    ],
+    "correctAnswer": "返す",
+    "translation": "返す",
+    "explanation": "物を目的語に取ると「返す」。場所に戻るときにも使う。",
+    "example": "Please return this book to the library.",
+    "exampleTranslation": "この本を図書館に返してください。",
+    "audioText": "return"
+  },
+  {
+    "id": "q04",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基本",
+    "question": "practice",
+    "choices": [
+      "休憩する",
+      "練習する",
+      "紹介する",
+      "到着する"
+    ],
+    "correctAnswer": "練習する",
+    "translation": "練習する",
+    "explanation": "練習する内容を動詞で表すときは、practice playing のように -ing 形にする。",
+    "example": "I practice playing the piano after dinner.",
+    "exampleTranslation": "私は夕食後にピアノを弾く練習をします。",
+    "audioText": "practice"
+  },
+  {
+    "id": "q05",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基本",
+    "question": "invite",
+    "choices": [
+      "説明する",
+      "招待する",
+      "修理する",
+      "運転する"
+    ],
+    "correctAnswer": "招待する",
+    "translation": "招待する",
+    "explanation": "invite 人 to 場所・行事で「人を〜に招待する」。",
+    "example": "Maya invited me to her birthday party.",
+    "exampleTranslation": "マヤは私を誕生日パーティーに招待してくれました。",
+    "audioText": "invite"
+  },
+  {
+    "id": "q06",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "improve",
+    "choices": [
+      "思い出す",
+      "上達させる",
+      "取り替える",
+      "手放す"
+    ],
+    "correctAnswer": "上達させる",
+    "translation": "上達させる",
+    "explanation": "腕前などを今より良くすること。My English improved. のように「上達する」とも使える。",
+    "example": "I want to improve my English this year.",
+    "exampleTranslation": "私は今年、英語を上達させたいです。",
+    "audioText": "improve"
+  },
+  {
+    "id": "q07",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基本",
+    "question": "arrive",
+    "choices": [
+      "出発する",
+      "到着する",
+      "泊まる",
+      "通り過ぎる"
+    ],
+    "correctAnswer": "到着する",
+    "translation": "到着する",
+    "explanation": "駅などの地点には arrive at、都市や国には arrive in を使う。",
+    "example": "We arrived at the station before noon.",
+    "exampleTranslation": "私たちは正午前に駅に着きました。",
+    "audioText": "arrive"
+  },
+  {
+    "id": "q08",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "prepare",
+    "choices": [
+      "予約する",
+      "準備する",
+      "注文する",
+      "支払う"
+    ],
+    "correctAnswer": "準備する",
+    "translation": "準備する",
+    "explanation": "prepare for ＋ 名詞で「〜に備えて準備する」。",
+    "example": "We are preparing for the school festival.",
+    "exampleTranslation": "私たちは文化祭の準備をしています。",
+    "audioText": "prepare"
+  },
+  {
+    "id": "q09",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "enough",
+    "choices": [
+      "高価な",
+      "十分な",
+      "残りの",
+      "特別な"
+    ],
+    "correctAnswer": "十分な",
+    "translation": "十分な",
+    "explanation": "名詞の前に置く。enough time で「十分な時間」。",
+    "example": "Do we have enough time to finish this game?",
+    "exampleTranslation": "このゲームを終えるのに十分な時間がありますか。",
+    "audioText": "enough"
+  },
+  {
+    "id": "q10",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "基本",
+    "question": "healthy",
+    "choices": [
+      "眠い",
+      "健康的な",
+      "有名な",
+      "退屈な"
+    ],
+    "correctAnswer": "健康的な",
+    "translation": "健康的な",
+    "explanation": "人の健康状態や、食べ物・習慣が健康に良いことを表す。",
+    "example": "My sister eats a healthy breakfast every morning.",
+    "exampleTranslation": "妹は毎朝、健康的な朝食をとります。",
+    "audioText": "healthy"
+  },
+  {
+    "id": "q11",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "基本",
+    "question": "dangerous",
+    "choices": [
+      "安全な",
+      "危険な",
+      "便利な",
+      "正直な"
+    ],
+    "correctAnswer": "危険な",
+    "translation": "危険な",
+    "explanation": "danger は「危険」という名詞。dangerous は物や行動などの性質を表す形容詞。",
+    "example": "It is dangerous to swim in this river.",
+    "exampleTranslation": "この川で泳ぐのは危険です。",
+    "audioText": "dangerous"
+  },
+  {
+    "id": "q12",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "基本",
+    "question": "different",
+    "choices": [
+      "同じ",
+      "異なった",
+      "必要な",
+      "空っぽの"
+    ],
+    "correctAnswer": "異なった",
+    "translation": "異なった",
+    "explanation": "be different from で「〜と異なる」。",
+    "example": "My bag is different from yours.",
+    "exampleTranslation": "私のかばんはあなたのものとは違います。",
+    "audioText": "different"
+  },
+  {
+    "id": "q13",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "基本",
+    "question": "information",
+    "choices": [
+      "経験",
+      "情報",
+      "宿題",
+      "約束"
+    ],
+    "correctAnswer": "情報",
+    "translation": "情報",
+    "explanation": "数えない名詞。some information で「いくつかの情報」などを表す。",
+    "example": "I found some information about the museum online.",
+    "exampleTranslation": "私はその博物館についての情報をインターネットで見つけました。",
+    "audioText": "information"
+  },
+  {
+    "id": "q14",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "experience",
+    "choices": [
+      "予定",
+      "経験",
+      "場所",
+      "道具"
+    ],
+    "correctAnswer": "経験",
+    "translation": "経験",
+    "explanation": "an experience は一つの体験を指す。積み重ねた経験を表すときは数えない使い方もある。",
+    "example": "Camping with my friends was a great experience.",
+    "exampleTranslation": "友達とキャンプをしたことは、すばらしい経験でした。",
+    "audioText": "experience"
+  },
+  {
+    "id": "q15",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "基本",
+    "question": "look for",
+    "choices": [
+      "見つける",
+      "探す",
+      "世話をする",
+      "眺める"
+    ],
+    "correctAnswer": "探す",
+    "translation": "探す",
+    "explanation": "look for は探している行動を表す。見つかったことは find で表す。",
+    "example": "I'm looking for my keys.",
+    "exampleTranslation": "私は鍵を探しています。",
+    "audioText": "look for"
+  },
+  {
+    "id": "q16",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "take care of",
+    "choices": [
+      "探しに行く",
+      "世話をする",
+      "話しかける",
+      "一緒に出かける"
+    ],
+    "correctAnswer": "世話をする",
+    "translation": "世話をする",
+    "explanation": "人や動物などの面倒を見るときに使う。of の後ろに世話をする相手を置く。",
+    "example": "Ken takes care of his neighbor's cat on weekends.",
+    "exampleTranslation": "ケンは週末に近所の人の猫の世話をします。",
+    "audioText": "take care of"
+  },
+  {
+    "id": "q17",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "be interested in",
+    "choices": [
+      "〜を心配している",
+      "〜に興味がある",
+      "〜に遅れる",
+      "〜を怖がっている"
+    ],
+    "correctAnswer": "〜に興味がある",
+    "translation": "〜に興味がある",
+    "explanation": "in の後ろには興味の対象を置く。動作なら learning のような -ing 形を使う。",
+    "example": "I'm interested in learning about space.",
+    "exampleTranslation": "私は宇宙について学ぶことに興味があります。",
+    "audioText": "be interested in"
+  },
+  {
+    "id": "q18",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "基本",
+    "question": "be good at",
+    "choices": [
+      "〜を頼りにする",
+      "〜が得意だ",
+      "〜を始める",
+      "〜で疲れる"
+    ],
+    "correctAnswer": "〜が得意だ",
+    "translation": "〜が得意だ",
+    "explanation": "at の後ろに得意なことを置く。得意なことを動詞で表すときは、drawing のように -ing 形にする。",
+    "example": "My brother is good at drawing animals.",
+    "exampleTranslation": "兄は動物の絵を描くのが得意です。",
+    "audioText": "be good at"
+  },
+  {
+    "id": "q19",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "on time",
+    "choices": [
+      "ときどき",
+      "時間どおりに",
+      "しばらくの間",
+      "まもなく"
+    ],
+    "correctAnswer": "時間どおりに",
+    "translation": "時間どおりに",
+    "explanation": "決まった時刻に遅れずに行動する場面で使う。",
+    "example": "The train arrived on time.",
+    "exampleTranslation": "電車は時間どおりに到着しました。",
+    "audioText": "on time"
+  },
+  {
+    "id": "q20",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "because of",
+    "choices": [
+      "〜にもかかわらず",
+      "〜のために（原因）",
+      "〜の代わりに",
+      "〜のそばに"
+    ],
+    "correctAnswer": "〜のために（原因）",
+    "translation": "〜のために（原因）",
+    "explanation": "後ろに原因を表す名詞を置く。because の直後には主語と動詞のある文が続く。",
+    "example": "The game was canceled because of the rain.",
+    "exampleTranslation": "雨のために試合は中止になりました。",
+    "audioText": "because of"
+  }
+]

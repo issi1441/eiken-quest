@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 208">
+  <defs>
+    <linearGradient id="body" x2=".3" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a58ef9"/><stop offset="1" stop-color="#6554b8"/>
+    </linearGradient>
+  </defs>
+  <path fill="#0d0e1a" opacity=".6" d="M28 177c0-23 183-23 183 0s-183 23-183 0"/>
+  <path fill="#56458f" stroke="#baabff" stroke-width="3" d="M74 72C48 60 37 47 40 25c12 15 37 19 51 27zm92 0c26-12 37-25 34-47-12 15-37 19-51 27z"/>
+  <path fill="url(#body)" stroke="#cfc1ff" stroke-width="3.5" d="M40 134c-2-46 34-87 81-87 42 0 79 32 79 81 0 30-23 46-44 46-15 0-24-5-35-5-12 0-23 5-37 5-25 0-43-12-44-40Z"/>
+  <path fill="none" stroke="#eae1ff" opacity=".5" stroke-width="4" stroke-linecap="round" d="M61 108c3-12 11-23 19-29"/>
+  <path fill="#19162e" d="M77 108l30 9c-3 21-29 20-30-9zm86 0-30 9c3 21 29 20 30-9z"/>
+  <path fill="#e5fba5" d="M86 112l12 4c-1 8-10 9-12-4zm68 0-12 4c1 8 10 9 12-4z"/>
+  <path fill="#251e43" d="M110 142c5-7 16-7 21 0-5 8-16 8-21 0z"/>
+  <path fill="#d7cbff" opacity=".8" d="M120 65l8 11-8 11-8-11z"/>
+  <path fill="#a894f6" d="M217 88l5-9 5 9-5 9zm-203 24 4-7 4 7-4 7z"/>
+  <circle cx="213" cy="118" r="2" fill="#cdbeff"/><circle cx="27" cy="81" r="2" fill="#cdbeff"/>
+</svg>

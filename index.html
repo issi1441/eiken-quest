@@ -1,10 +1,143 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EIKEN QUEST | Setup Test</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#f0f5ff;font:18px system-ui,sans-serif}main{text-align:center;padding:24px}h1{letter-spacing:.08em}strong{color:#76e0ac}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121e">
+  <title>EIKEN QUEST｜英検3級 単語バトル</title>
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./js/game.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/app.js"></script>
 </head>
-<body><main><h1>EIKEN QUEST</h1><p><strong>SETUP TEST</strong></p><p>公開確認用テストページです。</p><p>STEP 02 | Environment Setup</p></main></body>
+<body>
+  <header class="topbar wrap">
+    <button class="brand" type="button" id="brand" aria-label="EIKEN QUEST ホーム">
+      <img src="./icons/icon-192.png" width="42" height="42" alt="">
+      <span>EIKEN <b>QUEST</b></span>
+    </button>
+    <button class="button secondary sound" type="button" id="sound" aria-pressed="true">
+      <span aria-hidden="true" id="sound-icon">♫</span> <span id="sound-label">音声 ON</span>
+    </button>
+  </header>
+  <main class="wrap">
+    <noscript><p class="notice">学習を始めるにはJavaScriptを有効にしてください。</p></noscript>
+    <p class="notice" id="notice" role="status" hidden></p>
+
+    <section id="home" aria-labelledby="home-title">
+      <div class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">英検3級対策</p>
+          <h1 id="home-title" tabindex="-1">単語バトル</h1>
+          <p class="intro">英単語と熟語の意味を当てて、モンスターに挑戦しよう。</p>
+          <button id="start" class="button primary" type="button" disabled>
+            <span aria-hidden="true">▶</span> 10問に挑戦
+          </button>
+          <p class="small" id="home-status" role="status">教材を読み込み中…</p>
+        </div>
+        <div class="hero-art"><img src="./icons/monster.svg" width="240" height="208" alt=""></div>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>一次試験まで</span><strong id="countdown">—</strong><small>2027年1月23日</small></div>
+        <div class="panel stat"><span>レベル</span><strong id="home-level">1</strong><small id="home-xp">0 XP</small></div>
+        <div class="panel stat"><span>クリアしたステージ</span><strong id="home-stages">0</strong></div>
+      </div>
+      <div class="home-actions">
+        <button class="button secondary" type="button" id="review-open"><span aria-hidden="true">↻</span> 復習リスト <b id="review-count">0</b></button>
+        <button class="button secondary" type="button" id="records-open"><span aria-hidden="true">⇅</span> 学習記録</button>
+      </div>
+    </section>
+
+    <section id="battle" aria-labelledby="question" hidden>
+      <div class="battle-grid">
+        <aside class="panel arena" aria-label="対戦ステータス">
+          <img src="./icons/monster.svg" width="240" height="208" alt="モンスター">
+          <div class="meter-label"><label for="hp">モンスター HP</label><b id="hp-label">100 / 100</b></div>
+          <progress id="hp" max="100" value="100"></progress>
+          <dl class="battle-stats">
+            <div><dt>コンボ</dt><dd id="combo">0</dd></div>
+            <div><dt>レベル</dt><dd id="battle-level">1</dd></div>
+            <div><dt>獲得 XP</dt><dd id="stage-xp">0</dd></div>
+          </dl>
+        </aside>
+        <div class="panel question-panel">
+          <div class="question-meta">
+            <span id="question-number"></span>
+            <button class="button secondary" type="button" id="leave"><span aria-hidden="true">←</span> ホーム</button>
+          </div>
+          <div class="word-row">
+            <h1 id="question" tabindex="-1" lang="en"></h1>
+            <button class="button secondary" type="button" id="audio-word"><span aria-hidden="true">♫</span> 単語を聞く</button>
+          </div>
+          <p class="prompt">日本語の意味を選ぼう。</p>
+          <div id="choices" class="choices"></div>
+          <div id="feedback" class="feedback" hidden>
+            <h2 id="feedback-title" tabindex="-1"></h2>
+            <p id="answer-label"></p>
+            <p id="explanation"></p>
+            <p id="example" lang="en" class="example"></p>
+            <p id="example-translation"></p>
+            <div class="feedback-actions">
+              <button class="button secondary" type="button" id="audio-example"><span aria-hidden="true">♫</span> 例文を聞く</button>
+              <button class="button primary" type="button" id="next"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="panel detail" aria-labelledby="results-title" hidden>
+      <h1 id="results-title" tabindex="-1">学習結果</h1>
+      <p id="result-summary"></p>
+      <dl class="battle-stats result-stats">
+        <div><dt>正解</dt><dd id="result-score"></dd></div>
+        <div><dt>獲得 XP</dt><dd id="result-xp"></dd></div>
+        <div><dt>最大コンボ</dt><dd id="result-combo"></dd></div>
+      </dl>
+      <div class="home-actions">
+        <button class="button primary" id="restart" type="button"><span aria-hidden="true">▶</span> もう10問</button>
+        <button class="button secondary" type="button" data-home><span aria-hidden="true">←</span> ホーム</button>
+      </div>
+    </section>
+
+    <section id="review" class="panel detail" aria-labelledby="review-title" hidden>
+      <h1 id="review-title" tabindex="-1">復習リスト</h1>
+      <p>まちがえた問題は次のバトルで優先して出題されます。正解するとリストから外れます。</p>
+      <p id="review-empty">いまは復習する問題がありません。</p>
+      <ul id="review-list" class="review-list"></ul>
+      <div class="home-actions">
+        <button class="button primary" id="review-start" type="button"><span aria-hidden="true">▶</span> 復習から始める</button>
+        <button class="button secondary" type="button" data-home><span aria-hidden="true">←</span> ホーム</button>
+      </div>
+    </section>
+
+    <section id="records" class="panel detail" aria-labelledby="records-title" hidden>
+      <h1 id="records-title" tabindex="-1">学習記録</h1>
+      <p>学習記録はこの端末のブラウザに保存されます。別の端末で続けるときは、JSONを保存してその端末で読み込んでください。</p>
+      <p id="record-summary"></p>
+      <div class="home-actions">
+        <button class="button secondary" type="button" id="export"><span aria-hidden="true">↓</span> JSONを保存</button>
+        <button class="button secondary" type="button" id="import"><span aria-hidden="true">↑</span> JSONを読み込む</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+        <button class="button secondary" type="button" data-home><span aria-hidden="true">←</span> ホーム</button>
+      </div>
+    </section>
+
+    <dialog class="panel" id="import-dialog" aria-labelledby="import-title">
+      <form method="dialog">
+        <h2 id="import-title">学習記録を上書きしますか？</h2>
+        <p id="import-summary"></p>
+        <div class="home-actions">
+          <button type="submit" class="button secondary" value="cancel" autofocus>キャンセル</button>
+          <button type="submit" class="button primary" value="replace">上書きする</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <footer class="wrap footer"><span id="offline-status" role="status"></span></footer>
+</body>
 </html>
