@@ -82,11 +82,26 @@
     setText('home-xp', `${progress.xp} XP`);
     const count = Collection.ordinaryCount(progress.collection, equipment);
     setText('home-stages', `${count} / ${equipment.ordinaryCount}`);
-    byId('final-home').hidden = count < equipment.ordinaryCount;
-    setText('home-final', `最終 ${progress.collection.final ? 1 : 0} / 1`);
+    const revealed = count === equipment.ordinaryCount;
+    const finalSlot = byId('final-home-slot');
+    finalSlot.hidden = !revealed;
+    if (revealed && !finalSlot.firstChild) {
+      const button = makeButton('隠し試練へ', () => openExam(true));
+      button.className = 'button primary';
+      finalSlot.append(button);
+    } else if (!revealed) finalSlot.replaceChildren();
+    byId('home-final').hidden = !revealed;
+    setText('home-final', revealed ? `隠し装備 ${progress.collection.final ? 1 : 0} / 1` : '');
     const next = collectionRows().filter(row => !row.earned && row.item.id !== equipment.finalId).sort(byNear)[0];
-    setText('home-goal', next ? `次の目標　${next.item.achievement} · ${next.item.condition.description}（${next.value}/${next.item.condition.target}）` :
-      progress.collection.final ? `GAME COMPLETE · ${progress.collection.final.date}` : '図鑑100種達成。最終試練に挑戦できます。');
+    byId('goal-panel').hidden = false;
+    setText('home-goal', next ? `${next.item.achievement} · ${next.item.condition.description}` :
+      progress.collection.final ? `GAME COMPLETE · ${progress.collection.final.date}` : '装備100種を達成。隠し試練に挑戦できます。');
+    byId('goal-meter').hidden = !next;
+    if (next) {
+      byId('goal-progress').max = next.item.condition.target;
+      byId('goal-progress').value = next.value;
+      setText('goal-progress-label', `${next.value} / ${next.item.condition.target} · 残り ${next.item.condition.target - next.value}`);
+    }
     setText('review-count', progress.review.length);
   }
 
@@ -560,7 +575,6 @@
       const saved = Records.load(validIds, writingIds, new Set(catalog.passages.keys()));
       progress = saved.data;
       if (unlock(progress, null).length && !saved.issue) saveProgress();
-      prepareFilters();
       if (saved.issue === 'invalid') notify('保存済みの記録を読み込めなかったため、新しい記録で開始します。');
       if (saved.issue === 'unavailable') notify('端末の保存領域にアクセスできません。学習記録はJSONで保存できます。');
       setText('home-status', '目安は1日30分。好きなペースで進めよう。');
@@ -609,6 +623,8 @@
     const list = byId('reward-list');
     list.replaceChildren();
     for (const item of added) addText(list, 'li', `${item.name} ／ ${item.achievement}`);
+    if (!progress.collection.final && Collection.ordinaryCount(progress.collection, equipment) === equipment.ordinaryCount &&
+        added.some(item => item.id !== equipment.finalId)) addText(list, 'li', '装備100種達成。隠し試練が出現しました！');
     dialog.showModal();
     rewardSound();
   }
@@ -630,12 +646,17 @@
       const select = byId(id);
       select.replaceChildren(new Option('すべて', ''), ...rows.map(([key, label]) => new Option(label, key)));
     };
-    options('collection-series', [...equipment.groups.map(group => [group.series, group.series]), ['最終試練', '最終試練']]);
-    options('collection-rarity', Object.entries(equipment.rarities));
+    const revealed = Collection.ordinaryCount(progress.collection, equipment) === equipment.ordinaryCount;
+    const series = equipment.groups.map(group => [group.series, group.series]);
+    const final = equipment.items.find(item => item.id === equipment.finalId);
+    if (revealed) series.push([final.series, final.series]);
+    options('collection-series', series);
+    options('collection-rarity', Object.entries(equipment.rarities).filter(([key]) => revealed || key !== final.rarity));
   }
 
   function showCollection(achievements = false) {
     achievementView = achievements;
+    prepareFilters();
     byId('collection-order').value = achievements ? 'near' : 'number';
     for (const id of ['collection-series', 'collection-rarity', 'collection-state']) byId(id).value = '';
     setText('collection-title', achievements ? '実績一覧' : '装備図鑑');
@@ -646,7 +667,8 @@
   function renderCollection() {
     const state = progress.collection;
     const ordinary = Collection.ordinaryCount(state, equipment);
-    setText('collection-count', `通常 ${ordinary} / ${equipment.ordinaryCount}　最終 ${state.final ? 1 : 0} / 1`);
+    const revealed = ordinary === equipment.ordinaryCount;
+    setText('collection-count', `装備 ${ordinary} / ${equipment.ordinaryCount}${revealed ? `　隠し装備 ${state.final ? 1 : 0} / 1` : ''}`);
     const proof = byId('collection-proof');
     proof.hidden = !state.final;
     proof.textContent = state.final
@@ -655,6 +677,7 @@
     list.replaceChildren();
     const filter = id => byId(id).value;
     const rows = collectionRows().filter(({ item, earned }) =>
+      (revealed || item.id !== equipment.finalId) &&
       (!filter('collection-series') || item.series === filter('collection-series')) &&
       (!filter('collection-rarity') || item.rarity === filter('collection-rarity')) &&
       (!filter('collection-state') || earned === (filter('collection-state') === 'earned')));
@@ -750,7 +773,6 @@
   function goHomeFromExam() { renderHome(); show('home'); }
   byId('exam-open').onclick = () => show('exam-entry');
   byId('exam-start').onclick = () => openExam(false);
-  byId('final-home').onclick = () => openExam(true);
   byId('exam-retry').onclick = () => openExam(lastExamFinal);
   byId('collection-open').onclick = () => showCollection(false);
   byId('achievements-open').onclick = () => showCollection(true);
@@ -816,6 +838,30 @@
   byId('import').addEventListener('click', () => byId('import-file').click());
   byId('import-file').addEventListener('change', readImport);
   byId('import-dialog').addEventListener('close', applyImport);
+  function fitVisualViewport() {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const root = document.documentElement;
+    const input = document.activeElement;
+    const editing = input?.matches('textarea, input[type="text"]');
+    const inset = editing && viewport.scale === 1
+      ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
+    root.style.setProperty('--visible-height', `${viewport.height}px`);
+    root.style.setProperty('--keyboard-inset', `${inset}px`);
+    if (inset > 0) {
+      const bounds = input.getBoundingClientRect();
+      if (bounds.top < viewport.offsetTop || bounds.bottom > viewport.offsetTop + viewport.height) {
+        input.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitVisualViewport);
+    document.addEventListener('focusin', fitVisualViewport);
+    document.addEventListener('focusout', () => requestAnimationFrame(fitVisualViewport));
+    fitVisualViewport();
+  }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renderHome(); });
   renderHome();
   loadContent();

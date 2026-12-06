@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10121e">
   <title>EIKEN QUEST｜英検3級 装備図鑑</title>
   <link rel="icon" href="./icons/icon-192.png" type="image/png">
@@ -35,7 +35,27 @@
         <div class="hero-copy">
           <p class="eyebrow">英検3級対策</p>
           <h1 id="home-title" tabindex="-1">冒険者の広間</h1>
-          <div class="home-actions">
+        </div>
+        <div class="hero-art"><span class="equipment-sprite showcase" aria-hidden="true"></span></div>
+        <nav class="collection-links" aria-label="コレクション">
+          <button type="button" class="button primary" id="collection-open" disabled>装備図鑑</button>
+          <button type="button" class="button secondary" id="achievements-open" disabled>実績一覧</button>
+        </nav>
+      </div>
+      <div class="stats">
+        <div class="panel stat"><span>一次試験まで</span><strong id="countdown">—</strong><small>2027年1月23日</small></div>
+        <div class="panel stat"><span>冒険者レベル</span><strong id="home-level">1</strong><small id="home-xp">0 XP</small></div>
+        <div class="panel stat"><span>装備図鑑</span><strong id="home-stages">0 / 100</strong><small id="home-final" hidden></small></div>
+      </div>
+      <section class="collection-goal home-goal" aria-labelledby="goal-heading" id="goal-panel" hidden>
+        <h2 id="goal-heading">現在の目標</h2>
+        <p id="home-goal"></p>
+        <div class="goal-meter" id="goal-meter">
+          <progress id="goal-progress" aria-labelledby="goal-heading" value="0" max="1"></progress>
+          <span id="goal-progress-label"></span>
+        </div>
+      </section>
+      <nav class="quest-launchers" aria-label="クエスト">
             <button id="start" class="button primary" type="button" disabled>
               <span aria-hidden="true">▶</span> 単語クエスト
             </button>
@@ -45,31 +65,18 @@
             <button id="listening-start" class="button secondary" type="button" disabled><span aria-hidden="true">♫</span> リスニングクエスト</button>
             <button id="quest-open" class="button secondary" type="button" disabled><span aria-hidden="true">▤</span> 英文クエスト</button>
             <button id="boss-start" class="button secondary" type="button" disabled><span aria-hidden="true">◆</span> 総合クエスト</button>
-          </div>
-          <p class="small" id="home-status" role="status">教材を読み込み中…</p>
-        </div>
-        <div class="hero-art"><span class="equipment-sprite showcase" aria-hidden="true"></span></div>
-      </div>
-      <div class="stats">
-        <div class="panel stat"><span>一次試験まで</span><strong id="countdown">—</strong><small>2027年1月23日</small></div>
-        <div class="panel stat"><span>冒険者レベル</span><strong id="home-level">1</strong><small id="home-xp">0 XP</small></div>
-        <div class="panel stat"><span>装備図鑑</span><strong id="home-stages">0 / 100</strong><small id="home-final">最終 0 / 1</small></div>
-      </div>
-      <p id="home-goal" class="collection-goal"></p>
-      <div class="home-actions">
-        <button type="button" class="button secondary" id="collection-open" disabled>装備図鑑</button>
-        <button type="button" class="button secondary" id="achievements-open" disabled>実績一覧</button>
         <button type="button" class="button secondary" id="exam-open" disabled>本番形式練習テスト</button>
-        <button type="button" class="button primary" id="final-home" hidden>最終試練へ</button>
-        <label>出題優先 <select id="study-order">
-          <option value="new">新規優先</option><option value="review">復習優先</option>
-          <option value="mastery">定着練習</option><option value="correct">正解済み</option>
-        </select></label>
-      </div>
-      <div class="home-actions">
+      </nav>
+      <div id="final-home-slot" hidden></div>
+      <label class="study-order">出題優先 <select id="study-order">
+        <option value="new">新規優先</option><option value="review">復習優先</option>
+        <option value="mastery">定着練習</option><option value="correct">正解済み</option>
+      </select></label>
+      <div class="home-actions home-utilities">
         <button class="button secondary" type="button" id="review-open"><span aria-hidden="true">↻</span> 復習リスト <b id="review-count">0</b></button>
         <button class="button secondary" type="button" id="records-open"><span aria-hidden="true">⇅</span> 学習記録</button>
       </div>
+      <p class="small" id="home-status" role="status">教材を読み込み中…</p>
     </section>
 
     <section id="battle" aria-labelledby="question" hidden>
@@ -172,7 +179,7 @@
 
     <section id="quest" class="panel detail" aria-labelledby="quest-title" hidden>
       <h1 id="quest-title" tabindex="-1">英文クエスト</h1>
-      <div class="home-actions">
+      <div class="quest-launchers">
         <button type="button" class="button secondary" id="contextual-start">語句空所補充</button>
         <button type="button" class="button secondary" id="conversation-start">会話文空所補充</button>
       </div>
@@ -223,12 +230,17 @@
     </section>
 
     <section id="exam" class="panel detail" aria-labelledby="exam-title" hidden>
-      <h1 id="exam-title" tabindex="-1"></h1>
-      <p id="exam-clock" class="exam-clock"></p>
+      <div class="exam-heading">
+        <h1 id="exam-title" tabindex="-1"></h1>
+        <p id="exam-clock" class="exam-clock"></p>
+      </div>
       <p id="exam-note" role="status"></p>
-      <nav id="exam-nav" class="exam-nav" aria-label="筆記の設問"></nav>
+      <details id="exam-navigation" class="exam-navigation">
+        <summary>筆記の設問一覧</summary>
+        <nav id="exam-nav" class="exam-nav" aria-label="筆記の設問"></nav>
+      </details>
       <div id="exam-question"></div>
-      <div class="home-actions">
+      <div class="home-actions exam-actions">
         <button id="exam-prev" class="button secondary" type="button">前の問題</button>
         <button id="exam-next" class="button secondary" type="button">次の問題</button>
         <button id="exam-audio" class="button secondary" type="button">音声を開始</button>
@@ -247,9 +259,11 @@
     </section>
 
     <dialog id="reward-dialog" class="panel detail" aria-labelledby="reward-title">
-      <h2 id="reward-title">宝箱を開けた！</h2>
-      <ul id="reward-list"></ul>
-      <form method="dialog"><button class="button primary">閉じる・スキップ</button></form>
+      <div class="reward-content">
+        <h2 id="reward-title">宝箱を開けた！</h2>
+        <ul id="reward-list"></ul>
+        <form method="dialog"><button class="button primary">閉じる・スキップ</button></form>
+      </div>
     </dialog>
 
     <section id="writing" class="panel detail" aria-labelledby="writing-title" hidden>

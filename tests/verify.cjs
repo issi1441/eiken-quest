@@ -451,7 +451,7 @@ test('Cached listening media supports Safari-style byte-range requests', async (
 test('Cache replacement preserves unrelated caches and the old cache on failed install', async () => {
   const other = 'another-app';
   const storage = new Map([[other, new Map()]]);
-  const oldKey = `eiken-quest:${scope}:step07-v5`;
+  const oldKey = `eiken-quest:${scope}:collection-v1`;
   storage.set(oldKey, new Map());
   const updateSource = workerSource;
   await assert.rejects(worker(updateSource, storage, true).run('install'));

@@ -2,7 +2,7 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'collection-v1';
+const CACHE_NAME = CACHE_PREFIX + 'collection-v2';
 const AUDIO_REVISION = '?voice=male-v1';
 const AUDIO_INDEX = './data/listening-audio.json';
 const APP_FILES = [

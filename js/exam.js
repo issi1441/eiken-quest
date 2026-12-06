@@ -154,7 +154,7 @@ const Exam = (() => {
       el('exam-audio').disabled = played || !sound();
       el('exam-action').hidden = !(written || ready || (listening && index === 29));
       el('exam-action').textContent = written ? '筆記を提出' : ready ? 'リスニングを開始' : '試験を提出';
-      el('exam-nav').hidden = !written;
+      el('exam-navigation').hidden = !written;
       el('exam-nav').replaceChildren();
       if (written) session.written.forEach((item, i) => {
         const link = button(`${i + 1}${session.answers[item.id]?.trim() ? ' ✓' : ''}`, () => move(i));
