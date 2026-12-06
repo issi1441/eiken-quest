@@ -2,12 +2,88 @@
 
 const AudioGuide = (() => {
   let active;
+  let player;
+  let clipIndex = {};
+  const packs = new Map();
+  const recordingsFile = './data/listening-audio.json';
+
+  async function loadRecordings() {
+    await Promise.allSettled([
+      (async () => {
+        const response = await fetch(recordingsFile);
+        if (response.ok) clipIndex = await response.json();
+      })(),
+      ...[1, 2, 3].map(async part => {
+        const response = await fetch(`./audio/listening-${part}.mp3`);
+        if (response.ok) packs.set(part, await response.arrayBuffer());
+      }),
+    ]);
+  }
+
+  function recordingParts(question, originalChoices) {
+    const pack = packs.get(question.part);
+    const offsets = clipIndex[question.id];
+    if (!pack || !offsets) return null;
+    const clip = (index, from = offsets) => {
+      const start = from?.[index];
+      const end = from?.[index + 1];
+      if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) ||
+        start < 0 || start >= end || end > pack.byteLength) throw new Error('Invalid clip');
+      return new Uint8Array(pack, start, end - start);
+    };
+    const parts = [clip(0)];
+    if (question.part === 1) {
+      question.choices.forEach((choice, index) => {
+        const slot = originalChoices.indexOf(choice);
+        if (slot < 0) throw new Error('Unknown choice');
+        parts.push(clip(index, clipIndex.numbers), clip(slot + 1));
+      });
+    }
+    return parts;
+  }
+
+  function playRecording(question, originalChoices, onError) {
+    try {
+      const parts = recordingParts(question, originalChoices);
+      if (!parts || typeof Audio !== 'function') return false;
+      stop();
+      player ||= new Audio();
+      const url = URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));
+      const playback = {
+        stop() {
+          player.onended = null;
+          player.onerror = null;
+          player.pause();
+          player.removeAttribute('src');
+          player.load();
+          URL.revokeObjectURL(url);
+        },
+      };
+      active = playback;
+      player.onended = () => { if (active === playback) stop(); };
+      const fail = () => {
+        if (active !== playback) return;
+        stop();
+        onError();
+      };
+      player.onerror = fail;
+      player.src = url;
+      // iOSではタップの処理中に再生を開始する。
+      player.play()?.catch(fail);
+      return true;
+    } catch {
+      stop();
+      return false;
+    }
+  }
 
   function stop() {
     if (!active) return;
+    const playback = active;
     active = undefined;
     try {
-      window.speechSynthesis.cancel();
+      if (playback.stop) playback.stop();
+      else window.speechSynthesis.cancel();
     } catch {
       // 音声エンジンにアクセスできない場合も学習を続ける。
     }
@@ -56,5 +132,5 @@ const AudioGuide = (() => {
     return speakSequence([{ text }], onError);
   }
 
-  return Object.freeze({ speak, speakSequence, stop });
+  return Object.freeze({ loadRecordings, playRecording, speak, speakSequence, stop });
 })();

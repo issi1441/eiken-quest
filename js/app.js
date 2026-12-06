@@ -94,6 +94,13 @@
   }
 
   function listen(question, automatic = false) {
+    if (!progress.audio) return;
+    const original = banks.listening.find(item => item.id === question.id);
+    const reportError = () => {
+      if (!automatic) notify('音声を再生できませんでした。「問題を聞く」で再試行してください。');
+    };
+    if (!automatic) notify();
+    if (AudioGuide.playRecording(question, original.choices, reportError)) return;
     const lines = [...question.script];
     if (question.part === 1) {
       const numbers = ['One', 'Two', 'Three'];
@@ -474,6 +481,7 @@
 
   async function loadContent() {
     try {
+      const recordings = AudioGuide.loadRecordings();
       const entries = await Promise.all([
         ...Object.entries(modes).map(([mode, config]) => [mode, config.file]),
         ['writing', writingFile],
@@ -493,6 +501,7 @@
           banks[mode] = Game.validateQuestions(items, mode).map(question => ({ ...question, mode }));
         }
       }
+      await recordings;
       const questionIds = Object.values(banks).flatMap(items => items.map(item => item.id));
       const allIds = [...questionIds, ...passages.map(item => item.id), ...writingItems.map(item => item.id)];
       if (new Set(allIds).size !== allIds.length || allIds.some(id => !/^[a-z0-9-]{1,64}$/.test(id))) {
