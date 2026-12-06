@@ -325,7 +325,7 @@ test('Standalone files cover all listening choices and stop before switching', (
   assert.equal(audio.playRecording({ ...item, choices: shuffled }, item.choices, assert.fail), true);
   assert.equal(audio.playRecording(listening[10], listening[10].choices, assert.fail), true);
   audio.stop();
-  assert.deepEqual(events, ['./audio/l001-201.mp3', 'pause', './audio/l011.mp3', 'pause']);
+  assert.deepEqual(events, ['./audio/l001-201.mp3?voice=male-v1', 'pause', './audio/l011.mp3?voice=male-v1', 'pause']);
   assert.equal(new Set(index).size, 80);
   for (const question of listening) {
     const paths = question.part === 1
@@ -410,7 +410,7 @@ test('All static references work below /eiken-quest/ and are precached', async (
   }
   for (const url of cached.keys()) {
     assert.ok(url.startsWith(scope));
-    assert.ok(fs.existsSync(path.join(root, url.slice(scope.length) || 'index.html')), url);
+    assert.ok(fs.existsSync(path.join(root, new URL(url).pathname.slice(new URL(scope).pathname.length) || 'index.html')), url);
   }
   assert.ok(fs.existsSync(path.join(root, 'sw.js')));
   assert.equal(await serviceWorker.run('fetch', { method: 'GET', url: scope + '?reload=1' }), 'cached');
@@ -439,7 +439,7 @@ test('Cached listening media supports Safari-style byte-range requests', async (
 test('Cache replacement preserves unrelated caches and the old cache on failed install', async () => {
   const other = 'another-app';
   const storage = new Map([[other, new Map()]]);
-  const oldKey = `eiken-quest:${scope}:step07-v2`;
+  const oldKey = `eiken-quest:${scope}:step07-v3`;
   storage.set(oldKey, new Map());
   const updateSource = workerSource;
   await assert.rejects(worker(updateSource, storage, true).run('install'));

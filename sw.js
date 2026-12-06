@@ -2,7 +2,8 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'step07-v3';
+const CACHE_NAME = CACHE_PREFIX + 'step07-v4';
+const AUDIO_REVISION = '?voice=male-v1';
 const AUDIO_INDEX = './data/listening-audio.json';
 const APP_FILES = [
   './', './index.html', './css/style.css', './js/app.js', './js/game.js',
@@ -25,7 +26,7 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(APP_FILES.map(reloadRequest));
     const index = await cache.match(scoped(AUDIO_INDEX));
-    await cache.addAll((await index.json()).map(reloadRequest));
+    await cache.addAll((await index.json()).map(path => reloadRequest(path + AUDIO_REVISION)));
   })());
 });
 
@@ -71,7 +72,7 @@ self.addEventListener('fetch', event => {
   if (!audio && !urls.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(url.href);
+    const cached = await cache.match(audio ? url.href + AUDIO_REVISION : url.href);
     if (!cached) return fetch(event.request);
     const range = audio && event.request.headers.get('Range');
     return range ? audioRange(cached, range) : cached;

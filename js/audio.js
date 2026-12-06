@@ -5,10 +5,10 @@ const AudioGuide = (() => {
   let player;
   function recordingSource(question, originalChoices) {
     if (!/^l[0-9]{3}$/.test(question.id)) return null;
-    if (question.part !== 1) return `./audio/${question.id}.mp3`;
+    if (question.part !== 1) return `./audio/${question.id}.mp3?voice=male-v1`;
     const order = question.choices.map(choice => originalChoices.indexOf(choice));
     if (order.length !== 3 || order.includes(-1) || new Set(order).size !== 3) return null;
-    return `./audio/${question.id}-${order.join('')}.mp3`;
+    return `./audio/${question.id}-${order.join('')}.mp3?voice=male-v1`;
   }
 
   function playRecording(question, originalChoices, onError) {
