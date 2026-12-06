@@ -362,7 +362,7 @@
     "category": "文法",
     "difficulty": "標準",
     "grammar": "関係代名詞",
-    "question": "I have a dog (　) can swim very well.",
+    "question": "This is a clock (　) shows the date.",
     "choices": [
       "which",
       "who",
@@ -370,8 +370,8 @@
       "where"
     ],
     "correctAnswer": "which",
-    "translation": "私は泳ぎがとても得意な犬を飼っています。",
-    "explanation": "動物や物を説明する主格の関係代名詞 which。"
+    "translation": "これは日付を表示する時計です。",
+    "explanation": "物を説明する主格の関係代名詞 which を使う。"
   },
   {
     "id": "g023",
@@ -552,9 +552,9 @@
     "question": "I stayed home (　) I had a cold.",
     "choices": [
       "because",
-      "but",
-      "or",
-      "until"
+      "because of",
+      "during",
+      "despite"
     ],
     "correctAnswer": "because",
     "translation": "風邪をひいていたので家にいました。",
@@ -569,8 +569,8 @@
     "question": "Please wash your hands (　) you eat dinner.",
     "choices": [
       "before",
-      "because",
-      "so",
+      "during",
+      "until then",
       "than"
     ],
     "correctAnswer": "before",
