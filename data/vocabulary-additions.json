@@ -1,0 +1,1522 @@
+[
+  {
+    "id": "q21",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "accept",
+    "choices": [
+      "受け入れる",
+      "断る",
+      "忘れる",
+      "運ぶ"
+    ],
+    "correctAnswer": "受け入れる",
+    "translation": "受け入れる",
+    "explanation": "accept an invitation で「招待を受け入れる」。",
+    "example": "She accepted my invitation.",
+    "exampleTranslation": "彼女は私の招待を受け入れました。",
+    "audioText": "accept"
+  },
+  {
+    "id": "q22",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "allow",
+    "choices": [
+      "許す",
+      "借りる",
+      "集める",
+      "届ける"
+    ],
+    "correctAnswer": "許す",
+    "translation": "許す",
+    "explanation": "allow 人 to 動詞で「人が〜することを許す」。",
+    "example": "My parents allow me to play outside.",
+    "exampleTranslation": "両親は私が外で遊ぶことを許してくれます。",
+    "audioText": "allow"
+  },
+  {
+    "id": "q23",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "appear",
+    "choices": [
+      "現れる",
+      "消える",
+      "壊れる",
+      "止まる"
+    ],
+    "correctAnswer": "現れる",
+    "translation": "現れる",
+    "explanation": "appear は何かが見えるようになること。",
+    "example": "A rainbow appeared after the rain.",
+    "exampleTranslation": "雨の後に虹が現れました。",
+    "audioText": "appear"
+  },
+  {
+    "id": "q24",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "believe",
+    "choices": [
+      "信じる",
+      "探す",
+      "選ぶ",
+      "運ぶ"
+    ],
+    "correctAnswer": "信じる",
+    "translation": "信じる",
+    "explanation": "believe 人・話で「信じる」。",
+    "example": "I believe your story.",
+    "exampleTranslation": "私はあなたの話を信じます。",
+    "audioText": "believe"
+  },
+  {
+    "id": "q25",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "choose",
+    "choices": [
+      "選ぶ",
+      "洗う",
+      "閉じる",
+      "送る"
+    ],
+    "correctAnswer": "選ぶ",
+    "translation": "選ぶ",
+    "explanation": "過去形は chose。",
+    "example": "Please choose one book.",
+    "exampleTranslation": "本を1冊選んでください。",
+    "audioText": "choose"
+  },
+  {
+    "id": "q26",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "collect",
+    "choices": [
+      "集める",
+      "捨てる",
+      "忘れる",
+      "割る"
+    ],
+    "correctAnswer": "集める",
+    "translation": "集める",
+    "explanation": "collect stamps で「切手を集める」。",
+    "example": "My brother collects stamps.",
+    "exampleTranslation": "兄は切手を集めています。",
+    "audioText": "collect"
+  },
+  {
+    "id": "q27",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "continue",
+    "choices": [
+      "続ける",
+      "始める",
+      "拒む",
+      "忘れる"
+    ],
+    "correctAnswer": "続ける",
+    "translation": "続ける",
+    "explanation": "continue 動詞ing で「〜し続ける」。",
+    "example": "Please continue reading.",
+    "exampleTranslation": "読み続けてください。",
+    "audioText": "continue"
+  },
+  {
+    "id": "q28",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "discover",
+    "choices": [
+      "発見する",
+      "隠す",
+      "貸す",
+      "修理する"
+    ],
+    "correctAnswer": "発見する",
+    "translation": "発見する",
+    "explanation": "新しいものを見つけること。",
+    "example": "They discovered a new kind of insect.",
+    "exampleTranslation": "彼らは新しい種類の昆虫を発見しました。",
+    "audioText": "discover"
+  },
+  {
+    "id": "q29",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "explain",
+    "choices": [
+      "説明する",
+      "招待する",
+      "交換する",
+      "予約する"
+    ],
+    "correctAnswer": "説明する",
+    "translation": "説明する",
+    "explanation": "explain の後に説明する内容を置く。",
+    "example": "Can you explain this rule?",
+    "exampleTranslation": "この規則を説明してくれますか。",
+    "audioText": "explain"
+  },
+  {
+    "id": "q30",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "finish",
+    "choices": [
+      "終える",
+      "借りる",
+      "増やす",
+      "開ける"
+    ],
+    "correctAnswer": "終える",
+    "translation": "終える",
+    "explanation": "finish 動詞ing で「〜し終える」。",
+    "example": "I finished doing my homework.",
+    "exampleTranslation": "私は宿題をし終えました。",
+    "audioText": "finish"
+  },
+  {
+    "id": "q31",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "follow",
+    "choices": [
+      "ついて行く",
+      "追い越す",
+      "離れる",
+      "拾う"
+    ],
+    "correctAnswer": "ついて行く",
+    "translation": "ついて行く",
+    "explanation": "follow 人で「人について行く」。",
+    "example": "Please follow me.",
+    "exampleTranslation": "私について来てください。",
+    "audioText": "follow"
+  },
+  {
+    "id": "q32",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "forget",
+    "choices": [
+      "忘れる",
+      "覚える",
+      "修理する",
+      "比べる"
+    ],
+    "correctAnswer": "忘れる",
+    "translation": "忘れる",
+    "explanation": "forget to 動詞は「〜するのを忘れる」。",
+    "example": "Don't forget to bring your lunch.",
+    "exampleTranslation": "昼食を持ってくるのを忘れないでください。",
+    "audioText": "forget"
+  },
+  {
+    "id": "q33",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "happen",
+    "choices": [
+      "起こる",
+      "眠る",
+      "支払う",
+      "貸す"
+    ],
+    "correctAnswer": "起こる",
+    "translation": "起こる",
+    "explanation": "出来事が起こるときに使う。",
+    "example": "What happened yesterday?",
+    "exampleTranslation": "昨日何が起こりましたか。",
+    "audioText": "happen"
+  },
+  {
+    "id": "q34",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "introduce",
+    "choices": [
+      "紹介する",
+      "隠す",
+      "返す",
+      "注文する"
+    ],
+    "correctAnswer": "紹介する",
+    "translation": "紹介する",
+    "explanation": "introduce A to B で「AをBに紹介する」。",
+    "example": "I'll introduce you to my friend.",
+    "exampleTranslation": "あなたを私の友達に紹介します。",
+    "audioText": "introduce"
+  },
+  {
+    "id": "q35",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "join",
+    "choices": [
+      "参加する",
+      "離れる",
+      "眠る",
+      "売る"
+    ],
+    "correctAnswer": "参加する",
+    "translation": "参加する",
+    "explanation": "join a team で「チームに加わる」。",
+    "example": "Would you like to join our team?",
+    "exampleTranslation": "私たちのチームに入りませんか。",
+    "audioText": "join"
+  },
+  {
+    "id": "q36",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "keep",
+    "choices": [
+      "保つ",
+      "壊す",
+      "落とす",
+      "借りる"
+    ],
+    "correctAnswer": "保つ",
+    "translation": "保つ",
+    "explanation": "keep A 形容詞で「Aを〜の状態に保つ」。",
+    "example": "Please keep your room clean.",
+    "exampleTranslation": "部屋をきれいに保ってください。",
+    "audioText": "keep"
+  },
+  {
+    "id": "q37",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "learn",
+    "choices": [
+      "学ぶ",
+      "教える",
+      "運ぶ",
+      "選ぶ"
+    ],
+    "correctAnswer": "学ぶ",
+    "translation": "学ぶ",
+    "explanation": "learn は学ぶ側、teach は教える側。",
+    "example": "I want to learn French.",
+    "exampleTranslation": "私はフランス語を学びたいです。",
+    "audioText": "learn"
+  },
+  {
+    "id": "q38",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "lend",
+    "choices": [
+      "貸す",
+      "借りる",
+      "買う",
+      "失う"
+    ],
+    "correctAnswer": "貸す",
+    "translation": "貸す",
+    "explanation": "lend 人 物で「人に物を貸す」。",
+    "example": "Could you lend me your pen?",
+    "exampleTranslation": "ペンを貸してくれませんか。",
+    "audioText": "lend"
+  },
+  {
+    "id": "q39",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "lose",
+    "choices": [
+      "失う",
+      "見つける",
+      "増やす",
+      "受け取る"
+    ],
+    "correctAnswer": "失う",
+    "translation": "失う",
+    "explanation": "過去形は lost。",
+    "example": "I lost my key yesterday.",
+    "exampleTranslation": "昨日鍵をなくしました。",
+    "audioText": "lose"
+  },
+  {
+    "id": "q40",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "mean",
+    "choices": [
+      "意味する",
+      "運ぶ",
+      "焼く",
+      "洗う"
+    ],
+    "correctAnswer": "意味する",
+    "translation": "意味する",
+    "explanation": "意味を尋ねるときによく使う。",
+    "example": "What does this word mean?",
+    "exampleTranslation": "この単語はどういう意味ですか。",
+    "audioText": "mean"
+  },
+  {
+    "id": "q41",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "offer",
+    "choices": [
+      "申し出る",
+      "忘れる",
+      "壊す",
+      "逃げる"
+    ],
+    "correctAnswer": "申し出る",
+    "translation": "申し出る",
+    "explanation": "offer to 動詞で「〜すると申し出る」。",
+    "example": "He offered to help me.",
+    "exampleTranslation": "彼は私を手伝うと申し出ました。",
+    "audioText": "offer"
+  },
+  {
+    "id": "q42",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "order",
+    "choices": [
+      "注文する",
+      "配る",
+      "借りる",
+      "落とす"
+    ],
+    "correctAnswer": "注文する",
+    "translation": "注文する",
+    "explanation": "店では「注文する」という意味。",
+    "example": "We ordered two pizzas.",
+    "exampleTranslation": "私たちはピザを2枚注文しました。",
+    "audioText": "order"
+  },
+  {
+    "id": "q43",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "pass",
+    "choices": [
+      "合格する",
+      "欠席する",
+      "忘れる",
+      "探す"
+    ],
+    "correctAnswer": "合格する",
+    "translation": "合格する",
+    "explanation": "pass a test で「試験に合格する」。",
+    "example": "I hope I will pass the test.",
+    "exampleTranslation": "試験に合格できるといいなと思います。",
+    "audioText": "pass"
+  },
+  {
+    "id": "q44",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "plan",
+    "choices": [
+      "計画する",
+      "壊す",
+      "洗う",
+      "借りる"
+    ],
+    "correctAnswer": "計画する",
+    "translation": "計画する",
+    "explanation": "plan to 動詞で「〜する予定である」。",
+    "example": "We plan to visit Kyoto.",
+    "exampleTranslation": "私たちは京都を訪れる予定です。",
+    "audioText": "plan"
+  },
+  {
+    "id": "q45",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "promise",
+    "choices": [
+      "約束する",
+      "断る",
+      "捨てる",
+      "隠す"
+    ],
+    "correctAnswer": "約束する",
+    "translation": "約束する",
+    "explanation": "promise to 動詞で「〜すると約束する」。",
+    "example": "I promised to call her.",
+    "exampleTranslation": "私は彼女に電話すると約束しました。",
+    "audioText": "promise"
+  },
+  {
+    "id": "q46",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "receive",
+    "choices": [
+      "受け取る",
+      "送る",
+      "失う",
+      "貸す"
+    ],
+    "correctAnswer": "受け取る",
+    "translation": "受け取る",
+    "explanation": "receive A from B で「BからAを受け取る」。",
+    "example": "I received a letter from Ken.",
+    "exampleTranslation": "私はケンから手紙を受け取りました。",
+    "audioText": "receive"
+  },
+  {
+    "id": "q47",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "remember",
+    "choices": [
+      "覚えている",
+      "忘れる",
+      "交換する",
+      "修理する"
+    ],
+    "correctAnswer": "覚えている",
+    "translation": "覚えている",
+    "explanation": "remember は記憶していること。",
+    "example": "I remember his name.",
+    "exampleTranslation": "私は彼の名前を覚えています。",
+    "audioText": "remember"
+  },
+  {
+    "id": "q48",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "repair",
+    "choices": [
+      "修理する",
+      "壊す",
+      "選ぶ",
+      "紹介する"
+    ],
+    "correctAnswer": "修理する",
+    "translation": "修理する",
+    "explanation": "壊れた物を直すこと。",
+    "example": "My father repaired my bike.",
+    "exampleTranslation": "父は私の自転車を修理しました。",
+    "audioText": "repair"
+  },
+  {
+    "id": "q49",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "save",
+    "choices": [
+      "節約する",
+      "浪費する",
+      "借りる",
+      "配る"
+    ],
+    "correctAnswer": "節約する",
+    "translation": "節約する",
+    "explanation": "save water は「水を節約する」。",
+    "example": "We should save water.",
+    "exampleTranslation": "私たちは水を節約するべきです。",
+    "audioText": "save"
+  },
+  {
+    "id": "q50",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "share",
+    "choices": [
+      "分け合う",
+      "隠す",
+      "捨てる",
+      "壊す"
+    ],
+    "correctAnswer": "分け合う",
+    "translation": "分け合う",
+    "explanation": "share A with B で「BとAを分け合う」。",
+    "example": "Let's share this cake.",
+    "exampleTranslation": "このケーキを分け合いましょう。",
+    "audioText": "share"
+  },
+  {
+    "id": "q51",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "spend",
+    "choices": [
+      "費やす",
+      "受け取る",
+      "集める",
+      "返す"
+    ],
+    "correctAnswer": "費やす",
+    "translation": "費やす",
+    "explanation": "spend 時間 動詞ing で「〜して時間を過ごす」。",
+    "example": "I spent two hours reading.",
+    "exampleTranslation": "私は読書に2時間を費やしました。",
+    "audioText": "spend"
+  },
+  {
+    "id": "q52",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "suggest",
+    "choices": [
+      "提案する",
+      "借りる",
+      "壊す",
+      "忘れる"
+    ],
+    "correctAnswer": "提案する",
+    "translation": "提案する",
+    "explanation": "suggest 動詞ing で「〜することを提案する」。",
+    "example": "She suggested going by bus.",
+    "exampleTranslation": "彼女はバスで行くことを提案しました。",
+    "audioText": "suggest"
+  },
+  {
+    "id": "q53",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "support",
+    "choices": [
+      "支援する",
+      "妨げる",
+      "忘れる",
+      "売る"
+    ],
+    "correctAnswer": "支援する",
+    "translation": "支援する",
+    "explanation": "人や活動を助けたり応援したりすること。",
+    "example": "We support our local team.",
+    "exampleTranslation": "私たちは地元のチームを応援しています。",
+    "audioText": "support"
+  },
+  {
+    "id": "q54",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "travel",
+    "choices": [
+      "旅行する",
+      "眠る",
+      "待つ",
+      "働く"
+    ],
+    "correctAnswer": "旅行する",
+    "translation": "旅行する",
+    "explanation": "travel around で「あちこちを旅行する」。",
+    "example": "I'd like to travel around Japan.",
+    "exampleTranslation": "日本各地を旅行したいです。",
+    "audioText": "travel"
+  },
+  {
+    "id": "q55",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "基礎復習",
+    "question": "visit",
+    "choices": [
+      "訪れる",
+      "離れる",
+      "待つ",
+      "借りる"
+    ],
+    "correctAnswer": "訪れる",
+    "translation": "訪れる",
+    "explanation": "visit の後に場所や人を直接置く。",
+    "example": "We visited the museum on Sunday.",
+    "exampleTranslation": "日曜日に私たちは博物館を訪れました。",
+    "audioText": "visit"
+  },
+  {
+    "id": "q56",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "wonder",
+    "choices": [
+      "疑問に思う",
+      "決める",
+      "注文する",
+      "修理する"
+    ],
+    "correctAnswer": "疑問に思う",
+    "translation": "疑問に思う",
+    "explanation": "I wonder why ... は「なぜ〜なのだろう」。",
+    "example": "I wonder why he is late.",
+    "exampleTranslation": "彼はなぜ遅れているのだろうと思います。",
+    "audioText": "wonder"
+  },
+  {
+    "id": "q57",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "accident",
+    "choices": [
+      "事故",
+      "予定",
+      "招待",
+      "習慣"
+    ],
+    "correctAnswer": "事故",
+    "translation": "事故",
+    "explanation": "交通事故などを表す名詞。",
+    "example": "There was an accident near the station.",
+    "exampleTranslation": "駅の近くで事故がありました。",
+    "audioText": "accident"
+  },
+  {
+    "id": "q58",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "address",
+    "choices": [
+      "住所",
+      "値段",
+      "名前",
+      "季節"
+    ],
+    "correctAnswer": "住所",
+    "translation": "住所",
+    "explanation": "手紙や荷物を届ける場所。",
+    "example": "Please write your address here.",
+    "exampleTranslation": "ここに住所を書いてください。",
+    "audioText": "address"
+  },
+  {
+    "id": "q59",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "advice",
+    "choices": [
+      "助言",
+      "約束",
+      "理由",
+      "質問"
+    ],
+    "correctAnswer": "助言",
+    "translation": "助言",
+    "explanation": "advice は数えられない名詞。",
+    "example": "Thank you for your advice.",
+    "exampleTranslation": "助言をありがとう。",
+    "audioText": "advice"
+  },
+  {
+    "id": "q60",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "chance",
+    "choices": [
+      "機会",
+      "規則",
+      "危険",
+      "結果"
+    ],
+    "correctAnswer": "機会",
+    "translation": "機会",
+    "explanation": "a chance to 動詞で「〜する機会」。",
+    "example": "I had a chance to speak English.",
+    "exampleTranslation": "英語を話す機会がありました。",
+    "audioText": "chance"
+  },
+  {
+    "id": "q61",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "culture",
+    "choices": [
+      "文化",
+      "天気",
+      "交通",
+      "宿題"
+    ],
+    "correctAnswer": "文化",
+    "translation": "文化",
+    "explanation": "国や地域の生活・習慣などを表す。",
+    "example": "We learned about Japanese culture.",
+    "exampleTranslation": "私たちは日本文化について学びました。",
+    "audioText": "culture"
+  },
+  {
+    "id": "q62",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "environment",
+    "choices": [
+      "環境",
+      "運動",
+      "教育",
+      "経験"
+    ],
+    "correctAnswer": "環境",
+    "translation": "環境",
+    "explanation": "protect the environment で「環境を守る」。",
+    "example": "We must protect the environment.",
+    "exampleTranslation": "私たちは環境を守らなければなりません。",
+    "audioText": "environment"
+  },
+  {
+    "id": "q63",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "event",
+    "choices": [
+      "行事",
+      "道具",
+      "住所",
+      "理由"
+    ],
+    "correctAnswer": "行事",
+    "translation": "行事",
+    "explanation": "行事や催しを表す。",
+    "example": "Our school has a special event tomorrow.",
+    "exampleTranslation": "明日、学校で特別な行事があります。",
+    "audioText": "event"
+  },
+  {
+    "id": "q64",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "festival",
+    "choices": [
+      "祭り",
+      "試験",
+      "規則",
+      "旅行"
+    ],
+    "correctAnswer": "祭り",
+    "translation": "祭り",
+    "explanation": "summer festival で「夏祭り」。",
+    "example": "We enjoyed the summer festival.",
+    "exampleTranslation": "私たちは夏祭りを楽しみました。",
+    "audioText": "festival"
+  },
+  {
+    "id": "q65",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "future",
+    "choices": [
+      "未来",
+      "過去",
+      "途中",
+      "近所"
+    ],
+    "correctAnswer": "未来",
+    "translation": "未来",
+    "explanation": "in the future で「将来」。",
+    "example": "What do you want to do in the future?",
+    "exampleTranslation": "将来何をしたいですか。",
+    "audioText": "future"
+  },
+  {
+    "id": "q66",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "health",
+    "choices": [
+      "健康",
+      "天気",
+      "宿題",
+      "交通"
+    ],
+    "correctAnswer": "健康",
+    "translation": "健康",
+    "explanation": "health は名詞、healthy は形容詞。",
+    "example": "Walking is good for your health.",
+    "exampleTranslation": "歩くことは健康に良いです。",
+    "audioText": "health"
+  },
+  {
+    "id": "q67",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "history",
+    "choices": [
+      "歴史",
+      "数学",
+      "音楽",
+      "科学"
+    ],
+    "correctAnswer": "歴史",
+    "translation": "歴史",
+    "explanation": "歴史や過去の出来事を表す。",
+    "example": "I'm interested in Japanese history.",
+    "exampleTranslation": "私は日本の歴史に興味があります。",
+    "audioText": "history"
+  },
+  {
+    "id": "q68",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "language",
+    "choices": [
+      "言語",
+      "文化",
+      "住所",
+      "習慣"
+    ],
+    "correctAnswer": "言語",
+    "translation": "言語",
+    "explanation": "人が使う言葉を表す。",
+    "example": "English is an important language.",
+    "exampleTranslation": "英語は重要な言語です。",
+    "audioText": "language"
+  },
+  {
+    "id": "q69",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "message",
+    "choices": [
+      "伝言",
+      "値段",
+      "規則",
+      "住所"
+    ],
+    "correctAnswer": "伝言",
+    "translation": "伝言",
+    "explanation": "leave a message で「伝言を残す」。",
+    "example": "Please leave a message.",
+    "exampleTranslation": "伝言を残してください。",
+    "audioText": "message"
+  },
+  {
+    "id": "q70",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "neighbor",
+    "choices": [
+      "近所の人",
+      "旅行者",
+      "先生",
+      "医者"
+    ],
+    "correctAnswer": "近所の人",
+    "translation": "近所の人",
+    "explanation": "近くに住む人を表す。",
+    "example": "Our neighbor gave us some apples.",
+    "exampleTranslation": "近所の人が私たちにリンゴをくれました。",
+    "audioText": "neighbor"
+  },
+  {
+    "id": "q71",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "opinion",
+    "choices": [
+      "意見",
+      "約束",
+      "場所",
+      "値段"
+    ],
+    "correctAnswer": "意見",
+    "translation": "意見",
+    "explanation": "自分の考えを表す名詞。",
+    "example": "What's your opinion about this idea?",
+    "exampleTranslation": "この考えについてどう思いますか。",
+    "audioText": "opinion"
+  },
+  {
+    "id": "q72",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "reason",
+    "choices": [
+      "理由",
+      "結果",
+      "方法",
+      "場所"
+    ],
+    "correctAnswer": "理由",
+    "translation": "理由",
+    "explanation": "reason for ... で「〜の理由」。",
+    "example": "Tell me the reason for your answer.",
+    "exampleTranslation": "あなたの答えの理由を教えてください。",
+    "audioText": "reason"
+  },
+  {
+    "id": "q73",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "result",
+    "choices": [
+      "結果",
+      "原因",
+      "予定",
+      "住所"
+    ],
+    "correctAnswer": "結果",
+    "translation": "結果",
+    "explanation": "何かを行った後に得られるもの。",
+    "example": "We were happy with the result.",
+    "exampleTranslation": "私たちはその結果に満足しました。",
+    "audioText": "result"
+  },
+  {
+    "id": "q74",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "rule",
+    "choices": [
+      "規則",
+      "料金",
+      "約束",
+      "場所"
+    ],
+    "correctAnswer": "規則",
+    "translation": "規則",
+    "explanation": "follow the rules で「規則に従う」。",
+    "example": "Everyone must follow the rules.",
+    "exampleTranslation": "全員が規則を守らなければなりません。",
+    "audioText": "rule"
+  },
+  {
+    "id": "q75",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "volunteer",
+    "choices": [
+      "ボランティア",
+      "観光客",
+      "運転手",
+      "選手"
+    ],
+    "correctAnswer": "ボランティア",
+    "translation": "ボランティア",
+    "explanation": "自分から進んで活動を手伝う人。",
+    "example": "Many volunteers helped at the event.",
+    "exampleTranslation": "多くのボランティアが行事を手伝いました。",
+    "audioText": "volunteer"
+  },
+  {
+    "id": "q76",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "comfortable",
+    "choices": [
+      "快適な",
+      "危険な",
+      "退屈な",
+      "不便な"
+    ],
+    "correctAnswer": "快適な",
+    "translation": "快適な",
+    "explanation": "心地よく過ごせる状態。",
+    "example": "This chair is very comfortable.",
+    "exampleTranslation": "この椅子はとても座り心地が良いです。",
+    "audioText": "comfortable"
+  },
+  {
+    "id": "q77",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "convenient",
+    "choices": [
+      "便利な",
+      "危険な",
+      "静かな",
+      "退屈な"
+    ],
+    "correctAnswer": "便利な",
+    "translation": "便利な",
+    "explanation": "使いやすいことを表す。",
+    "example": "This station is convenient for us.",
+    "exampleTranslation": "この駅は私たちにとって便利です。",
+    "audioText": "convenient"
+  },
+  {
+    "id": "q78",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "famous",
+    "choices": [
+      "有名な",
+      "不便な",
+      "静かな",
+      "空腹の"
+    ],
+    "correctAnswer": "有名な",
+    "translation": "有名な",
+    "explanation": "be famous for で「〜で有名である」。",
+    "example": "Kyoto is famous for its temples.",
+    "exampleTranslation": "京都は寺院で有名です。",
+    "audioText": "famous"
+  },
+  {
+    "id": "q79",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "foreign",
+    "choices": [
+      "外国の",
+      "国内の",
+      "古い",
+      "近い"
+    ],
+    "correctAnswer": "外国の",
+    "translation": "外国の",
+    "explanation": "foreign language で「外国語」。",
+    "example": "She likes studying foreign languages.",
+    "exampleTranslation": "彼女は外国語を勉強するのが好きです。",
+    "audioText": "foreign"
+  },
+  {
+    "id": "q80",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "important",
+    "choices": [
+      "重要な",
+      "安い",
+      "眠い",
+      "狭い"
+    ],
+    "correctAnswer": "重要な",
+    "translation": "重要な",
+    "explanation": "It is important to 動詞 は「〜することは大切」。",
+    "example": "It is important to eat breakfast.",
+    "exampleTranslation": "朝食を食べることは大切です。",
+    "audioText": "important"
+  },
+  {
+    "id": "q81",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "necessary",
+    "choices": [
+      "必要な",
+      "不要な",
+      "静かな",
+      "重い"
+    ],
+    "correctAnswer": "必要な",
+    "translation": "必要な",
+    "explanation": "necessary for ... で「〜に必要な」。",
+    "example": "Water is necessary for life.",
+    "exampleTranslation": "水は生命に必要です。",
+    "audioText": "necessary"
+  },
+  {
+    "id": "q82",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "possible",
+    "choices": [
+      "可能な",
+      "危険な",
+      "空腹の",
+      "退屈な"
+    ],
+    "correctAnswer": "可能な",
+    "translation": "可能な",
+    "explanation": "It is possible to 動詞 で「〜することが可能」。",
+    "example": "Is it possible to finish today?",
+    "exampleTranslation": "今日終えることは可能ですか。",
+    "audioText": "possible"
+  },
+  {
+    "id": "q83",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "special",
+    "choices": [
+      "特別な",
+      "普通の",
+      "重い",
+      "遠い"
+    ],
+    "correctAnswer": "特別な",
+    "translation": "特別な",
+    "explanation": "普通とは違う特別さを表す。",
+    "example": "Today is a special day for me.",
+    "exampleTranslation": "今日は私にとって特別な日です。",
+    "audioText": "special"
+  },
+  {
+    "id": "q84",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "useful",
+    "choices": [
+      "役に立つ",
+      "危険な",
+      "眠い",
+      "空の"
+    ],
+    "correctAnswer": "役に立つ",
+    "translation": "役に立つ",
+    "explanation": "useful は使うことで助けになるという意味。",
+    "example": "This dictionary is useful.",
+    "exampleTranslation": "この辞書は役に立ちます。",
+    "audioText": "useful"
+  },
+  {
+    "id": "q85",
+    "grade": "3",
+    "category": "副詞",
+    "difficulty": "標準",
+    "question": "already",
+    "choices": [
+      "すでに",
+      "まだ〜ない",
+      "めったに",
+      "ゆっくり"
+    ],
+    "correctAnswer": "すでに",
+    "translation": "すでに",
+    "explanation": "現在完了形とよく使う。",
+    "example": "I have already finished my homework.",
+    "exampleTranslation": "私はすでに宿題を終えました。",
+    "audioText": "already"
+  },
+  {
+    "id": "q86",
+    "grade": "3",
+    "category": "副詞",
+    "difficulty": "標準",
+    "question": "especially",
+    "choices": [
+      "特に",
+      "たぶん",
+      "突然",
+      "一緒に"
+    ],
+    "correctAnswer": "特に",
+    "translation": "特に",
+    "explanation": "あるものを特に取り上げるときに使う。",
+    "example": "I like fruit, especially apples.",
+    "exampleTranslation": "私は果物、特にリンゴが好きです。",
+    "audioText": "especially"
+  },
+  {
+    "id": "q87",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "as soon as",
+    "choices": [
+      "〜するとすぐに",
+      "〜するまで",
+      "〜する前に",
+      "〜するたびに"
+    ],
+    "correctAnswer": "〜するとすぐに",
+    "translation": "〜するとすぐに",
+    "explanation": "後ろに主語と動詞が続く。",
+    "example": "Call me as soon as you arrive.",
+    "exampleTranslation": "到着したらすぐに電話してください。",
+    "audioText": "as soon as"
+  },
+  {
+    "id": "q88",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "at least",
+    "choices": [
+      "少なくとも",
+      "多くても",
+      "そのうち",
+      "突然"
+    ],
+    "correctAnswer": "少なくとも",
+    "translation": "少なくとも",
+    "explanation": "数や量の下限を表す。",
+    "example": "Drink at least two glasses of water.",
+    "exampleTranslation": "少なくともコップ2杯の水を飲んでください。",
+    "audioText": "at least"
+  },
+  {
+    "id": "q89",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "be afraid of",
+    "choices": [
+      "〜を怖がる",
+      "〜に満足する",
+      "〜を探す",
+      "〜に賛成する"
+    ],
+    "correctAnswer": "〜を怖がる",
+    "translation": "〜を怖がる",
+    "explanation": "of の後に怖いものを置く。",
+    "example": "My sister is afraid of dogs.",
+    "exampleTranslation": "妹は犬を怖がります。",
+    "audioText": "be afraid of"
+  },
+  {
+    "id": "q90",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "be made of",
+    "choices": [
+      "〜でできている",
+      "〜を待っている",
+      "〜を探している",
+      "〜に似ている"
+    ],
+    "correctAnswer": "〜でできている",
+    "translation": "〜でできている",
+    "explanation": "材料が見て分かる場合などに使う。",
+    "example": "This desk is made of wood.",
+    "exampleTranslation": "この机は木でできています。",
+    "audioText": "be made of"
+  },
+  {
+    "id": "q91",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "be proud of",
+    "choices": [
+      "〜を誇りに思う",
+      "〜に飽きる",
+      "〜を怖がる",
+      "〜を待つ"
+    ],
+    "correctAnswer": "〜を誇りに思う",
+    "translation": "〜を誇りに思う",
+    "explanation": "誇らしい対象を of の後に置く。",
+    "example": "We are proud of our team.",
+    "exampleTranslation": "私たちは自分たちのチームを誇りに思います。",
+    "audioText": "be proud of"
+  },
+  {
+    "id": "q92",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "find out",
+    "choices": [
+      "調べて知る",
+      "片づける",
+      "出発する",
+      "諦める"
+    ],
+    "correctAnswer": "調べて知る",
+    "translation": "調べて知る",
+    "explanation": "情報や事実を調べて知ること。",
+    "example": "Let's find out when the store opens.",
+    "exampleTranslation": "店が何時に開くか調べましょう。",
+    "audioText": "find out"
+  },
+  {
+    "id": "q93",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "for example",
+    "choices": [
+      "例えば",
+      "結局",
+      "実は",
+      "その代わり"
+    ],
+    "correctAnswer": "例えば",
+    "translation": "例えば",
+    "explanation": "具体的な例を挙げる表現。",
+    "example": "I like outdoor sports, for example, tennis.",
+    "exampleTranslation": "私は屋外スポーツ、例えばテニスが好きです。",
+    "audioText": "for example"
+  },
+  {
+    "id": "q94",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "get along with",
+    "choices": [
+      "〜と仲良くする",
+      "〜から離れる",
+      "〜を探す",
+      "〜を借りる"
+    ],
+    "correctAnswer": "〜と仲良くする",
+    "translation": "〜と仲良くする",
+    "explanation": "人との良い関係を表す。",
+    "example": "I get along with my classmates.",
+    "exampleTranslation": "私はクラスメートと仲良くしています。",
+    "audioText": "get along with"
+  },
+  {
+    "id": "q95",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "give up",
+    "choices": [
+      "諦める",
+      "始める",
+      "拾う",
+      "返す"
+    ],
+    "correctAnswer": "諦める",
+    "translation": "諦める",
+    "explanation": "give up 動詞ing は「〜することを諦める」。",
+    "example": "Don't give up your dream.",
+    "exampleTranslation": "夢を諦めないでください。",
+    "audioText": "give up"
+  },
+  {
+    "id": "q96",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "have to",
+    "choices": [
+      "〜しなければならない",
+      "〜してはいけない",
+      "〜する必要がない",
+      "〜したい"
+    ],
+    "correctAnswer": "〜しなければならない",
+    "translation": "〜しなければならない",
+    "explanation": "義務や必要性を表す。",
+    "example": "I have to study tonight.",
+    "exampleTranslation": "今夜は勉強しなければなりません。",
+    "audioText": "have to"
+  },
+  {
+    "id": "q97",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "look forward to",
+    "choices": [
+      "〜を楽しみにする",
+      "〜を恐れる",
+      "〜を忘れる",
+      "〜を断る"
+    ],
+    "correctAnswer": "〜を楽しみにする",
+    "translation": "〜を楽しみにする",
+    "explanation": "to の後は名詞または動詞ing。",
+    "example": "I'm looking forward to seeing you.",
+    "exampleTranslation": "あなたに会うのを楽しみにしています。",
+    "audioText": "look forward to"
+  },
+  {
+    "id": "q98",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "take part in",
+    "choices": [
+      "〜に参加する",
+      "〜を中止する",
+      "〜から離れる",
+      "〜を見送る"
+    ],
+    "correctAnswer": "〜に参加する",
+    "translation": "〜に参加する",
+    "explanation": "行事や活動に加わること。",
+    "example": "She took part in the music festival.",
+    "exampleTranslation": "彼女は音楽祭に参加しました。",
+    "audioText": "take part in"
+  },
+  {
+    "id": "q99",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "turn off",
+    "choices": [
+      "〜を消す",
+      "〜をつける",
+      "〜を借りる",
+      "〜を修理する"
+    ],
+    "correctAnswer": "〜を消す",
+    "translation": "〜を消す",
+    "explanation": "照明や機器の電源を切るときに使う。",
+    "example": "Please turn off the lights.",
+    "exampleTranslation": "明かりを消してください。",
+    "audioText": "turn off"
+  },
+  {
+    "id": "q100",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "used to",
+    "choices": [
+      "以前は〜したものだ",
+      "これから〜する予定だ",
+      "今すぐ〜する",
+      "〜してはいけない"
+    ],
+    "correctAnswer": "以前は〜したものだ",
+    "translation": "以前は〜したものだ",
+    "explanation": "used to 動詞の原形で過去の習慣を表す。",
+    "example": "I used to play soccer every day.",
+    "exampleTranslation": "以前は毎日サッカーをしていました。",
+    "audioText": "used to"
+  }
+]
