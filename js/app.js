@@ -152,9 +152,11 @@
     updateBackupStatus();
   }
 
-  function confirmAction(message) {
+  function confirmAction(message, { backup = false, accept = '続ける' } = {}) {
     const dialog = byId('confirmation-dialog');
     setText('confirmation-text', message);
+    setText('confirmation-accept', accept);
+    byId('export-before-reset').hidden = !backup;
     dialog.returnValue = 'cancel';
     dialog.showModal();
     return new Promise(resolve => dialog.addEventListener('close',
@@ -620,9 +622,10 @@
       if (file.size > Records.FILE_LIMIT) throw new Error('file too large');
       const candidate = Records.readBackup(await file.text(), ...saveIds);
       if (screen === 'records') previewImport(candidate.data, candidate.backedUpAt);
-    } catch {
+    } catch (error) {
       importCandidate = undefined;
-      notify('読み込めませんでした。このアプリから保存した有効なJSONファイルを選んでください。');
+      notify(error.code === 'backup-edition' ? '開発版などのバックアップは復元できません。正式版で保存したファイルを選んでください。' :
+        '読み込めませんでした。正式版から保存した有効なJSONファイルを選んでください。');
     }
   }
 
@@ -641,6 +644,27 @@
     updateSound();
     renderRecords();
     notify('学習記録を読み込みました。');
+  }
+
+  async function resetProgress() {
+    if (exportBusy || !await confirmAction(
+      '最初からやり直す前に、現在の記録のバックアップをおすすめします。',
+      { backup: true, accept: '次の確認へ' })) return;
+    if (exportBusy || !await confirmAction(
+      '正式版の学習記録、装備、実績、作文の下書き、模擬試験の結果を端末から削除します。本当に最初からやり直しますか？',
+      { accept: '削除して最初から' })) return;
+    const fresh = Records.reset();
+    if (!fresh) {
+      notify('初期化できませんでした。現在の学習記録をそのまま使います。');
+      return;
+    }
+    progress = fresh;
+    backupSettings = Backup.defaults();
+    Backup.save(backupSettings);
+    updateSound();
+    renderHome();
+    show('home');
+    notify('正式版の学習記録を初期化しました。');
   }
 
   async function loadContent() {
@@ -800,7 +824,7 @@
     const state = progress.collection;
     const ordinary = Collection.ordinaryCount(state, equipment);
     const revealed = ordinary === equipment.ordinaryCount;
-    setText('collection-count', `装備 ${ordinary} / ${equipment.ordinaryCount}${revealed ? `　隠し装備 ${state.final ? 1 : 0} / 1` : ''}`);
+    setText('collection-count', `${achievementView ? '実績' : '装備'} ${ordinary} / ${equipment.ordinaryCount}${revealed ? `　隠し装備 ${state.final ? 1 : 0} / 1` : ''}`);
     const proof = byId('collection-proof');
     proof.hidden = !state.final;
     proof.textContent = state.final
@@ -1038,6 +1062,11 @@
   byId('writing-done').addEventListener('click', () => updateWriting(true));
   byId('writing-copy').addEventListener('click', copyWriting);
   byId('export').addEventListener('click', exportRecords);
+  byId('export-before-reset').addEventListener('click', exportRecords);
+  byId('reset-progress').addEventListener('click', resetProgress);
+  window.addEventListener('storage', event => {
+    if (Records.resetInAnotherTab(event)) location.reload();
+  });
   byId('import').addEventListener('click', () => byId('import-file').click());
   byId('import-file').addEventListener('change', readImport);
   byId('import-dialog').addEventListener('close', applyImport);

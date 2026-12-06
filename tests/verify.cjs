@@ -230,7 +230,7 @@ test('Legacy version 1 and 2 data preserve progress, and version 3 validates dra
   const { Records, Collection } = gameContext({ getItem: () => JSON.stringify(old) });
   const empty = { answered: 0, correct: 0, stages: 0 };
   const migrated = {
-    ...old, version: 6, updatedAt: 0, checkpoint: null, examHistory: [], grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
+    ...old, version: 7, updatedAt: 0, checkpoint: null, examHistory: [], grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
     bossStages: 0, drafts: {}, collection: JSON.parse(JSON.stringify(Collection.fresh())),
   };
   const normalized = value => JSON.parse(Records.serialize(value));
@@ -622,7 +622,7 @@ test('Expanded banks and independent mocks have unique content and stable IDs', 
 });
 
 test('Version 4 recovery, backup round-trip, invalid checkpoint and storage failure', () => {
-  const key = 'eiken-quest:progress';
+  const key = 'eiken-quest:release:progress';
   const store = new Map();
   let blocked = false;
   const { Records } = gameContext({
@@ -635,7 +635,7 @@ test('Version 4 recovery, backup round-trip, invalid checkpoint and storage fail
   old.xp = 240;
   store.set(key, Records.serialize(old));
   const current = Records.load(...validators).data;
-  assert.equal(current.version, 6);
+  assert.equal(current.version, 7);
   assert.equal(current.xp, 240);
   Records.recordExam(current, { reading: 28, listening: 29, writing: true, inTime: true }, 'practice', 200);
   const invalid = { ...current, checkpoint: { phase: 'written', index: 0, deadline: 200, inTime: true, heard: 0, answers: {}, checks: {} } };
@@ -663,7 +663,7 @@ test('Backup reminders, JST names and share cancellation or download fallback', 
   assert.equal(Backup.due({ ...settings, snooze: 9 * DAY }, 8 * DAY), false);
   assert.equal(Backup.due({ ...settings, exported: 2 }, 8 * DAY), false);
   assert.equal(Backup.due({ ...settings, disabled: true }, 8 * DAY), false);
-  assert.equal(Backup.fileName(Date.parse('2026-12-06T16:30:01Z')), 'eiken-quest-progress-20261207-013001.json');
+  assert.equal(Backup.fileName(Date.parse('2026-12-06T16:30:01Z')), 'eiken-quest-release-20261207-013001.json');
   const file = {};
   let downloads = 0;
   const download = () => downloads++;
@@ -689,4 +689,72 @@ test('Version 5 mock history migrates to form 1 and form 2 survives backup', () 
   Records.recordExam(migrated, score, 'mock', 200, 2);
   const restored = Records.readBackup(Records.exportText(migrated, 300), ids, writingIds);
   assert.deepEqual(Array.from(restored.data.examHistory, entry => entry.mockNumber), [2, 1]);
+});
+
+
+test('Formal release starts fresh, rejects developer backups and keeps the two storage namespaces apart', () => {
+  const legacyKey = 'eiken-quest:progress';
+  const releaseKey = 'eiken-quest:release:progress';
+  const store = new Map();
+  const storage = { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) };
+  const { Records, Collection } = gameContext(storage);
+  const validators = [new Set(collectionQuestions.keys()), writingIds, new Set(catalog.passages.keys())];
+  const initial = Records.load(...validators).data;
+  const trial = { ...initial, version: 6, answered: 5, xp: 50 };
+  trial.collection.earned.ach001 = '2026-12-06';
+  store.set(legacyKey, JSON.stringify(trial));
+  store.set(legacyKey + ':previous', JSON.stringify(trial));
+  const fresh = Records.load(...validators).data;
+  assert.equal(Game.level(fresh.xp), 1);
+  assert.equal(fresh.xp, 0);
+  assert.equal(Collection.ordinaryCount(fresh.collection, equipment), 0);
+  assert.deepEqual(Object.keys(fresh.collection.earned), []);
+  assert.deepEqual(Array.from(Collection.unlocks(equipment.items, Collection.metrics(fresh, catalog), fresh.collection.earned)), []);
+  assert.equal(Records.previous(...validators), null);
+  assert.throws(() => Records.readBackup(JSON.stringify({ ...trial, backedUpAt: 50 }), ...validators),
+    { code: 'backup-edition' });
+  assert.throws(() => Records.readBackup(Records.serialize(fresh), ...validators), { code: 'backup-edition' });
+  const formal = { ...fresh, answered: 1, correct: 1, xp: 10 };
+  assert.equal(Records.save(formal, validators), true);
+  assert.equal(gameContext(storage).Records.load(...validators).data.xp, 10);
+  assert.equal(JSON.parse(store.get(releaseKey)).version, 7);
+  assert.equal(JSON.parse(store.get(legacyKey)).xp, 50);
+  assert.equal(JSON.parse(store.get(legacyKey + ':previous')).xp, 50);
+  const backup = Records.readBackup(Records.exportText(formal, 100), ...validators);
+  assert.equal(backup.data.xp, 10);
+});
+
+test('Formal reset clears active and recovery progress and blocks a stale tab', () => {
+  const legacyKey = 'eiken-quest:progress';
+  const key = 'eiken-quest:release:progress';
+  const store = new Map([[legacyKey, 'trial'], ['unrelated', 'keep']]);
+  let failWrites = false;
+  const storage = {
+    getItem: k => store.get(k) ?? null,
+    setItem: (k, v) => { if (failWrites && k === key) throw new Error('quota'); store.set(k, v); },
+    removeItem: k => store.delete(k),
+  };
+  const { Records } = gameContext(storage);
+  const progress = Records.load(ids).data;
+  Object.assign(progress, { xp: 10, answered: 1, correct: 1, audio: false });
+  assert.equal(Records.save(progress, [ids]), true);
+  assert.equal(Records.save({ ...progress, xp: 20 }, [ids]), true);
+  assert.equal(Records.previous(ids).xp, 10);
+  const stale = gameContext(storage).Records;
+  assert.equal(stale.load(ids).data.xp, 20);
+  failWrites = true;
+  assert.equal(Records.reset(), null);
+  assert.equal(Records.load(ids).data.xp, 20);
+  assert.equal(Records.previous(ids).xp, 10);
+  failWrites = false;
+  const blank = Records.reset();
+  assert.equal(blank.xp, 0);
+  assert.equal(blank.audio, true);
+  assert.equal(Records.previous(ids), null);
+  assert.equal(stale.resetInAnotherTab({ key, newValue: store.get(key) }), true);
+  assert.equal(stale.save(progress, [ids]), false);
+  assert.equal(Records.load(ids).data.xp, 0);
+  assert.equal(Records.save(progress, [ids]), true);
+  assert.equal(store.get(legacyKey), 'trial');
+  assert.equal(store.get('unrelated'), 'keep');
 });

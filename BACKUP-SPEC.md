@@ -1,5 +1,7 @@
 # EIKEN QUEST — save-data transfer and backup improvements
 
+The formal release uses a dedicated persistence namespace for progress, recovery and reminder settings. Developer data stays in its original namespace. Formal backups use the `eiken-quest-release` format marker and filename prefix, and only formal backups can be imported. The explicit reset requires a backup prompt followed by a separate confirmation and clears only the formal progress and its recovery copy. This supersedes the developer-era migration and filename rules below.
+
 User requested easier device migration and automatic download/overwrite if possible (2026-12-06). Add this to the visual redesign batch or a subsequent small patch if the redesign is already running. Preserve existing localStorage progress key/schema and v1–4 migration, validated JSON import/export, all data and no external services/cloud monitoring.
 
 - Continue automatically saving progress after meaningful changes (answers, achievements, drafts, exams, etc.); keep save failure visible. Do not delete or reset existing records. Keep the current validated import logic. Consider a validated previous-good local snapshot using a separate key, only if storage quota allows, with explicit recovery confirmation. This is local recovery, not cross-device backup.

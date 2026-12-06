@@ -1,9 +1,11 @@
 'use strict';
 
 const Records = (() => {
-  const KEY = 'eiken-quest:progress';
+  const KEY = 'eiken-quest:release:progress';
   const PREVIOUS_KEY = KEY + ':previous';
-  const VERSION = 6;
+  const VERSION = 7;
+  const BACKUP_FORMAT = 'eiken-quest-release';
+  let generation = 0;
   const HISTORY_LIMIT = 100;
   const LIMIT = 1_000_000_000;
   const FILE_LIMIT = 2_000_000;
@@ -41,7 +43,7 @@ const Records = (() => {
       throw new Error('学習記録のファイルが大きすぎます。');
     }
     const data = JSON.parse(text);
-    if (!data || ![1, 2, 3, 4, 5, VERSION].includes(data.version) ||
+    if (!data || ![1, 2, 3, 4, 5, 6, VERSION].includes(data.version) ||
       !counter(data.xp) || !counter(data.stages) || !counter(data.bestCombo, Game.STAGE_SIZE) ||
       !counter(data.answered) || !counter(data.correct, data.answered) ||
       data.bestCombo > data.correct ||
@@ -139,18 +141,30 @@ const Records = (() => {
   }
 
   function exportText(data, now) {
-    return serialize({ ...data, backedUpAt: now });
+    return serialize({ ...data, format: BACKUP_FORMAT, backedUpAt: now });
   }
 
   function readBackup(text, ...ids) {
+    if (typeof text !== 'string' || text.length > FILE_LIMIT) throw new Error('ファイル形式が不正です。');
+    const payload = JSON.parse(text);
+    if (payload?.format !== BACKUP_FORMAT || !(payload.version >= 7)) {
+      throw Object.assign(new Error('正式版のバックアップが必要です。'), { code: 'backup-edition' });
+    }
     const data = parse(text, ...ids);
-    const { backedUpAt } = JSON.parse(text);
+    const { backedUpAt } = payload;
     if (backedUpAt !== undefined && !counter(backedUpAt, 8_640_000_000_000_000)) throw new Error('保存日時が不正です。');
     return { data, backedUpAt };
   }
 
   function serialize(data) {
     return JSON.stringify(data, null, 2);
+  }
+
+  function storedGeneration(text) {
+    try {
+      const value = JSON.parse(text)?.resetGeneration;
+      return counter(value, Number.MAX_SAFE_INTEGER) ? value : 0;
+    } catch { return 0; }
   }
 
   function load(validIds, writingIds, passageIds) {
@@ -160,6 +174,7 @@ const Records = (() => {
     } catch {
       return { data: fresh(), issue: 'unavailable' };
     }
+    generation = storedGeneration(text);
     if (text === null) return { data: fresh(), issue: null };
     try {
       return { data: parse(text, validIds, writingIds, passageIds), issue: null };
@@ -176,12 +191,12 @@ const Records = (() => {
 
   function save(data, ids) {
     try {
-      let old;
-      if (ids) try {
-        old = localStorage.getItem(KEY);
-        if (old !== null) parse(old, ...ids);
-      } catch { old = undefined; }
-      const serialized = serialize(data);
+      let old = localStorage.getItem(KEY);
+      // A tab that was open before a reset must not restore its in-memory record.
+      if (storedGeneration(old) !== generation) return false;
+      if (ids && old !== null) try { parse(old, ...ids); }
+      catch { old = undefined; }
+      const serialized = serialize(generation ? { ...data, resetGeneration: generation } : data);
       if (old === serialized) return true;
       localStorage.setItem(KEY, serialized);
       if (old) try { localStorage.setItem(PREVIOUS_KEY, old); }
@@ -192,5 +207,28 @@ const Records = (() => {
     }
   }
 
-  return Object.freeze({ FILE_LIMIT, DRAFT_LIMIT, fieldStats, parse, serialize, exportText, readBackup, recordExam, load, previous, save });
+  function reset() {
+    try {
+      const current = localStorage.getItem(KEY);
+      const next = storedGeneration(current) + 1;
+      const recovery = localStorage.getItem(PREVIOUS_KEY);
+      const data = fresh();
+      localStorage.removeItem(PREVIOUS_KEY);
+      try {
+        localStorage.setItem(KEY, serialize({ ...data, resetGeneration: next }));
+      } catch (error) {
+        if (recovery !== null) localStorage.setItem(PREVIOUS_KEY, recovery);
+        throw error;
+      }
+      generation = next;
+      return data;
+    } catch { return null; }
+  }
+
+  function resetInAnotherTab(event) {
+    return event.key === KEY && storedGeneration(event.newValue) > generation;
+  }
+
+  return Object.freeze({ FILE_LIMIT, DRAFT_LIMIT, fieldStats, parse, serialize, exportText, readBackup,
+    recordExam, load, previous, save, reset, resetInAnotherTab });
 })();

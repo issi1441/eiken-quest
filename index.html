@@ -283,9 +283,10 @@
       <form method="dialog">
         <h2 id="confirmation-title">確認</h2>
         <p id="confirmation-text"></p>
+        <button type="button" class="button secondary" id="export-before-reset" hidden>現在の記録をバックアップ</button>
         <div class="home-actions">
           <button type="submit" class="button secondary" value="cancel" autofocus>戻る</button>
-          <button type="submit" class="button primary" value="accept">続ける</button>
+          <button type="submit" class="button primary" id="confirmation-accept" value="accept">続ける</button>
         </div>
       </form>
     </dialog>
@@ -338,8 +339,9 @@
         <details>
           <summary>iCloud Drive・AirDropで引き継ぐ</summary>
           <p>共有画面で「ファイルに保存」からiCloud Driveを選ぶか、AirDropで送ります。共有に対応しない場合はJSONがダウンロードされます。保存先とファイルは自分で確認してください。</p>
-          <p>新しい端末で「セーブデータを引き継ぐ」を押し、「ファイル」からJSONを選びます。自動同期や外部ファイルの自動上書きは行いません。</p>
+          <p>新しい端末で「セーブデータを引き継ぐ」を押し、「ファイル」から正式版で保存したJSONを選びます。開発版のバックアップは復元できません。自動同期や外部ファイルの自動上書きは行いません。</p>
         </details>
+        <button class="button secondary" type="button" id="reset-progress">最初からやり直す</button>
       </section>
       <h2>冒険の記録</h2>
       <p id="record-summary"></p>

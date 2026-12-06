@@ -1,7 +1,7 @@
 'use strict';
 
 const Backup = (() => {
-  const KEY = 'eiken-quest:backup-settings';
+  const KEY = 'eiken-quest:release:backup-settings';
   const DAY = 86_400_000;
   const first = () => ({ changed: 0, exported: 0, snooze: 0, disabled: false });
 
@@ -27,7 +27,7 @@ const Backup = (() => {
 
   function fileName(now) {
     const timestamp = new Date(now + 9 * 3_600_000).toISOString();
-    return `eiken-quest-progress-${timestamp.slice(0, 10).replaceAll('-', '')}-${timestamp.slice(11, 19).replaceAll(':', '')}.json`;
+    return `eiken-quest-release-${timestamp.slice(0, 10).replaceAll('-', '')}-${timestamp.slice(11, 19).replaceAll(':', '')}.json`;
   }
 
   async function handoff(file, download, device = navigator) {
@@ -44,5 +44,5 @@ const Backup = (() => {
     return 'downloaded';
   }
 
-  return Object.freeze({ DAY, load, save, due, fileName, handoff });
+  return Object.freeze({ DAY, load, save, defaults: first, due, fileName, handoff });
 })();
