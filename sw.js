@@ -2,23 +2,35 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'step07-v2';
+const CACHE_NAME = CACHE_PREFIX + 'step07-v3';
+const AUDIO_INDEX = './data/listening-audio.json';
 const APP_FILES = [
   './', './index.html', './css/style.css', './js/app.js', './js/game.js',
   './js/storage.js', './js/audio.js', './data/vocabulary.json', './data/grammar.json',
   './data/listening.json', './data/reading.json', './data/writing.json',
-  './data/listening-audio.json', './audio/listening-1.mp3', './audio/listening-2.mp3',
-  './audio/listening-3.mp3', './manifest.webmanifest', './icons/monster.svg', './icons/icon-192.png',
+  AUDIO_INDEX, './manifest.webmanifest', './icons/monster.svg', './icons/icon-192.png',
   './icons/icon-512.png',
 ];
-const urls = new Set(APP_FILES.map(path => new URL(path, self.registration.scope).href));
+const scoped = path => new URL(path, self.registration.scope).href;
+const urls = new Set(APP_FILES.map(scoped));
+const audioRoot = scoped('./audio/');
+const audioFilename = /^l[0-9]{3}(?:-[0-2]{3})?\.mp3$/;
+
+function reloadRequest(path) {
+  return new Request(scoped(path), { cache: 'reload' });
+}
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache =>
-    cache.addAll(APP_FILES.map(path => new Request(
-      new URL(path, self.registration.scope), { cache: 'reload' },
-    ))),
-  ));
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_FILES.map(reloadRequest));
+    const index = await cache.match(scoped(AUDIO_INDEX));
+    await cache.addAll((await index.json()).map(reloadRequest));
+  })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'ACTIVATE_FROM_UPDATE_PAGE') event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', event => {
@@ -30,13 +42,38 @@ self.addEventListener('activate', event => {
   })());
 });
 
+async function audioRange(cached, header) {
+  const range = /^bytes=(\d*)-(\d*)$/i.exec(header);
+  if (!range || !(range[1] || range[2])) return cached;
+  const audio = await cached.blob();
+  const start = range[1] ? Number(range[1]) : Math.max(0, audio.size - Number(range[2]));
+  const requestedEnd = range[1] && range[2] ? Number(range[2]) : audio.size - 1;
+  const end = Math.min(audio.size - 1, requestedEnd);
+  if (start >= audio.size || start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${audio.size}` } });
+  }
+  return new Response(audio.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Accept-Ranges': 'bytes',
+      'Content-Type': 'audio/mpeg',
+      'Content-Range': `bytes ${start}-${end}/${audio.size}`,
+      'Content-Length': String(end - start + 1),
+    },
+  });
+}
+
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   url.search = '';
-  if (!urls.has(url.href)) return;
+  const audio = url.href.startsWith(audioRoot) && audioFilename.test(url.href.slice(audioRoot.length));
+  if (!audio && !urls.has(url.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    return (await cache.match(url.href)) || fetch(event.request);
+    const cached = await cache.match(url.href);
+    if (!cached) return fetch(event.request);
+    const range = audio && event.request.headers.get('Range');
+    return range ? audioRange(cached, range) : cached;
   })());
 });

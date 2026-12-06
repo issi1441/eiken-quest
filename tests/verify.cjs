@@ -308,55 +308,33 @@ test('Dialogue queues speakers in order and works with a single English voice', 
   assert.equal(cancels, 2);
 });
 
-test('Bundled recordings play without installed voices and match shuffled option numbers', async () => {
-  const audioIndex = JSON.parse(read('data/listening-audio.json'));
-  const segments = [];
+test('Standalone files cover all listening choices and stop before switching', () => {
+  const index = JSON.parse(read('data/listening-audio.json'));
   const events = [];
   const mock = vm.createContext({
-    Blob,
     Audio: class {
-      play() { events.push('play'); return Promise.resolve(); }
+      play() { events.push(this.src); return Promise.resolve(); }
       pause() { events.push('pause'); }
       removeAttribute() {}
       load() {}
     },
-    URL: {
-      createObjectURL(blob) { segments.push(blob); return 'blob:audio'; },
-      revokeObjectURL() { events.push('revoke'); },
-    },
-    fetch: async url => ({
-      ok: true,
-      json: () => audioIndex,
-      arrayBuffer: () => Uint8Array.from(fs.readFileSync(path.join(root, url))).buffer,
-    }),
   });
   const audio = vm.runInContext(read('js/audio.js') + '\nAudioGuide', mock);
-  await audio.loadRecordings();
-  const question = listening.find(item => item.part === 1);
-  const pack = fs.readFileSync(path.join(root, 'audio/listening-1.mp3'));
-  const shuffled = [question.choices[2], question.choices[0], question.choices[1]];
-  const offsets = audioIndex[question.id];
-  const clip = (positions, slot) => pack.subarray(positions[slot], positions[slot + 1]);
-  assert.equal(audio.playRecording({ ...question, choices: shuffled }, question.choices, assert.fail), true);
-  assert.deepEqual(Buffer.from(await segments[0].arrayBuffer()), Buffer.concat([
-    clip(offsets, 0), clip(audioIndex.numbers, 0), clip(offsets, 3),
-    clip(audioIndex.numbers, 1), clip(offsets, 1), clip(audioIndex.numbers, 2), clip(offsets, 2),
-  ]));
+  const item = listening[0];
+  const shuffled = [item.choices[2], item.choices[0], item.choices[1]];
+  assert.equal(audio.playRecording({ ...item, choices: shuffled }, item.choices, assert.fail), true);
   assert.equal(audio.playRecording(listening[10], listening[10].choices, assert.fail), true);
   audio.stop();
-  assert.deepEqual(events, ['play', 'pause', 'revoke', 'play', 'pause', 'revoke']);
-  for (const part of [1, 2, 3]) {
-    const entries = listening.filter(item => item.part === part);
-    const size = fs.statSync(path.join(root, `audio/listening-${part}.mp3`)).size;
-    let previous = part === 1 ? audioIndex.numbers.at(-1) : 0;
-    for (const item of entries) {
-      const span = audioIndex[item.id];
-      assert.equal(span[0], previous);
-      assert.equal(span.length, part === 1 ? 5 : 2);
-      assert.ok(span.every((offset, i) => i === 0 || offset > span[i - 1]));
-      previous = span.at(-1);
+  assert.deepEqual(events, ['./audio/l001-201.mp3', 'pause', './audio/l011.mp3', 'pause']);
+  assert.equal(new Set(index).size, 80);
+  for (const question of listening) {
+    const paths = question.part === 1
+      ? ['012', '021', '102', '120', '201', '210'].map(order => `./audio/${question.id}-${order}.mp3`)
+      : [`./audio/${question.id}.mp3`];
+    for (const file of paths) {
+      assert.ok(index.includes(file));
+      assert.ok(fs.statSync(path.join(root, file)).size > 1000);
     }
-    assert.equal(previous, size);
   }
 });
 
@@ -371,6 +349,7 @@ function worker(source, cacheStore, failInstall = false) {
     },
     URL,
     Request,
+    Response,
     fetch: async () => 'network',
     caches: {
       keys: async () => [...cacheStore.keys()],
@@ -386,7 +365,16 @@ function worker(source, cacheStore, failInstall = false) {
               cache.set(request.url, 'cached');
             }
           },
-          match: async url => cache.get(url),
+          match: async url => {
+            if (!cache.has(url)) return undefined;
+            if (url.endsWith('/data/listening-audio.json')) {
+              return new Response(read('data/listening-audio.json'));
+            }
+            if (url.includes('/audio/')) {
+              return new Response(fs.readFileSync(path.join(root, new URL(url).pathname.split('/').slice(-2).join('/'))));
+            }
+            return cache.get(url);
+          },
         };
       },
     },
@@ -430,15 +418,29 @@ test('All static references work below /eiken-quest/ and are precached', async (
   assert.equal(serviceWorker.run('fetch', { method: 'GET', url: 'https://example.test/other/' }), undefined);
 });
 
+test('Cached listening media supports Safari-style byte-range requests', async () => {
+  const workerApi = worker(workerSource, new Map());
+  await workerApi.run('install');
+  const url = scope + 'audio/l001-012.mp3';
+  const media = fs.readFileSync(path.join(root, 'audio/l001-012.mp3'));
+  const partial = await workerApi.run('fetch', new Request(url, { headers: { Range: 'bytes=0-1' } }));
+  assert.equal(partial.status, 206);
+  assert.equal(partial.headers.get('content-range'), `bytes 0-1/${media.length}`);
+  assert.equal(partial.headers.get('content-length'), '2');
+  assert.equal(partial.headers.get('content-type'), 'audio/mpeg');
+  assert.deepEqual(Buffer.from(await partial.arrayBuffer()), media.subarray(0, 2));
+  const tail = await workerApi.run('fetch', new Request(url, { headers: { Range: 'bytes=-3' } }));
+  assert.deepEqual(Buffer.from(await tail.arrayBuffer()), media.subarray(-3));
+  const beyond = await workerApi.run('fetch', new Request(url, { headers: { Range: `bytes=${media.length}-` } }));
+  assert.equal(beyond.status, 416);
+  assert.equal(beyond.headers.get('content-range'), `bytes */${media.length}`);
+});
+
 test('Cache replacement preserves unrelated caches and the old cache on failed install', async () => {
   const other = 'another-app';
   const storage = new Map([[other, new Map()]]);
-  const originalSource = workerSource.replace('step07-v2', 'step07-v1')
-    .replace("  './data/listening-audio.json', './audio/listening-1.mp3', './audio/listening-2.mp3',\n", '')
-    .replace(" './audio/listening-3.mp3',", '');
-  const original = worker(originalSource, storage);
-  await original.run('install');
-  const oldKey = [...storage.keys()].find(key => key !== other);
+  const oldKey = `eiken-quest:${scope}:step07-v2`;
+  storage.set(oldKey, new Map());
   const updateSource = workerSource;
   await assert.rejects(worker(updateSource, storage, true).run('install'));
   assert.ok(storage.has(oldKey));
