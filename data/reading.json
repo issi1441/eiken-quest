@@ -342,5 +342,131 @@
         "explanation": "最初の実は自分で食べ切らず、祖父に渡した。"
       }
     ]
+  },
+  {
+    "id": "rp09",
+    "grade": "3",
+    "type": "notice",
+    "title": "Make a Toy Boat",
+    "passage": "Join us at the River Center on June 12. We will make small boats from used milk cartons. The workshop begins at ten and ends at eleven thirty. Bring one empty, clean milk carton. The center will provide the other materials. There are only sixteen places, so call the center by June 9 to sign up. If the weather is fine, we will try our boats in the outdoor pool after lunch.",
+    "translation": "6月12日にリバーセンターでお会いしましょう。使い終わった牛乳パックで小さな船を作ります。教室は10時から11時半までです。空のきれいな牛乳パックを一つ持参してください。ほかの材料はセンターが用意します。定員は16人なので、6月9日までにセンターに電話で申し込んでください。天気がよければ、昼食後に屋外プールで船を試します。",
+    "questions": [
+      {
+        "id": "rp09-1",
+        "question": "What must each person bring?",
+        "choices": [
+          "A clean milk carton.",
+          "A pair of scissors.",
+          "A toy boat.",
+          "A bottle of water."
+        ],
+        "correctAnswer": "A clean milk carton.",
+        "explanation": "Bring one empty, clean milk carton が持参物の指示。"
+      },
+      {
+        "id": "rp09-2",
+        "question": "How should people sign up?",
+        "choices": [
+          "By writing to the center.",
+          "By calling the center.",
+          "By visiting after lunch.",
+          "By sending a milk carton."
+        ],
+        "correctAnswer": "By calling the center.",
+        "explanation": "call the center by June 9 が申し込み手段と期限。"
+      }
+    ]
+  },
+  {
+    "id": "rp10",
+    "grade": "3",
+    "type": "email",
+    "title": "Preparing for the Class Photo",
+    "passage": "Hi Jun,\nOur class photo will be taken next Wednesday. We planned to take it in front of the school, but workers are putting in a new door there. Please meet us in the music room at eight thirty. Bring your blue class T-shirt, but you don't have to wear it on the way to school. There will be time to change. We need someone to bring the class flag from Mr. Lane's room. Could you do that before you come to the music room?\nThanks,\nKelly",
+    "translation": "ジュンへ。クラス写真は次の水曜日に撮ります。学校の正面で撮影する予定でしたが、そこで新しいドアの取り付け工事をしています。8時半に音楽室に来てください。青いクラスTシャツを持ってきてください。登校の時は着ていなくても大丈夫です。着替える時間があります。レーン先生の部屋からクラスの旗を持ってくる人が必要です。音楽室に来る前にお願いできますか。ケリー",
+    "questions": [
+      {
+        "id": "rp10-1",
+        "question": "Why did the meeting place change?",
+        "choices": [
+          "Mr. Lane's room was closed.",
+          "The class flag was lost.",
+          "Workers are putting in a new door.",
+          "The music room was too small."
+        ],
+        "correctAnswer": "Workers are putting in a new door.",
+        "explanation": "学校正面で工事していることが場所変更の理由。"
+      },
+      {
+        "id": "rp10-2",
+        "question": "What does Kelly ask Jun to do before going to the music room?",
+        "choices": [
+          "Wear a blue T-shirt to school.",
+          "Take the class photo.",
+          "Open the new door.",
+          "Get the class flag."
+        ],
+        "correctAnswer": "Get the class flag.",
+        "explanation": "Could you do that は旗を取ってくることを指す。"
+      },
+      {
+        "id": "rp10-3",
+        "question": "What can Jun do at school before the photo?",
+        "choices": [
+          "Change into the class T-shirt.",
+          "Choose a new T-shirt.",
+          "Buy a class flag.",
+          "Meet the workers."
+        ],
+        "correctAnswer": "Change into the class T-shirt.",
+        "explanation": "There will be time to change とある。"
+      }
+    ]
+  },
+  {
+    "id": "rp11",
+    "grade": "3",
+    "type": "story",
+    "title": "The Loose Wheel",
+    "passage": "Mina wanted to take her old wagon to a school event. She planned to use it to carry books for a sale. On the morning of the event, one of the wheels was loose. Her neighbor Mr. Fox offered to fix it, but he needed a small tool that he did not have. Mina remembered that the school's science teacher sometimes used the same kind of tool. She borrowed it from the teacher and Mr. Fox fixed the wheel. Mina brought the books to school just before the sale began. At the end of the day, she used the same wagon to take the books that were left to a community center.",
+    "translation": "ミナは学校行事に古い手押し車を持っていき、販売する本を運ぶ予定でした。当日の朝、車輪の一つが緩んでいました。近所のフォックスさんが修理を申し出ましたが、持っていない小さな工具が必要でした。ミナは学校の理科の先生が時々同じ種類の工具を使うことを思い出しました。先生から借りて、フォックスさんが車輪を直しました。ミナは販売開始の直前に本を学校へ運びました。その日の終わり、同じ手押し車で残った本を地域センターに運びました。",
+    "questions": [
+      {
+        "id": "rp11-1",
+        "question": "What was wrong with the wagon?",
+        "choices": [
+          "The handle was broken.",
+          "It was too small.",
+          "It was missing a wheel.",
+          "One wheel was loose."
+        ],
+        "correctAnswer": "One wheel was loose.",
+        "explanation": "one of the wheels was loose が故障の内容。"
+      },
+      {
+        "id": "rp11-2",
+        "question": "Who lent Mina a tool?",
+        "choices": [
+          "A worker at the center.",
+          "The science teacher.",
+          "Mr. Fox.",
+          "A student at the sale."
+        ],
+        "correctAnswer": "The science teacher.",
+        "explanation": "She borrowed it from the teacher が貸し手を示す。"
+      },
+      {
+        "id": "rp11-3",
+        "question": "Where did Mina take the books that were left?",
+        "choices": [
+          "To a community center.",
+          "To Mr. Fox's house.",
+          "To the science classroom.",
+          "To a bookshop."
+        ],
+        "correctAnswer": "To a community center.",
+        "explanation": "最後の文に残った本の行き先がある。"
+      }
+    ]
   }
 ]

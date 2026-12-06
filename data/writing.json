@@ -308,5 +308,129 @@
     ],
     "minWords": 25,
     "maxWords": 35
+  },
+  {
+    "id": "we11",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nMy school has a special day when students try new sports. I want to know about sports at your school. What sport do you enjoy at school? Who do you usually play it with?\nYour friend,\nMorgan",
+    "sample": "I enjoy playing basketball at school. I usually play it with two friends from my class during lunch.",
+    "questions": [
+      "What sport do you enjoy at school?",
+      "Who do you usually play it with?"
+    ],
+    "checkpoints": [
+      "1つ目の質問に答えた",
+      "2つ目の質問に答えた"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we12",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nMy family will go to a market this weekend. I like finding fresh food there. What do you usually buy at a market? When do you usually go there?\nYour friend,\nSam",
+    "sample": "I usually buy fruit and bread at the market. I often go there on Saturday morning with my mother.",
+    "questions": [
+      "What do you usually buy at a market?",
+      "When do you usually go there?"
+    ],
+    "checkpoints": [
+      "1つ目の質問に答えた",
+      "2つ目の質問に答えた"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we13",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nMy class is collecting ideas for a school trip. Where would you like to go with your class? What would you like to do there?\nYour friend,\nJenny",
+    "sample": "I would like to visit a science museum with my class. I want to try some experiments and learn about electricity there.",
+    "questions": [
+      "Where would you like to go with your class?",
+      "What would you like to do there?"
+    ],
+    "checkpoints": [
+      "1つ目の質問に答えた",
+      "2つ目の質問に答えた"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "we14",
+    "grade": "3",
+    "type": "email",
+    "prompt": "Hi!\nWe are making a poster about daily life in different towns. How do you usually get to school? How long does it take you?\nYour friend,\nOwen",
+    "sample": "I usually walk to school with my neighbor. It takes about fifteen minutes, and we cross a small bridge on the way.",
+    "questions": [
+      "How do you usually get to school?",
+      "How long does it take you?"
+    ],
+    "checkpoints": [
+      "1つ目の質問に答えた",
+      "2つ目の質問に答えた"
+    ],
+    "minWords": 15,
+    "maxWords": 25
+  },
+  {
+    "id": "wo11",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Do you think students should have more time to read at school?",
+    "sample": "Yes, I think students should have more time to read at school. First, reading helps us learn new words. Second, we can share interesting stories with our classmates.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo12",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Which do you like better, visiting a zoo or visiting an aquarium?",
+    "sample": "I like visiting aquariums better. First, I can see fish that do not live near my town. Second, I can enjoy the visit even when it rains.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo13",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Do you think children should help cook dinner at home?",
+    "sample": "Yes, I think children should help cook dinner. First, they can learn how to make simple meals. Second, cooking with their family gives them more time to talk together.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
+  },
+  {
+    "id": "wo14",
+    "grade": "3",
+    "type": "opinion",
+    "prompt": "Which do you like better, a small birthday party or a big birthday party?",
+    "sample": "I like small birthday parties better. First, I have time to talk with each friend. Second, we can play games together without waiting for a long time.",
+    "checkpoints": [
+      "自分の意見",
+      "理由1",
+      "理由2"
+    ],
+    "minWords": 25,
+    "maxWords": 35
   }
 ]

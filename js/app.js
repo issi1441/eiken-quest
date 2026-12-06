@@ -33,9 +33,10 @@
   let stage;
   let screen = 'home';
   let importCandidate;
-  let equipment, catalog, finalData, mockData;
+  let equipment, catalog, finalData;
+  const mockData = new Map();
   let achievementView = false;
-  let lastExamFinal = false, lastExamMock = false;
+  let lastExamFinal = false, lastExamMock = 0;
   let activeOrder, activeFocus;
   let audioContext;
   let saveIds;
@@ -463,7 +464,7 @@
     const historyList = byId('exam-history-list');
     historyList.replaceChildren();
     for (const entry of history) addText(historyList, 'li',
-      `${timeFormat.format(entry.at)} · ${entry.kind === 'final' ? '隠し試練' : entry.kind === 'mock' ? '模擬試験 第1回' : '本番形式練習テスト'} · 読解 ${entry.reading}/30 · 聴解 ${entry.listening}/30`);
+      `${timeFormat.format(entry.at)} · ${entry.kind === 'final' ? '隠し試練' : entry.kind === 'mock' ? Exam.mockTitle(entry.mockNumber) : '本番形式練習テスト'} · 読解 ${entry.reading}/30 · 聴解 ${entry.listening}/30`);
     const { answered, correct, bestCombo } = progress;
     setText('record-summary', `合計：回答 ${answered}問 ／ 正解 ${correct}問 ／ 最大コンボ ${bestCombo}`);
     for (const [mode, config] of Object.entries(modes)) {
@@ -646,7 +647,7 @@
     try {
       const entries = await Promise.all([
         ...Object.entries(modes).map(([mode, config]) => [mode, config.file]),
-        ['writing', writingFile], ['equipment', './data/equipment.json'], ['final', './data/final-exam.json'], ['mock', './data/mock01.json'],
+        ['writing', writingFile], ['equipment', './data/equipment.json'], ['final', './data/final-exam.json'], [1, './data/mock01.json'], [2, './data/mock02.json'],
       ].map(async ([mode, file]) => {
         const response = await fetch(file);
         if (!response.ok) throw new Error('教材を取得できませんでした。');
@@ -657,8 +658,8 @@
           equipment = items;
         } else if (mode === 'final') {
           finalData = Exam.validateFinal(items);
-        } else if (mode === 'mock') {
-          mockData = Exam.validateForm(items, 'mock01');
+        } else if (typeof mode === 'number') {
+          mockData.set(mode, Exam.validateForm(items, 'mock' + String(mode).padStart(2, '0')));
         } else if (mode === 'writing') {
           writingItems = Game.validateWriting(items);
         } else if (mode === 'reading') {
@@ -670,7 +671,7 @@
         }
       }
       const questionIds = Object.values(banks).flatMap(items => items.map(item => item.id));
-      const dedicatedIds = [finalData, mockData].flatMap(form =>
+      const dedicatedIds = [finalData, ...mockData.values()].flatMap(form =>
         [...Object.values(form).flat(), ...form.reading.flatMap(passage => passage.questions)].map(item => item.id));
       const allIds = [...questionIds, ...passages.map(item => item.id), ...writingItems.map(item => item.id), ...dedicatedIds];
       if (new Set(allIds).size !== allIds.length || allIds.some(id => !/^[a-z0-9-]{1,64}$/.test(id))) {
@@ -906,7 +907,7 @@
     startStage(mode, undefined, order, focus);
   }
 
-  async function openExam(final, mock = false) {
+  async function openExam(final, mock = 0) {
     if (!progress || (final && Collection.ordinaryCount(progress.collection, equipment) < equipment.ordinaryCount)) return;
     if (!progress.audio) { notify('試験を始める前に音声をONにしてください。'); return; }
     if (final && !await confirmAction(progress.checkpoint ?
@@ -917,19 +918,19 @@
     lastExamMock = mock;
     byId('exam').dataset.final = String(final);
     show('exam');
-    exam.start(final ? finalData : mock ? mockData : { ...banks, reading: passages, writing: writingItems }, final, final ? progress.checkpoint : null, mock);
+    exam.start(final ? finalData : mock ? mockData.get(mock) : { ...banks, reading: passages, writing: writingItems }, final, final ? progress.checkpoint : null, mock);
   }
 
   function examDone(result, final, mock) {
     if (final) progress.checkpoint = null;
-    Records.recordExam(progress, result, final ? 'final' : mock ? 'mock' : 'practice');
+    Records.recordExam(progress, result, final ? 'final' : mock ? 'mock' : 'practice', Date.now(), mock);
     Collection.completeExam(progress.collection, equipment, result, final, Collection.today());
     const report = byId('exam-report');
     report.replaceChildren();
     const s = progress.collection;
     byId('exam-results').dataset.final = String(final);
     if (final && s.final) addText(report, 'p', '神剣エターナルを手にした冒険者が帰還した。月夜の城に祝福の鐘が鳴り響く。', { className: 'ending-story' });
-    setText('exam-results-title', final ? s.final ? 'GAME COMPLETE' : '最終試練の結果' : mock ? '模擬試験 第1回の結果' : '本番形式練習テストの結果');
+    setText('exam-results-title', final ? s.final ? 'GAME COMPLETE' : '最終試練の結果' : mock ? Exam.mockTitle(mock) + 'の結果' : '本番形式練習テストの結果');
     insertIcon(byId('exam-results-title'), 'trophy');
     addText(report, 'p', `読解 ${result.reading} / 30　聴解 ${result.listening} / 30`);
     if (final) {
@@ -956,7 +957,8 @@
   function goHomeFromExam() { renderHome(); show('home'); }
   byId('exam-open').onclick = () => show('exam-entry');
   byId('exam-start').onclick = () => openExam(false);
-  byId('mock-start').onclick = () => openExam(false, true);
+  byId('mock-start').onclick = () => openExam(false, 1);
+  byId('mock02-start').onclick = () => openExam(false, 2);
   byId('exam-retry').onclick = () => openExam(lastExamFinal, lastExamMock);
   byId('collection-open').onclick = () => showCollection(false);
   byId('achievements-open').onclick = () => showCollection(true);

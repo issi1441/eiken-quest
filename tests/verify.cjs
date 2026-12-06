@@ -14,7 +14,7 @@ const grammar = JSON.parse(read('data/grammar.json'));
 const listening = JSON.parse(read('data/listening.json'));
 const equipment = JSON.parse(read('data/equipment.json'));
 const finalExam = JSON.parse(read('data/final-exam.json'));
-const mockExam = JSON.parse(read('data/mock01.json'));
+const mockForms = ['mock01', 'mock02'].map(name => [name, JSON.parse(read('data/' + name + '.json'))]);
 const contextual = JSON.parse(read('data/contextual.json'));
 const conversation = JSON.parse(read('data/conversation.json'));
 const passages = JSON.parse(read('data/reading.json'));
@@ -43,15 +43,15 @@ test('JavaScript syntax and JSON structure', () => {
   assert.equal(JSON.parse(read('manifest.webmanifest')).display, 'standalone');
   assert.equal(Game.validateQuestions(questions), questions);
   assert.equal(Game.validateQuestions(grammar, 'grammar'), grammar);
-  assert.equal(questions.length, 120);
-  assert.equal(grammar.length, 55);
-  assert.equal(ids.size, 236);
+  assert.equal(questions.length, 170);
+  assert.equal(grammar.length, 73);
+  assert.equal(ids.size, 318);
   assert.deepEqual(questions.slice(0, 100).map(item => item.id),
     Array.from({ length: 100 }, (_, index) => `q${String(index + 1).padStart(2, '0')}`));
   assert.deepEqual(grammar.slice(0, 40).map(item => item.id),
     Array.from({ length: 40 }, (_, index) => `g${String(index + 1).padStart(3, '0')}`));
-  assert.equal(new Set(questions.map(item => item.question)).size, 120);
-  assert.equal(new Set(grammar.map(item => item.question)).size, 55);
+  assert.equal(new Set(questions.map(item => item.question)).size, 170);
+  assert.equal(new Set(grammar.map(item => item.question)).size, 73);
   for (const item of grammar) {
     assert.equal(item.choices.filter(choice => choice === item.correctAnswer).length, 1);
     assert.equal(Game.completeSentence(item), item.question.replace('(　)', item.correctAnswer));
@@ -72,20 +72,20 @@ test('STEP 07 materials preserve counts, unique IDs, structure and word ranges',
   assert.equal(Game.validateQuestions(listening, 'listening'), listening);
   assert.equal(Game.validateReading(passages), passages);
   assert.equal(Game.validateWriting(writing), writing);
-  assert.equal(listening.length, 39);
-  for (const part of [1, 2, 3]) assert.equal(listening.filter(item => item.part === part).length, 13);
+  assert.equal(listening.length, 45);
+  for (const part of [1, 2, 3]) assert.equal(listening.filter(item => item.part === part).length, 15);
   for (const question of listening.slice(0, 30).filter(item => item.part === 2)) {
     const speakers = question.script.map(line => line.speaker);
     assert.deepEqual([...new Set(speakers)], ['A', 'B']);
     assert.deepEqual([...question.translation.matchAll(/([AB])：/g)].map(match => match[1]), speakers);
     assert.doesNotMatch(question.translation, /(?:男性|女性|少年|少女|男|女)：/);
   }
-  assert.equal(passages.length, 8);
-  assert.equal(readingQuestions.length, 22);
-  assert.equal(writing.filter(item => item.type === 'email').length, 10);
-  assert.equal(writing.filter(item => item.type === 'opinion').length, 10);
+  assert.equal(passages.length, 11);
+  assert.equal(readingQuestions.length, 30);
+  assert.equal(writing.filter(item => item.type === 'email').length, 14);
+  assert.equal(writing.filter(item => item.type === 'opinion').length, 14);
   const all = [...ids, ...writingIds, ...passages.map(passage => passage.id)];
-  assert.equal(new Set(all).size, 264);
+  assert.equal(new Set(all).size, 357);
   assert.ok(all.every(id => /^[a-z0-9-]{1,64}$/.test(id)));
   for (const question of [...listening, ...readingQuestions]) {
     assert.equal(question.choices.filter(choice => choice === question.correctAnswer).length, 1);
@@ -230,7 +230,7 @@ test('Legacy version 1 and 2 data preserve progress, and version 3 validates dra
   const { Records, Collection } = gameContext({ getItem: () => JSON.stringify(old) });
   const empty = { answered: 0, correct: 0, stages: 0 };
   const migrated = {
-    ...old, version: 5, updatedAt: 0, checkpoint: null, examHistory: [], grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
+    ...old, version: 6, updatedAt: 0, checkpoint: null, examHistory: [], grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
     bossStages: 0, drafts: {}, collection: JSON.parse(JSON.stringify(Collection.fresh())),
   };
   const normalized = value => JSON.parse(Records.serialize(value));
@@ -339,7 +339,7 @@ test('Standalone files cover all listening choices and stop before switching', (
   assert.equal(audio.playRecording(listening[10], listening[10].choices, assert.fail), true);
   audio.stop();
   assert.deepEqual(events, ['./audio/l001-201.mp3?voice=male-v1', 'pause', './audio/l011.mp3?voice=male-v1', 'pause']);
-  assert.equal(new Set(index).size, 104);
+  assert.equal(new Set(index).size, 120);
   for (const question of listening) {
     const paths = question.part === 1
       ? ['012', '021', '102', '120', '201', '210'].map(order => `./audio/${question.id}-${order}.mp3`)
@@ -380,7 +380,7 @@ function worker(source, cacheStore, failInstall = false) {
           },
           match: async url => {
             if (!cache.has(url)) return undefined;
-            if (/\/data\/(listening|final|mock01)-audio\.json$/.test(url)) {
+            if (/\/data\/(listening|final|mock0[1-5])-audio\.json$/.test(url)) {
               return new Response(read(`data/${url.split('/').at(-1)}`));
             }
             if (url.includes('/audio/')) {
@@ -563,10 +563,10 @@ test('Calendar dates, mastery, writing eligibility and practice scores do not in
 
 test('Exam uses whole passages, distinct final materials and grades blanks and self-checks', () => {
   assert.equal(Game.validateQuestions(contextual, 'contextual').length, 15);
-  assert.equal(Game.validateQuestions(conversation, 'conversation').length, 30);
+  assert.equal(Game.validateQuestions(conversation, 'conversation').length, 40);
   assert.equal(Exam.validateFinal(finalExam), finalExam);
   const standard = { contextual, conversation, reading: passages, writing, listening };
-  assert.equal(new Set([...collectionQuestions.keys()]).size, 281);
+  assert.equal(new Set([...collectionQuestions.keys()]).size, 373);
   for (let i = 0; i < 10; i++) {
     const practice = Exam.create(standard, false, 0);
     const long = practice.written.filter(item => item.passage);
@@ -591,24 +591,34 @@ test('Exam uses whole passages, distinct final materials and grades blanks and s
   for (const q of final.listening) assert.ok(audio.includes(`./audio/${q.id}.mp3`));
 });
 
-test('Expanded banks and the independent mock have unique content and stable IDs', () => {
-  assert.equal(Exam.validateForm(mockExam, 'mock01'), mockExam);
-  const mock = Exam.create(mockExam, false, 0, true);
-  assert.equal(mock.written.length + mock.listening.length, 62);
-  assert.deepEqual(JSON.parse(JSON.stringify(mock.listening.map(q => q.id))), mockExam.listening.map(q => q.id));
+test('Expanded banks and independent mocks have unique content and stable IDs', () => {
   const formItems = form => [...Object.values(form).flat(), ...form.reading.flatMap(p => p.questions)];
-  const all = [...collectionQuestions.values(), ...writing, ...passages, ...formItems(finalExam), ...formItems(mockExam)];
+  const all = [...collectionQuestions.values(), ...writing, ...passages, ...formItems(finalExam), ...mockForms.flatMap(([, form]) => formItems(form))];
   assert.equal(new Set(all.map(q => q.id)).size, all.length);
   const key = q => (q.script ? q.script.map(line => line.text).join(' ') : q.prompt || q.passage || q.question)
     .normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu, '');
-  const sources = all.filter(q => !q.id.startsWith('r') && !/^(?:final|mock01)-rp\d+-\d+$/.test(q.id));
+  const sources = all.filter(q => !q.id.startsWith('r') && !/^(?:final|mock0[1-5])-rp\d+-\d+$/.test(q.id));
   assert.equal(new Set(sources.map(key)).size, sources.length);
-  for (const item of mockExam.listening.filter(q => q.part === 1)) {
-    assert.ok(read('icons/mock-scenes.svg').includes(`id="${item.scene}"`));
+  for (const [index, [name, form]] of mockForms.entries()) {
+    assert.equal(Exam.validateForm(form, name), form);
+    const exam = Exam.create(form, false, 0, index + 1);
+    assert.equal(exam.written.length + exam.listening.length, 62);
+    assert.equal(exam.deadline, 65 * 60_000);
+    assert.deepEqual(Array.from(exam.listening, q => q.id), form.listening.map(q => q.id));
+    const scenes = form.listening.filter(q => q.part === 1).map(q => q.scene);
+    assert.equal(new Set(scenes).size, 10);
+    for (const id of scenes) assert.ok(read('icons/mock-scenes.svg').includes('id="' + id + '"'));
+    assert.deepEqual(JSON.parse(read('data/' + name + '-audio.json')), form.listening.map(q => './audio/' + q.id + '.mp3'));
+    for (const q of [...exam.written, ...exam.listening]) {
+      if (q.writing) {
+        exam.answers[q.id] = q.sample;
+        exam.checks[q.id] = Object.fromEntries(q.checkpoints.map((_, i) => [i, true]));
+      } else exam.answers[q.id] = q.correctAnswer;
+    }
+    const result = Exam.grade(exam);
+    assert.deepEqual([result.reading, result.listening, result.writing], [30, 30, true]);
   }
-  const expectedAudio = mockExam.listening.map(q => `./audio/${q.id}.mp3`);
-  assert.deepEqual(JSON.parse(read('data/mock01-audio.json')), expectedAudio);
-  assert.equal(questions.filter(q => q.category === '熟語').length, 27);
+  assert.equal(questions.filter(q => q.category === '熟語').length, 40);
 });
 
 test('Version 4 recovery, backup round-trip, invalid checkpoint and storage failure', () => {
@@ -625,7 +635,7 @@ test('Version 4 recovery, backup round-trip, invalid checkpoint and storage fail
   old.xp = 240;
   store.set(key, Records.serialize(old));
   const current = Records.load(...validators).data;
-  assert.equal(current.version, 5);
+  assert.equal(current.version, 6);
   assert.equal(current.xp, 240);
   Records.recordExam(current, { reading: 28, listening: 29, writing: true, inTime: true }, 'practice', 200);
   const invalid = { ...current, checkpoint: { phase: 'written', index: 0, deadline: 200, inTime: true, heard: 0, answers: {}, checks: {} } };
@@ -664,4 +674,19 @@ test('Backup reminders, JST names and share cancellation or download fallback', 
   assert.equal(downloads, 0);
   assert.equal(await Backup.handoff(file, download, { canShare: () => false, share: assert.fail }), 'downloaded');
   assert.equal(downloads, 1);
+});
+
+
+test('Version 5 mock history migrates to form 1 and form 2 survives backup', () => {
+  const { Records } = gameContext({ getItem: () => null });
+  const current = Records.load(ids, writingIds, new Set()).data;
+  const score = { reading: 28, listening: 27, writing: true, inTime: true };
+  Records.recordExam(current, score, 'mock', 100, 1);
+  const legacy = { ...current, version: 5 };
+  delete legacy.examHistory[0].mockNumber;
+  const migrated = Records.parse(JSON.stringify(legacy), ids, writingIds);
+  assert.equal(migrated.examHistory[0].mockNumber, 1);
+  Records.recordExam(migrated, score, 'mock', 200, 2);
+  const restored = Records.readBackup(Records.exportText(migrated, 300), ids, writingIds);
+  assert.deepEqual(Array.from(restored.data.examHistory, entry => entry.mockNumber), [2, 1]);
 });

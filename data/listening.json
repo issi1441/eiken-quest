@@ -970,5 +970,149 @@
     "correctAnswer": "The paint was still wet.",
     "translation": "ヒロといとこは鳥の巣箱を作っていました。ヒロが木を切り、いとこが緑色に塗りました。木に取り付けたかったのですが、塗料がまだ乾いていませんでした。二人は翌朝まで待ちました。質問：なぜ翌朝まで待ちましたか。",
     "explanation": "the paint was still wet が待った理由。"
+  },
+  {
+    "id": "l040",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 1,
+    "script": [
+      {
+        "speaker": "A",
+        "text": "Can I leave my bag here during the class?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "Yes, put it under this chair.",
+      "The class finished yesterday.",
+      "I bought my bag at the station."
+    ],
+    "correctAnswer": "Yes, put it under this chair.",
+    "translation": "授業中、ここにかばんを置いてもいいですか。",
+    "explanation": "置いていいかを聞かれ、置き場所を示している。"
+  },
+  {
+    "id": "l041",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 1,
+    "script": [
+      {
+        "speaker": "A",
+        "text": "How many people are coming to dinner tonight?"
+      }
+    ],
+    "question": "Choose the best response.",
+    "choices": [
+      "At my grandfather's house.",
+      "We will eat rice and fish.",
+      "Six, including you."
+    ],
+    "correctAnswer": "Six, including you.",
+    "translation": "今夜は何人が夕食に来ますか。",
+    "explanation": "How many people は人数を尋ねている。"
+  },
+  {
+    "id": "l042",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 2,
+    "script": [
+      {
+        "speaker": "A",
+        "text": "The path through the woods is closed today, Mia."
+      },
+      {
+        "speaker": "B",
+        "text": "Then let's take the path along the river. It will take a little longer."
+      }
+    ],
+    "question": "Which path will they take?",
+    "choices": [
+      "The one behind the station.",
+      "The one across the field.",
+      "The one along the river.",
+      "The one through the woods."
+    ],
+    "correctAnswer": "The one along the river.",
+    "translation": "A：ミア、今日は森を通る道は通行止めだよ。B：それなら川沿いの道を行こう。少し時間はかかるけど。質問：二人はどの道を進みますか。",
+    "explanation": "変更後の道は the path along the river。"
+  },
+  {
+    "id": "l043",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 2,
+    "script": [
+      {
+        "speaker": "A",
+        "text": "Haru, how was your trip to the farm?"
+      },
+      {
+        "speaker": "B",
+        "text": "It was fun. I thought we were going to feed the chickens, but we picked strawberries instead."
+      }
+    ],
+    "question": "What did Haru do at the farm?",
+    "choices": [
+      "Fed the chickens.",
+      "Sold some fruit.",
+      "Made strawberry jam.",
+      "Picked strawberries."
+    ],
+    "correctAnswer": "Picked strawberries.",
+    "translation": "A：ハル、農場へのお出かけはどうだった？ B：楽しかったよ。鶏に餌をやると思ってたけど、代わりにイチゴを摘んだよ。質問：ハルは農場で何をしましたか。",
+    "explanation": "instead が実際に行った活動を示す。"
+  },
+  {
+    "id": "l044",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 3,
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "The music room will be used for a meeting after school. If you are in the guitar club, go to Room Twelve today. You can get your guitar from the music room before three."
+      }
+    ],
+    "question": "Where will the guitar club meet today?",
+    "choices": [
+      "In Room Twelve.",
+      "In the music room.",
+      "In the school gym.",
+      "In the library."
+    ],
+    "correctAnswer": "In Room Twelve.",
+    "translation": "音楽室は放課後、会議で使います。ギター部の人は今日は12番教室に行ってください。3時前に音楽室からギターを持ち出せます。質問：今日ギター部はどこに集まりますか。",
+    "explanation": "楽器を取りに行く場所は音楽室だが、練習場所は Room Twelve。"
+  },
+  {
+    "id": "l045",
+    "grade": "3",
+    "category": "リスニング",
+    "difficulty": "標準",
+    "part": 3,
+    "script": [
+      {
+        "speaker": "Narrator",
+        "text": "Ella is visiting her aunt on Sunday. She usually goes by bus, but her aunt lives next to a park with a bike path. Ella will ride her bike this time so they can ride together in the park."
+      }
+    ],
+    "question": "Why will Ella take her bike on Sunday?",
+    "choices": [
+      "She has lost her bus ticket.",
+      "There is no bus on Sunday.",
+      "She wants to buy a new bike.",
+      "She wants to ride with her aunt."
+    ],
+    "correctAnswer": "She wants to ride with her aunt.",
+    "translation": "エラは日曜におばを訪ねます。いつもはバスですが、おばは自転車道のある公園のそばに住んでいます。公園で一緒に自転車に乗れるよう、今回は自転車で行きます。質問：なぜ日曜に自転車で行きますか。",
+    "explanation": "so they can ride together に目的がある。"
   }
 ]

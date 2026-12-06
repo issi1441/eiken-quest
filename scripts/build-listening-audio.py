@@ -31,8 +31,8 @@ def synthesize(voice, text, textfile):
                   "-af", VOICE_FILTER, "-ar", str(RATE), "-ac", "1", "-f", "s16le", "pipe:1")
 
 
-def encode(path, clips, gap=GAP):
-    pcm = GAP + gap.join(clips) + GAP
+def encode(path, clips):
+    pcm = GAP + DIALOGUE_GAP.join(clips) + GAP
     ffmpeg("-y", "-f", "s16le", "-ar", str(RATE), "-i", "pipe:0", "-c:a", "libmp3lame",
            "-af", "loudnorm=I=-20:TP=-3.5:LRA=7", "-ar", str(RATE),
            "-b:a", "96k", str(path), audio=pcm)
@@ -67,7 +67,7 @@ def main(final=False, only_missing=False, mock=None):
                 path = OUTPUT / f"{item['id']}.mp3"
                 options = [synthesize(DEFAULT_VOICE, f"{number}. {choice}", textfile)
                            for number, choice in zip(("One", "Two", "Three"), item["choices"])]
-                encode(path, lines + options, gap=DIALOGUE_GAP if len(lines) > 1 else GAP)
+                encode(path, lines + options)
             elif item["part"] == 1:
                 numbered_choices = [
                     [
@@ -81,8 +81,7 @@ def main(final=False, only_missing=False, mock=None):
                     encode(path, lines + [numbered_choices[index][slot] for index, slot in enumerate(order)])
             else:
                 path = OUTPUT / f"{item['id']}.mp3"
-                encode(path, [*lines, synthesize(DEFAULT_VOICE, item["question"], textfile)],
-                       gap=DIALOGUE_GAP if item["part"] == 2 else GAP)
+                encode(path, [*lines, synthesize(DEFAULT_VOICE, item["question"], textfile)])
     index = "final-audio" if final else f"{mock}-audio" if mock else "listening-audio"
     (data / f"{index}.json").write_text(json.dumps(file_paths, indent=2) + "\n")
 
@@ -91,7 +90,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--final", action="store_true")
-    group.add_argument("--mock", choices=["mock01"])
+    group.add_argument("--mock", choices=[f"mock{i:02d}" for i in range(1, 6)])
     parser.add_argument("--only-missing", action="store_true")
     args = parser.parse_args()
     main(args.final, args.only_missing, args.mock)

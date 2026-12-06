@@ -933,5 +933,311 @@
     "translation": "昨日、図書館にいたんですよね。",
     "explanation": "肯定文の were に付ける確認の疑問には否定形 weren't を使う。",
     "grammar": "付加疑問"
+  },
+  {
+    "id": "g056",
+    "question": "Aya and I (　) friends since we were six.",
+    "choices": [
+      "are",
+      "had",
+      "will be",
+      "have been"
+    ],
+    "correctAnswer": "have been",
+    "explanation": "since とともに、過去から今も続く関係を have been で表す。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "現在完了・継続",
+    "translation": "アヤと私は6歳のときから友達です。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g057",
+    "question": "(　) you ever seen snow in April?",
+    "choices": [
+      "Will",
+      "Have",
+      "Do",
+      "Are"
+    ],
+    "correctAnswer": "Have",
+    "explanation": "経験を尋ねる場合は Have + 主語 + ever + 過去分詞。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "現在完了・経験",
+    "translation": "4月に雪を見たことがありますか。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g058",
+    "question": "I can't lend you the book now. I haven't finished it (　).",
+    "choices": [
+      "yet",
+      "already",
+      "ago",
+      "tomorrow"
+    ],
+    "correctAnswer": "yet",
+    "explanation": "否定文の文末の yet で「まだ〜していない」。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "現在完了・完了",
+    "translation": "今その本は貸せません。私はまだ読み終えていません。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g059",
+    "question": "My new bag is much (　) than the old one.",
+    "choices": [
+      "lightest",
+      "lightly",
+      "lighter",
+      "light"
+    ],
+    "correctAnswer": "lighter",
+    "explanation": "than に対応する比較級 lighter を使う。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "比較級",
+    "translation": "新しいかばんは古いものよりずっと軽いです。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g060",
+    "question": "This is one of the (　) buildings in our town.",
+    "choices": [
+      "old",
+      "oldest than",
+      "oldest",
+      "older"
+    ],
+    "correctAnswer": "oldest",
+    "explanation": "one of the の後は最上級と複数名詞が続く。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "最上級",
+    "translation": "これは町で最も古い建物の一つです。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g061",
+    "question": "These chairs (　) made in a small factory ten years ago.",
+    "choices": [
+      "were",
+      "are",
+      "have",
+      "do"
+    ],
+    "correctAnswer": "were",
+    "explanation": "ten years ago は過去。chairs は複数なので were + 過去分詞。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "受け身",
+    "translation": "これらのいすは10年前に小さな工場で作られました。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g062",
+    "question": "Leo stopped at the bakery (　) some bread for lunch.",
+    "choices": [
+      "to buying",
+      "to buy",
+      "bought",
+      "buys"
+    ],
+    "correctAnswer": "to buy",
+    "explanation": "to buy が立ち寄った目的を表す。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "不定詞・目的",
+    "translation": "レオは昼食用のパンを買うためパン屋に立ち寄りました。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g063",
+    "question": "My brother is good at (　) paper airplanes.",
+    "choices": [
+      "make",
+      "made",
+      "to make",
+      "making"
+    ],
+    "correctAnswer": "making",
+    "explanation": "前置詞 at の後に動詞を置くなら動名詞にする。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "動名詞",
+    "translation": "兄は紙飛行機を作るのが得意です。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g064",
+    "question": "The picture (　) hangs over my desk is a gift from my aunt.",
+    "choices": [
+      "where",
+      "what",
+      "that",
+      "who"
+    ],
+    "correctAnswer": "that",
+    "explanation": "that が物を表す the picture を説明し、hangs の主語になる。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "関係代名詞・主格",
+    "translation": "机の上方に掛かっている絵はおばからの贈り物です。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g065",
+    "question": "Could you tell me when (　) on Saturdays?",
+    "choices": [
+      "the first bus leaves",
+      "does the first bus leave",
+      "leaves the first bus",
+      "the first bus leaving"
+    ],
+    "correctAnswer": "the first bus leaves",
+    "explanation": "間接疑問は when の後が主語 + 動詞の語順。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "間接疑問",
+    "translation": "土曜日は始発のバスがいつ出るか教えてくれますか。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g066",
+    "question": "If the shop (　) closed when we get there, we'll come back tomorrow.",
+    "choices": [
+      "is",
+      "be",
+      "will be",
+      "being"
+    ],
+    "correctAnswer": "is",
+    "explanation": "未来の条件でも if の節では通常、現在形を使う。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "条件の接続詞",
+    "translation": "着いたとき店が閉まっていれば、明日また来ます。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g067",
+    "question": "When the phone rang, I (　) the dishes, so my brother answered it.",
+    "choices": [
+      "am washing",
+      "will wash",
+      "have washed",
+      "was washing"
+    ],
+    "correctAnswer": "was washing",
+    "explanation": "過去のある時点に進行中だった動作は was washing。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "過去進行形",
+    "translation": "電話が鳴ったとき私は皿を洗っていたので、兄が電話に出ました。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g068",
+    "question": "There isn't (　) space left in the suitcase.",
+    "choices": [
+      "several",
+      "much",
+      "many",
+      "a few"
+    ],
+    "correctAnswer": "much",
+    "explanation": "ここでの space は数えられないので much を使う。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "数量",
+    "translation": "スーツケースにはあまり空きがありません。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g069",
+    "question": "Mr. Hill helped my brother and (　) after class.",
+    "choices": [
+      "me",
+      "I",
+      "my",
+      "mine"
+    ],
+    "correctAnswer": "me",
+    "explanation": "helped の目的語の一部なので目的格 me。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "代名詞・目的格",
+    "translation": "ヒル先生は授業後に兄と私を手伝ってくれました。",
+    "difficulty": "基礎"
+  },
+  {
+    "id": "g070",
+    "question": "Did you draw that picture by (　), Hana?",
+    "choices": [
+      "himself",
+      "ourselves",
+      "yourself",
+      "itself"
+    ],
+    "correctAnswer": "yourself",
+    "explanation": "主語が you で、話しかけている相手は一人なので yourself。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "再帰代名詞",
+    "translation": "ハナ、その絵は一人で描いたの？",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g071",
+    "question": "The orange flowers smell (　).",
+    "choices": [
+      "sweets",
+      "sweetness",
+      "sweet",
+      "sweetly"
+    ],
+    "correctAnswer": "sweet",
+    "explanation": "ここで smell は主語の性質を伝えるため、補語に形容詞 sweet を置く。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "文型・形容詞",
+    "translation": "オレンジ色の花は甘い香りがします。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g072",
+    "question": "Please ask your sister (　) me after dinner.",
+    "choices": [
+      "to call",
+      "call",
+      "calling",
+      "called"
+    ],
+    "correctAnswer": "to call",
+    "explanation": "ask + 人 + to + 動詞で、その人に行動を頼む。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "依頼・ask",
+    "translation": "夕食のあとに私に電話するようお姉さんに頼んでください。",
+    "difficulty": "標準"
+  },
+  {
+    "id": "g073",
+    "question": "The library opens (　) nine on weekdays.",
+    "choices": [
+      "by the",
+      "at",
+      "in",
+      "on"
+    ],
+    "correctAnswer": "at",
+    "explanation": "時計の時刻を表す nine の前は at。",
+    "grade": "3",
+    "category": "文法",
+    "grammar": "前置詞・時間",
+    "translation": "図書館は平日の9時に開館します。",
+    "difficulty": "基礎"
   }
 ]

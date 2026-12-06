@@ -478,5 +478,165 @@
     "correctAnswer": "Once a week.",
     "translation": "A: 水槽はどのくらいの頻度で掃除するの？ B: 週に1回。たいてい日曜の朝にするよ。",
     "explanation": "How often は頻度を尋ねる。日曜の朝にする習慣なので「週に1回」。"
+  },
+  {
+    "id": "c031",
+    "question": "A: What size are these shoes?\nB: (　) I'll look for a larger pair if they're too small.",
+    "choices": [
+      "I bought them yesterday.",
+      "They're at the door.",
+      "They're size six.",
+      "They cost twenty dollars."
+    ],
+    "correctAnswer": "They're size six.",
+    "explanation": "What size にはサイズで答える。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：この靴は何サイズですか。B：サイズ6です。小さすぎたらもっと大きいものを探します。"
+  },
+  {
+    "id": "c032",
+    "question": "A: Can we take pictures inside the house?\nB: (　) You can take them in the garden, though.",
+    "choices": [
+      "Yes, but only upstairs.",
+      "I brought two cameras.",
+      "The house is very old.",
+      "No, only outside."
+    ],
+    "correctAnswer": "No, only outside.",
+    "explanation": "庭では撮影できるという例外の前なので、屋内の撮影は不可。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：家の中で写真を撮れますか。B：いいえ、屋外だけです。ただし庭では撮れます。"
+  },
+  {
+    "id": "c033",
+    "question": "A: How did you hear about the drawing class?\nB: (　) Our teacher put it next to the classroom door.",
+    "choices": [
+      "I saw a notice.",
+      "I drew a picture.",
+      "I found the room.",
+      "I used a new pencil."
+    ],
+    "correctAnswer": "I saw a notice.",
+    "explanation": "put it の it は教室について知らせる notice を指す。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：どうやってお絵描き教室を知ったの？ B：お知らせを見たんだ。先生が教室のドアの横に貼っていたよ。"
+  },
+  {
+    "id": "c034",
+    "question": "A: I'm sorry I'm late. My train stopped for twenty minutes.\nB: (　) We haven't started the game yet.",
+    "choices": [
+      "It takes twenty minutes.",
+      "I didn't catch the train.",
+      "Please stop the game.",
+      "Don't worry about it."
+    ],
+    "correctAnswer": "Don't worry about it.",
+    "explanation": "遅刻の謝罪に対し、まだ始まっていないので安心させている。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：遅れてごめん。電車が20分止まったんだ。B：気にしないで。まだ試合は始まっていないよ。"
+  },
+  {
+    "id": "c035",
+    "question": "A: What do I need to bring to the beach cleanup?\nB: (　) We'll give you bags when you arrive.",
+    "choices": [
+      "I'll come with my brother.",
+      "Gloves and a hat.",
+      "Next to the beach gate.",
+      "About an hour."
+    ],
+    "correctAnswer": "Gloves and a hat.",
+    "explanation": "What do I need to bring は持ち物を尋ねている。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：浜辺の清掃には何を持っていけばいいですか。B：手袋と帽子です。着いたら袋は渡します。"
+  },
+  {
+    "id": "c036",
+    "question": "A: Which book are you taking home?\nB: (　) The other one looks too difficult for me.",
+    "choices": [
+      "The shorter one.",
+      "I take the bus home.",
+      "It's next to my bag.",
+      "I can read tonight."
+    ],
+    "correctAnswer": "The shorter one.",
+    "explanation": "Which book への答えとして一冊を選んでいる。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：どちらの本を持って帰るの？ B：短い方。もう一冊は僕には難しそう。"
+  },
+  {
+    "id": "c037",
+    "question": "A: I can't find my glasses. Have you seen them?\nB: (　) You left them there while you were reading.",
+    "choices": [
+      "They look new.",
+      "The light is too bright.",
+      "They're beside the lamp.",
+      "I don't wear glasses."
+    ],
+    "correctAnswer": "They're beside the lamp.",
+    "explanation": "there が指す場所を前の返事で示す。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：眼鏡が見つからない。見なかった？ B：ランプの横にあるよ。読書中にそこに置いていたよ。"
+  },
+  {
+    "id": "c038",
+    "question": "A: Let's go out for lunch.\nB: (　) I'll be hungry after I finish this work.",
+    "choices": [
+      "I don't like working here.",
+      "Yes, it's a nice restaurant.",
+      "How about going at one?",
+      "I ate a big dinner."
+    ],
+    "correctAnswer": "How about going at one?",
+    "explanation": "外食の提案に応じて時間を提案している。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：ランチに出かけよう。B：1時に行くのはどう？ この仕事が終わったらお腹がすくよ。"
+  },
+  {
+    "id": "c039",
+    "question": "A: What should I do with these old newspapers?\nB: (　) They can be recycled there.",
+    "choices": [
+      "Put them in the paper bin.",
+      "I read a newspaper every day.",
+      "Leave a message for me.",
+      "I bought them at the shop."
+    ],
+    "correctAnswer": "Put them in the paper bin.",
+    "explanation": "リサイクルできる場所を案内している。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：この古い新聞をどうしたらいいですか。B：紙の回収箱に入れてください。そこでリサイクルに出せます。"
+  },
+  {
+    "id": "c040",
+    "question": "A: What did Jill say about our plan?\nB: (　) She wants to come with us.",
+    "choices": [
+      "She came home yesterday.",
+      "She liked the idea.",
+      "She's still studying English.",
+      "She lost her phone."
+    ],
+    "correctAnswer": "She liked the idea.",
+    "explanation": "参加したいという後半に合う返事。",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "translation": "A：ジルは私たちの計画について何と言った？ B：その案が気に入ったよ。私たちと一緒に来たいそうだ。"
   }
 ]

@@ -3,7 +3,7 @@
 const Records = (() => {
   const KEY = 'eiken-quest:progress';
   const PREVIOUS_KEY = KEY + ':previous';
-  const VERSION = 5;
+  const VERSION = 6;
   const HISTORY_LIMIT = 100;
   const LIMIT = 1_000_000_000;
   const FILE_LIMIT = 2_000_000;
@@ -41,7 +41,7 @@ const Records = (() => {
       throw new Error('学習記録のファイルが大きすぎます。');
     }
     const data = JSON.parse(text);
-    if (!data || ![1, 2, 3, 4, VERSION].includes(data.version) ||
+    if (!data || ![1, 2, 3, 4, 5, VERSION].includes(data.version) ||
       !counter(data.xp) || !counter(data.stages) || !counter(data.bestCombo, Game.STAGE_SIZE) ||
       !counter(data.answered) || !counter(data.correct, data.answered) ||
       data.bestCombo > data.correct ||
@@ -70,16 +70,18 @@ const Records = (() => {
       result.drafts = parseDrafts(data.drafts, writingIds);
     }
     if (data.version >= 4) result.collection = Collection.validate(data.collection, validIds, writingIds, passageIds);
-    if (data.version === VERSION) {
+    if (data.version >= 5) {
       if (!counter(data.updatedAt, 8_640_000_000_000_000) || !Array.isArray(data.examHistory) ||
           data.examHistory.length > HISTORY_LIMIT || !data.examHistory.every(entry => entry &&
             ['practice', 'mock', 'final'].includes(entry.kind) && counter(entry.at, 8_640_000_000_000_000) &&
             counter(entry.reading, 30) && counter(entry.listening, 30) &&
-            typeof entry.writing === 'boolean' && typeof entry.inTime === 'boolean')) {
+            typeof entry.writing === 'boolean' && typeof entry.inTime === 'boolean' &&
+            (data.version === 5 || (entry.kind === 'mock' ? counter(entry.mockNumber, 5) && entry.mockNumber > 0 : !Object.hasOwn(entry, 'mockNumber'))))) {
         throw new Error('試験記録の形式が不正です。');
       }
       result.updatedAt = data.updatedAt;
-      result.examHistory = data.examHistory;
+      result.examHistory = data.examHistory.map(entry => data.version === 5 && entry.kind === 'mock'
+        ? { ...entry, mockNumber: 1 } : entry);
       result.checkpoint = parseCheckpoint(data.checkpoint, result.collection);
     }
     const vocabulary = fieldStats(result, 'vocabulary');
@@ -129,9 +131,10 @@ const Records = (() => {
     return value;
   }
 
-  function recordExam(data, result, kind, now = Date.now()) {
+  function recordExam(data, result, kind, now = Date.now(), mockNumber = 1) {
     data.examHistory.unshift({ kind, at: now, reading: result.reading,
-      listening: result.listening, writing: result.writing, inTime: result.inTime });
+      listening: result.listening, writing: result.writing, inTime: result.inTime,
+      ...(kind === 'mock' ? { mockNumber } : {}) });
     data.examHistory.length = Math.min(data.examHistory.length, HISTORY_LIMIT);
   }
 

@@ -36,7 +36,9 @@ const Exam = (() => {
 
   const validateFinal = data => validateForm(data, 'final');
 
-  function create(data, final = false, now = Date.now(), mock = false) {
+  const mockTitle = number => '模擬試験 第' + number + '回';
+
+  function create(data, final = false, now = Date.now(), mock = 0) {
     const fixed = final || mock;
     const pick = (list, n) => fixed ? list.slice(0, n) : Game.shuffle(list, Math.random).slice(0, n);
     const reading = fixed ? data.reading : selectPassages(data.reading);
@@ -83,7 +85,7 @@ const Exam = (() => {
       onCheckpoint({ phase, index, answers, checks, deadline, inTime, heard });
     }
 
-    function start(data, final, previous, mock = false) {
+    function start(data, final, previous, mock = 0) {
       session = create(data, final, Date.now(), mock);
       heard = 0;
       played = false;
@@ -91,7 +93,7 @@ const Exam = (() => {
         Object.assign(session, previous);
         heard = previous.heard;
       }
-      el('exam-title').textContent = final ? '隠し試練' : mock ? '模擬試験 第1回' : '本番形式練習テスト';
+      el('exam-title').textContent = final ? '隠し試練' : mock ? mockTitle(mock) : '本番形式練習テスト';
       el('exam-title').focus();
       clearInterval(ticker);
       ticker = setInterval(tick, 250);
@@ -324,5 +326,5 @@ const Exam = (() => {
     } };
   }
 
-  return Object.freeze({ create, grade, mount, validateFinal, validateForm });
+  return Object.freeze({ create, grade, mount, validateFinal, validateForm, mockTitle });
 })();

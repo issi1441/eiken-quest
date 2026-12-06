@@ -2278,5 +2278,955 @@
     "example": "At first, I did not know anyone in the class.",
     "exampleTranslation": "最初はクラスに知っている人が一人もいませんでした。",
     "audioText": "at first"
+  },
+  {
+    "id": "v131",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "avoid",
+    "choices": [
+      "許す",
+      "集める",
+      "見送る",
+      "避ける"
+    ],
+    "correctAnswer": "避ける",
+    "translation": "避ける",
+    "explanation": "avoid の後に動作を置くときは動名詞にする。",
+    "example": "Try to avoid walking on the wet floor.",
+    "exampleTranslation": "ぬれた床の上を歩かないようにしてください。",
+    "audioText": "avoid"
+  },
+  {
+    "id": "v132",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "compare",
+    "choices": [
+      "比べる",
+      "交換する",
+      "運ぶ",
+      "記録する"
+    ],
+    "correctAnswer": "比べる",
+    "translation": "比べる",
+    "explanation": "compare A with B で A と B を比べる。",
+    "example": "We compared two maps before choosing a route.",
+    "exampleTranslation": "道を決める前に二つの地図を比べました。",
+    "audioText": "compare"
+  },
+  {
+    "id": "v133",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "discuss",
+    "choices": [
+      "書き写す",
+      "放送する",
+      "約束する",
+      "話し合う"
+    ],
+    "correctAnswer": "話し合う",
+    "translation": "話し合う",
+    "explanation": "discuss の直後に話し合う内容を置ける。",
+    "example": "The class discussed ways to use less paper.",
+    "exampleTranslation": "クラスで紙の使用を減らす方法を話し合いました。",
+    "audioText": "discuss"
+  },
+  {
+    "id": "v134",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "enter",
+    "choices": [
+      "追いつく",
+      "入る",
+      "閉める",
+      "立ち止まる"
+    ],
+    "correctAnswer": "入る",
+    "translation": "入る",
+    "explanation": "enter の直後に入る場所を置ける。",
+    "example": "Take off your shoes before you enter the room.",
+    "exampleTranslation": "部屋に入る前に靴を脱いでください。",
+    "audioText": "enter"
+  },
+  {
+    "id": "v135",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "fill",
+    "choices": [
+      "いっぱいにする",
+      "乾かす",
+      "分ける",
+      "包む"
+    ],
+    "correctAnswer": "いっぱいにする",
+    "translation": "いっぱいにする",
+    "explanation": "fill A with B で A を B で満たす。",
+    "example": "Fill this bottle with cold water.",
+    "exampleTranslation": "このボトルを冷たい水でいっぱいにしてください。",
+    "audioText": "fill"
+  },
+  {
+    "id": "v136",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "guess",
+    "choices": [
+      "数える",
+      "選び直す",
+      "推測する",
+      "確かめる"
+    ],
+    "correctAnswer": "推測する",
+    "translation": "推測する",
+    "explanation": "分からない答えを考えて当てること。",
+    "example": "Can you guess what's in this box?",
+    "exampleTranslation": "この箱の中身を当てられますか。",
+    "audioText": "guess"
+  },
+  {
+    "id": "v137",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "hide",
+    "choices": [
+      "並べる",
+      "落とす",
+      "隠す",
+      "なくす"
+    ],
+    "correctAnswer": "隠す",
+    "translation": "隠す",
+    "explanation": "過去形は hid。",
+    "example": "We hid the present under a blanket.",
+    "exampleTranslation": "私たちはプレゼントを毛布の下に隠しました。",
+    "audioText": "hide"
+  },
+  {
+    "id": "v138",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "miss",
+    "choices": [
+      "乗り遅れる",
+      "乗り換える",
+      "出迎える",
+      "見送る"
+    ],
+    "correctAnswer": "乗り遅れる",
+    "translation": "乗り遅れる",
+    "explanation": "miss a bus は「バスに乗り遅れる」。",
+    "example": "We missed the last bus and walked home.",
+    "exampleTranslation": "私たちは最終バスに乗り遅れて歩いて帰りました。",
+    "audioText": "miss"
+  },
+  {
+    "id": "v139",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "own",
+    "choices": [
+      "注文している",
+      "所有している",
+      "借りている",
+      "調べている"
+    ],
+    "correctAnswer": "所有している",
+    "translation": "所有している",
+    "explanation": "動詞の own は持ち主であることを表す。",
+    "example": "My uncle owns a small boat.",
+    "exampleTranslation": "おじは小さな船を持っています。",
+    "audioText": "own"
+  },
+  {
+    "id": "v140",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "reach",
+    "choices": [
+      "引き返す",
+      "追い越す",
+      "見つめる",
+      "到着する"
+    ],
+    "correctAnswer": "到着する",
+    "translation": "到着する",
+    "explanation": "reach の直後に着く場所が来る。",
+    "example": "We reached the top of the hill before noon.",
+    "exampleTranslation": "私たちは正午前に丘の頂上に着きました。",
+    "audioText": "reach"
+  },
+  {
+    "id": "v141",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "発展",
+    "question": "refuse",
+    "choices": [
+      "申し込む",
+      "確かめる",
+      "断る",
+      "引き受ける"
+    ],
+    "correctAnswer": "断る",
+    "translation": "断る",
+    "explanation": "refuse to は「〜することを拒む」。",
+    "example": "The dog refused to go outside in the rain.",
+    "exampleTranslation": "犬は雨の中へ出るのを嫌がりました。",
+    "audioText": "refuse"
+  },
+  {
+    "id": "v142",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "発展",
+    "question": "remind",
+    "choices": [
+      "許可する",
+      "推薦する",
+      "励ます",
+      "思い出させる"
+    ],
+    "correctAnswer": "思い出させる",
+    "translation": "思い出させる",
+    "explanation": "remind A to do で A にやることを思い出させる。",
+    "example": "Please remind me to bring my notebook tomorrow.",
+    "exampleTranslation": "明日ノートを持っていくことを私に思い出させてください。",
+    "audioText": "remind"
+  },
+  {
+    "id": "v143",
+    "grade": "3",
+    "category": "動詞",
+    "difficulty": "標準",
+    "question": "solve",
+    "choices": [
+      "解く",
+      "作り直す",
+      "取り替える",
+      "説明する"
+    ],
+    "correctAnswer": "解く",
+    "translation": "解く",
+    "explanation": "solve a problem は「問題を解く」。",
+    "example": "We worked together to solve the puzzle.",
+    "exampleTranslation": "私たちは協力してそのパズルを解きました。",
+    "audioText": "solve"
+  },
+  {
+    "id": "v144",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "発展",
+    "question": "available",
+    "choices": [
+      "修理が必要な",
+      "値下げされた",
+      "取り消された",
+      "利用できる"
+    ],
+    "correctAnswer": "利用できる",
+    "translation": "利用できる",
+    "explanation": "空いていて使える席などにも使う。",
+    "example": "Two seats are still available near the door.",
+    "exampleTranslation": "ドアの近くにまだ空席が二つあります。",
+    "audioText": "available"
+  },
+  {
+    "id": "v145",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "bright",
+    "choices": [
+      "冷たい",
+      "明るい",
+      "静かな",
+      "狭い"
+    ],
+    "correctAnswer": "明るい",
+    "translation": "明るい",
+    "explanation": "光が入り、よく見えるときに使う。",
+    "example": "The room is bright in the morning.",
+    "exampleTranslation": "その部屋は朝は明るいです。",
+    "audioText": "bright"
+  },
+  {
+    "id": "v146",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "common",
+    "choices": [
+      "よくある",
+      "特別な",
+      "複雑な",
+      "人気のある"
+    ],
+    "correctAnswer": "よくある",
+    "translation": "よくある",
+    "explanation": "珍しくなくよく見られることを表す。",
+    "example": "This mistake is common among beginners.",
+    "exampleTranslation": "この間違いは初心者によくあります。",
+    "audioText": "common"
+  },
+  {
+    "id": "v147",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "empty",
+    "choices": [
+      "濡れた",
+      "狭い",
+      "空の",
+      "丸い"
+    ],
+    "correctAnswer": "空の",
+    "translation": "空の",
+    "explanation": "中に物や人が入っていない状態。",
+    "example": "The cup was empty after lunch.",
+    "exampleTranslation": "昼食のあと、そのカップは空でした。",
+    "audioText": "empty"
+  },
+  {
+    "id": "v148",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "fresh",
+    "choices": [
+      "熟しすぎた",
+      "冷凍の",
+      "新鮮な",
+      "乾いた"
+    ],
+    "correctAnswer": "新鮮な",
+    "translation": "新鮮な",
+    "explanation": "食材が取れたばかり、作ったばかりのときに使う。",
+    "example": "We bought fresh bread at the market.",
+    "exampleTranslation": "市場で焼きたてのパンを買いました。",
+    "audioText": "fresh"
+  },
+  {
+    "id": "v149",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "local",
+    "choices": [
+      "地元の",
+      "外国の",
+      "全国の",
+      "有名な"
+    ],
+    "correctAnswer": "地元の",
+    "translation": "地元の",
+    "explanation": "ある地域やその近くに関係する。",
+    "example": "A local newspaper wrote about our project.",
+    "exampleTranslation": "地元の新聞が私たちの活動について書きました。",
+    "audioText": "local"
+  },
+  {
+    "id": "v150",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "patient",
+    "choices": [
+      "心配な",
+      "辛抱強い",
+      "注意深い",
+      "物静かな"
+    ],
+    "correctAnswer": "辛抱強い",
+    "translation": "辛抱強い",
+    "explanation": "待つときや教えるときに、いらだたないこと。",
+    "example": "The coach was patient with the new players.",
+    "exampleTranslation": "コーチは新しく入った選手たちに辛抱強く接しました。",
+    "audioText": "patient"
+  },
+  {
+    "id": "v151",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "thick",
+    "choices": [
+      "重い",
+      "曲がった",
+      "柔らかい",
+      "厚い"
+    ],
+    "correctAnswer": "厚い",
+    "translation": "厚い",
+    "explanation": "本・紙などの厚みを表す。",
+    "example": "He picked up a thick book about space.",
+    "exampleTranslation": "彼は宇宙についての分厚い本を手に取りました。",
+    "audioText": "thick"
+  },
+  {
+    "id": "v152",
+    "grade": "3",
+    "category": "形容詞",
+    "difficulty": "標準",
+    "question": "wide",
+    "choices": [
+      "高さがある",
+      "長い",
+      "幅が広い",
+      "深い"
+    ],
+    "correctAnswer": "幅が広い",
+    "translation": "幅が広い",
+    "explanation": "左右方向の幅の広さを表す。",
+    "example": "The path is wide enough for two people to walk side by side.",
+    "exampleTranslation": "その道は二人が並んで歩けるほど広いです。",
+    "audioText": "wide"
+  },
+  {
+    "id": "v153",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "appointment",
+    "choices": [
+      "見学会",
+      "受付",
+      "待合室",
+      "予約した面会"
+    ],
+    "correctAnswer": "予約した面会",
+    "translation": "予約した面会",
+    "explanation": "前もって決めた面会の日時。",
+    "example": "I have an appointment with the dentist at four.",
+    "exampleTranslation": "4時に歯医者の予約があります。",
+    "audioText": "appointment"
+  },
+  {
+    "id": "v154",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "bridge",
+    "choices": [
+      "橋",
+      "線路",
+      "歩道",
+      "交差点"
+    ],
+    "correctAnswer": "橋",
+    "translation": "橋",
+    "explanation": "川などをまたぐ構造物。",
+    "example": "A small bridge crosses the river near our house.",
+    "exampleTranslation": "家の近くで小さな橋が川に架かっています。",
+    "audioText": "bridge"
+  },
+  {
+    "id": "v155",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "choice",
+    "choices": [
+      "習慣",
+      "約束",
+      "印象",
+      "選択"
+    ],
+    "correctAnswer": "選択",
+    "translation": "選択",
+    "explanation": "make a choice で「選択する」。",
+    "example": "We had a choice between soup and salad.",
+    "exampleTranslation": "スープかサラダを選べました。",
+    "audioText": "choice"
+  },
+  {
+    "id": "v156",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "custom",
+    "choices": [
+      "例外",
+      "慣習",
+      "作品",
+      "伝言"
+    ],
+    "correctAnswer": "慣習",
+    "translation": "慣習",
+    "explanation": "ある地域などで続いているやり方。",
+    "example": "It's a local custom to hang paper stars in winter.",
+    "exampleTranslation": "冬に紙の星をつるすのは地元の慣習です。",
+    "audioText": "custom"
+  },
+  {
+    "id": "v157",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "direction",
+    "choices": [
+      "方角",
+      "深さ",
+      "距離",
+      "高さ"
+    ],
+    "correctAnswer": "方角",
+    "translation": "方角",
+    "explanation": "ここでは進む向き。",
+    "example": "The bus was going in the opposite direction.",
+    "exampleTranslation": "そのバスは反対方向へ向かっていました。",
+    "audioText": "direction"
+  },
+  {
+    "id": "v158",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "factory",
+    "choices": [
+      "港",
+      "倉庫",
+      "工場",
+      "発電所"
+    ],
+    "correctAnswer": "工場",
+    "translation": "工場",
+    "explanation": "製品を作る場所。",
+    "example": "This factory makes shoes for runners.",
+    "exampleTranslation": "この工場はランナー向けの靴を作っています。",
+    "audioText": "factory"
+  },
+  {
+    "id": "v159",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "journey",
+    "choices": [
+      "荷物",
+      "乗り場",
+      "旅",
+      "滞在"
+    ],
+    "correctAnswer": "旅",
+    "translation": "旅",
+    "explanation": "ある場所から別の場所へ移動する旅。",
+    "example": "The journey across the island took three hours.",
+    "exampleTranslation": "島を横断する旅は3時間かかりました。",
+    "audioText": "journey"
+  },
+  {
+    "id": "v160",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "mistake",
+    "choices": [
+      "間違い",
+      "成功",
+      "思い出",
+      "計画"
+    ],
+    "correctAnswer": "間違い",
+    "translation": "間違い",
+    "explanation": "make a mistake で「間違える」。",
+    "example": "I made a mistake in the last question.",
+    "exampleTranslation": "私は最後の問題で間違えました。",
+    "audioText": "mistake"
+  },
+  {
+    "id": "v161",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "price",
+    "choices": [
+      "支払日",
+      "値段",
+      "賞品",
+      "利益"
+    ],
+    "correctAnswer": "値段",
+    "translation": "値段",
+    "explanation": "price は値段、prize は賞品。",
+    "example": "The price of the bag went down this week.",
+    "exampleTranslation": "今週そのかばんの値段が下がりました。",
+    "audioText": "price"
+  },
+  {
+    "id": "v162",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "purpose",
+    "choices": [
+      "方法",
+      "結果",
+      "道具",
+      "目的"
+    ],
+    "correctAnswer": "目的",
+    "translation": "目的",
+    "explanation": "行動が何のためかを表す。",
+    "example": "The purpose of the visit was to learn about farm work.",
+    "exampleTranslation": "訪問の目的は農作業について学ぶことでした。",
+    "audioText": "purpose"
+  },
+  {
+    "id": "v163",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "発展",
+    "question": "surface",
+    "choices": [
+      "奥行き",
+      "底",
+      "表面",
+      "中心"
+    ],
+    "correctAnswer": "表面",
+    "translation": "表面",
+    "explanation": "物の一番外側や上面を表す。",
+    "example": "There was thin ice on the surface of the pond.",
+    "exampleTranslation": "池の表面には薄い氷が張っていました。",
+    "audioText": "surface"
+  },
+  {
+    "id": "v164",
+    "grade": "3",
+    "category": "名詞",
+    "difficulty": "標準",
+    "question": "temperature",
+    "choices": [
+      "明るさ",
+      "天候",
+      "湿度",
+      "温度"
+    ],
+    "correctAnswer": "温度",
+    "translation": "温度",
+    "explanation": "暑さ・冷たさの度合い。",
+    "example": "The temperature dropped quickly after sunset.",
+    "exampleTranslation": "日が沈むと気温が急に下がりました。",
+    "audioText": "temperature"
+  },
+  {
+    "id": "v165",
+    "grade": "3",
+    "category": "副詞",
+    "difficulty": "標準",
+    "question": "upstairs",
+    "choices": [
+      "上の階へ",
+      "通りの向こうへ",
+      "裏口へ",
+      "地下へ"
+    ],
+    "correctAnswer": "上の階へ",
+    "translation": "上の階へ",
+    "explanation": "go upstairs は「上の階に行く」。",
+    "example": "I went upstairs to get my jacket.",
+    "exampleTranslation": "上の階に上着を取りに行きました。",
+    "audioText": "upstairs"
+  },
+  {
+    "id": "v166",
+    "grade": "3",
+    "category": "副詞",
+    "difficulty": "標準",
+    "question": "recently",
+    "choices": [
+      "すぐに",
+      "再び",
+      "同時に",
+      "最近"
+    ],
+    "correctAnswer": "最近",
+    "translation": "最近",
+    "explanation": "今に近い過去を表す。",
+    "example": "A new bookshop opened near our station recently.",
+    "exampleTranslation": "最近、駅の近くに新しい書店が開店しました。",
+    "audioText": "recently"
+  },
+  {
+    "id": "v167",
+    "grade": "3",
+    "category": "副詞",
+    "difficulty": "標準",
+    "question": "instead",
+    "choices": [
+      "ようやく",
+      "代わりに",
+      "おそらく",
+      "偶然に"
+    ],
+    "correctAnswer": "代わりに",
+    "translation": "代わりに",
+    "explanation": "別の行動に切り替えるときに使う。",
+    "example": "It was raining, so we played cards instead.",
+    "exampleTranslation": "雨だったので、代わりにトランプをしました。",
+    "audioText": "instead"
+  },
+  {
+    "id": "v168",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "before long",
+    "choices": [
+      "まもなく",
+      "以前から",
+      "長い間",
+      "今回だけ"
+    ],
+    "correctAnswer": "まもなく",
+    "translation": "まもなく",
+    "explanation": "長い時間がたたないうちに起きることを表す。",
+    "example": "Before long, everyone in the room was singing.",
+    "exampleTranslation": "まもなく部屋にいた全員が歌い出しました。",
+    "audioText": "before long"
+  },
+  {
+    "id": "v169",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "by mistake",
+    "choices": [
+      "偶然出会って",
+      "繰り返し",
+      "誤って",
+      "わざと"
+    ],
+    "correctAnswer": "誤って",
+    "translation": "誤って",
+    "explanation": "意図していなかった間違いを表す。",
+    "example": "I put my sister's notebook in my bag by mistake.",
+    "exampleTranslation": "間違って妹のノートを自分のかばんに入れました。",
+    "audioText": "by mistake"
+  },
+  {
+    "id": "v170",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "in a hurry",
+    "choices": [
+      "無事に",
+      "順番に",
+      "急いで",
+      "一列に"
+    ],
+    "correctAnswer": "急いで",
+    "translation": "急いで",
+    "explanation": "時間がなく急いでいる状態。",
+    "example": "I left home in a hurry and forgot my lunch.",
+    "exampleTranslation": "急いで家を出たのでお弁当を忘れました。",
+    "audioText": "in a hurry"
+  },
+  {
+    "id": "v171",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "on the way",
+    "choices": [
+      "途中で",
+      "入口で",
+      "到着後に",
+      "出発前に"
+    ],
+    "correctAnswer": "途中で",
+    "translation": "途中で",
+    "explanation": "目的地へ向かう途中を表す。",
+    "example": "I met Emi on the way to the pool.",
+    "exampleTranslation": "プールに行く途中でエミに会いました。",
+    "audioText": "on the way"
+  },
+  {
+    "id": "v172",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "put away",
+    "choices": [
+      "貸し出す",
+      "片付ける",
+      "修理する",
+      "捨てる"
+    ],
+    "correctAnswer": "片付ける",
+    "translation": "片付ける",
+    "explanation": "使った物を所定の場所へしまう。",
+    "example": "Please put away the paintbrushes after class.",
+    "exampleTranslation": "授業のあとに絵筆を片付けてください。",
+    "audioText": "put away"
+  },
+  {
+    "id": "v173",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "run out of",
+    "choices": [
+      "〜を見つける",
+      "〜を持ち寄る",
+      "〜を買い直す",
+      "〜を使い切る"
+    ],
+    "correctAnswer": "〜を使い切る",
+    "translation": "〜を使い切る",
+    "explanation": "必要な物がなくなることを表す。",
+    "example": "We ran out of paper while printing the posters.",
+    "exampleTranslation": "ポスターを印刷している途中で紙がなくなりました。",
+    "audioText": "run out of"
+  },
+  {
+    "id": "v174",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "発展",
+    "question": "so far",
+    "choices": [
+      "遠くまで",
+      "いずれにしても",
+      "今のところ",
+      "これから"
+    ],
+    "correctAnswer": "今のところ",
+    "translation": "今のところ",
+    "explanation": "始まってから現在までを表す。",
+    "example": "So far, our team has won three games.",
+    "exampleTranslation": "これまでのところ、うちのチームは3試合に勝っています。",
+    "audioText": "so far"
+  },
+  {
+    "id": "v175",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "take turns",
+    "choices": [
+      "方向を変える",
+      "順番を飛ばす",
+      "同時に始める",
+      "交代でする"
+    ],
+    "correctAnswer": "交代でする",
+    "translation": "交代でする",
+    "explanation": "順番に役割を交代するときに使う。",
+    "example": "We took turns reading the story aloud.",
+    "exampleTranslation": "私たちは交代で物語を音読しました。",
+    "audioText": "take turns"
+  },
+  {
+    "id": "v176",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "wake up",
+    "choices": [
+      "目が覚める",
+      "立ち上がる",
+      "昼寝する",
+      "寝直す"
+    ],
+    "correctAnswer": "目が覚める",
+    "translation": "目が覚める",
+    "explanation": "get up は起き上がる動作にも使う。",
+    "example": "I woke up before the alarm rang.",
+    "exampleTranslation": "目覚ましが鳴る前に目が覚めました。",
+    "audioText": "wake up"
+  },
+  {
+    "id": "v177",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "write down",
+    "choices": [
+      "書き直す",
+      "読み上げる",
+      "送り返す",
+      "書き留める"
+    ],
+    "correctAnswer": "書き留める",
+    "translation": "書き留める",
+    "explanation": "忘れないように情報を記す。",
+    "example": "Please write down the time of the meeting.",
+    "exampleTranslation": "会議の時刻を書き留めてください。",
+    "audioText": "write down"
+  },
+  {
+    "id": "v178",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "look up",
+    "choices": [
+      "言い換える",
+      "調べる",
+      "探し回る",
+      "読み飛ばす"
+    ],
+    "correctAnswer": "調べる",
+    "translation": "調べる",
+    "explanation": "辞書などで情報を探す意味で使う。",
+    "example": "I looked up the new word in a dictionary.",
+    "exampleTranslation": "新しい単語を辞書で調べました。",
+    "audioText": "look up"
+  },
+  {
+    "id": "v179",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "標準",
+    "question": "pick up",
+    "choices": [
+      "拾い上げる",
+      "乗り越える",
+      "取り外す",
+      "引きずる"
+    ],
+    "correctAnswer": "拾い上げる",
+    "translation": "拾い上げる",
+    "explanation": "この例文では物を拾う意味。",
+    "example": "I picked up a pencil that fell under my desk.",
+    "exampleTranslation": "机の下に落ちた鉛筆を拾いました。",
+    "audioText": "pick up"
+  },
+  {
+    "id": "v180",
+    "grade": "3",
+    "category": "熟語",
+    "difficulty": "発展",
+    "question": "no longer",
+    "choices": [
+      "二度と〜できない",
+      "決して〜しなかった",
+      "もはや〜ない",
+      "まだ〜ない"
+    ],
+    "correctAnswer": "もはや〜ない",
+    "translation": "もはや〜ない",
+    "explanation": "以前と違い、今は続いていないことを表す。",
+    "example": "The old bus stop is no longer in use.",
+    "exampleTranslation": "その古いバス停はもう使われていません。",
+    "audioText": "no longer"
   }
 ]
