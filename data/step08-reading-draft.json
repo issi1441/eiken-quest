@@ -1,0 +1,568 @@
+{
+  "grade": "3",
+  "status": "draft-for-integration",
+  "contextual": [
+    {
+      "id": "cv001",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "The bus was very crowded, so I decided to (　) to school instead.",
+      "choices": [
+        "walk",
+        "lend",
+        "collect",
+        "invite"
+      ],
+      "correctAnswer": "walk",
+      "translation": "バスがとても混んでいたので、代わりに歩いて学校へ行くことにしました。",
+      "explanation": "通学方法として walk が適切。"
+    },
+    {
+      "id": "cv002",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "My sister wants to be a nurse because she likes to (　) sick people.",
+      "choices": [
+        "help",
+        "hide",
+        "lose",
+        "borrow"
+      ],
+      "correctAnswer": "help",
+      "translation": "妹は病気の人を助けるのが好きなので看護師になりたいです。",
+      "explanation": "help 人 は「人を助ける」。"
+    },
+    {
+      "id": "cv003",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "The library is (　) today. Let's go there tomorrow.",
+      "choices": [
+        "closed",
+        "hungry",
+        "heavy",
+        "ready"
+      ],
+      "correctAnswer": "closed",
+      "translation": "図書館は今日は閉まっています。明日行きましょう。",
+      "explanation": "明日行く理由として closed が適切。"
+    },
+    {
+      "id": "cv004",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "I couldn't find my wallet, so I (　) it everywhere in my room.",
+      "choices": [
+        "looked for",
+        "took off",
+        "gave up",
+        "turned on"
+      ],
+      "correctAnswer": "looked for",
+      "translation": "財布が見つからなかったので、部屋中を探しました。",
+      "explanation": "look for は「探す」。"
+    },
+    {
+      "id": "cv005",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Our teacher gave us some good (　) about how to study English.",
+      "choices": [
+        "advice",
+        "weather",
+        "furniture",
+        "traffic"
+      ],
+      "correctAnswer": "advice",
+      "translation": "先生は英語の勉強方法について良い助言をくれました。",
+      "explanation": "advice は助言。some advice と使う。"
+    },
+    {
+      "id": "cv006",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Please (　) your shoes before you enter this room.",
+      "choices": [
+        "take off",
+        "look after",
+        "turn on",
+        "find out"
+      ],
+      "correctAnswer": "take off",
+      "translation": "この部屋に入る前に靴を脱いでください。",
+      "explanation": "take off one's shoes は靴を脱ぐこと。"
+    },
+    {
+      "id": "cv007",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "It took me two hours to (　) the picture, but now it is ready.",
+      "choices": [
+        "finish",
+        "lend",
+        "arrive",
+        "forget"
+      ],
+      "correctAnswer": "finish",
+      "translation": "絵を仕上げるのに2時間かかりましたが、もう完成しました。",
+      "explanation": "finish は終えること。"
+    },
+    {
+      "id": "cv008",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "This box is too heavy for me to (　) alone. Can you help me?",
+      "choices": [
+        "carry",
+        "hear",
+        "teach",
+        "cook"
+      ],
+      "correctAnswer": "carry",
+      "translation": "この箱は一人で運ぶには重すぎます。手伝ってくれますか。",
+      "explanation": "重い箱を運ぶので carry。"
+    },
+    {
+      "id": "cv009",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "My brother has a cold, so he should (　) at home today.",
+      "choices": [
+        "rest",
+        "shout",
+        "collect",
+        "arrive"
+      ],
+      "correctAnswer": "rest",
+      "translation": "兄は風邪をひいているので今日は家で休むべきです。",
+      "explanation": "rest は休むこと。"
+    },
+    {
+      "id": "cv010",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "We missed the first train, but (　) the next one arrived soon.",
+      "choices": [
+        "luckily",
+        "quietly",
+        "slowly",
+        "yesterday"
+      ],
+      "correctAnswer": "luckily",
+      "translation": "最初の電車に乗り遅れましたが、幸い次の電車はすぐに来ました。",
+      "explanation": "luckily は幸運にも。"
+    },
+    {
+      "id": "cv011",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "I want to buy this shirt, but I don't have (　) money.",
+      "choices": [
+        "enough",
+        "both",
+        "each",
+        "every"
+      ],
+      "correctAnswer": "enough",
+      "translation": "このシャツを買いたいのですが、お金が十分にありません。",
+      "explanation": "enough money は十分なお金。"
+    },
+    {
+      "id": "cv012",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "There were no empty seats, so we had to (　) during the concert.",
+      "choices": [
+        "stand",
+        "swim",
+        "write",
+        "cook"
+      ],
+      "correctAnswer": "stand",
+      "translation": "空席がなかったので、コンサート中は立っていなければなりませんでした。",
+      "explanation": "席がないので stand。"
+    },
+    {
+      "id": "cv013",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Ken didn't understand the question, so he asked his teacher to (　) it again.",
+      "choices": [
+        "explain",
+        "wear",
+        "plant",
+        "close"
+      ],
+      "correctAnswer": "explain",
+      "translation": "ケンは問題が理解できなかったので、先生にもう一度説明してもらいました。",
+      "explanation": "explain は説明すること。"
+    },
+    {
+      "id": "cv014",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "Mia loves animals. She often (　) her dog for a walk after dinner.",
+      "choices": [
+        "takes",
+        "makes",
+        "puts",
+        "keeps"
+      ],
+      "correctAnswer": "takes",
+      "translation": "ミアは動物が大好きです。よく夕食後に犬を散歩に連れて行きます。",
+      "explanation": "take one's dog for a walk で犬を散歩に連れて行く。"
+    },
+    {
+      "id": "cv015",
+      "grade": "3",
+      "category": "語句空所補充",
+      "difficulty": "標準",
+      "question": "I don't know the answer, but I'll try to (　) by reading this book.",
+      "choices": [
+        "find out",
+        "take off",
+        "turn down",
+        "come back"
+      ],
+      "correctAnswer": "find out",
+      "translation": "答えは分かりませんが、この本を読んで調べてみます。",
+      "explanation": "find out は調べて知ること。"
+    }
+  ],
+  "conversation": [
+    {
+      "id": "c001",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: How about going to the zoo tomorrow?\nB: (　) I love animals.",
+      "choices": [
+        "That sounds great.",
+        "I'm sorry to hear that.",
+        "It's under the chair.",
+        "I was ten years old."
+      ],
+      "correctAnswer": "That sounds great.",
+      "translation": "A: 明日動物園に行かない？ B: いいね。動物が大好きなんだ。",
+      "explanation": "提案を受け入れる自然な返答。"
+    },
+    {
+      "id": "c002",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Excuse me. (　)\nB: It's next to the post office.",
+      "choices": [
+        "Where is the bank?",
+        "How old are you?",
+        "What time is it?",
+        "How much is this bag?"
+      ],
+      "correctAnswer": "Where is the bank?",
+      "translation": "A: すみません、銀行はどこですか。 B: 郵便局の隣です。",
+      "explanation": "場所を示す返答なので Where。"
+    },
+    {
+      "id": "c003",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: I passed the English test!\nB: (　)",
+      "choices": [
+        "Congratulations!",
+        "Never mind.",
+        "That's too bad.",
+        "Please be quiet."
+      ],
+      "correctAnswer": "Congratulations!",
+      "translation": "A: 英語の試験に合格したよ。 B: おめでとう！",
+      "explanation": "成功を祝う表現。"
+    },
+    {
+      "id": "c004",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: (　)\nB: I usually go there by bike.",
+      "choices": [
+        "How do you get to the park?",
+        "When did you buy your bike?",
+        "Who is your teacher?",
+        "What did you eat?"
+      ],
+      "correctAnswer": "How do you get to the park?",
+      "translation": "A: 公園へはどうやって行くの？ B: たいてい自転車で行くよ。",
+      "explanation": "交通手段を尋ねる How。"
+    },
+    {
+      "id": "c005",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Would you like another piece of cake?\nB: (　) I'm full.",
+      "choices": [
+        "No, thank you.",
+        "Yes, I do.",
+        "Of course I can.",
+        "Here you are."
+      ],
+      "correctAnswer": "No, thank you.",
+      "translation": "A: ケーキをもう一切れどう？ B: いいえ、結構です。お腹がいっぱいです。",
+      "explanation": "満腹なので丁寧に断る。"
+    },
+    {
+      "id": "c006",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: What are you looking for?\nB: (　) I can't find them.",
+      "choices": [
+        "My glasses.",
+        "At seven.",
+        "With my sister.",
+        "Since Monday."
+      ],
+      "correctAnswer": "My glasses.",
+      "translation": "A: 何を探しているの？ B: 眼鏡だよ。見つからないんだ。",
+      "explanation": "探している物を答える。"
+    },
+    {
+      "id": "c007",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Can I speak to Yuki, please?\nB: (　) I'll call her.",
+      "choices": [
+        "Just a moment.",
+        "I like tennis.",
+        "It's very cold.",
+        "Two years ago."
+      ],
+      "correctAnswer": "Just a moment.",
+      "translation": "A: ユキさんと話せますか。 B: 少々お待ちください。呼んできます。",
+      "explanation": "電話などで少し待ってもらう表現。"
+    },
+    {
+      "id": "c008",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: How many books did you borrow?\nB: (　)",
+      "choices": [
+        "Three.",
+        "For three days.",
+        "At the library.",
+        "Last Friday."
+      ],
+      "correctAnswer": "Three.",
+      "translation": "A: 本を何冊借りましたか。 B: 3冊です。",
+      "explanation": "How many は数を尋ねる。"
+    },
+    {
+      "id": "c009",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: I'm sorry I broke your cup.\nB: (　) It was very old anyway.",
+      "choices": [
+        "Don't worry about it.",
+        "Happy birthday.",
+        "Nice to meet you.",
+        "Good luck on your test."
+      ],
+      "correctAnswer": "Don't worry about it.",
+      "translation": "A: カップを割ってごめん。 B: 気にしないで。どうせ古かったから。",
+      "explanation": "相手を安心させる返答。"
+    },
+    {
+      "id": "c010",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Have you ever been to Hokkaido?\nB: (　) I went there last winter.",
+      "choices": [
+        "Yes, I have.",
+        "No, I don't.",
+        "Yes, I am.",
+        "No, I haven't."
+      ],
+      "correctAnswer": "Yes, I have.",
+      "translation": "A: 北海道に行ったことがありますか。 B: はい。去年の冬に行きました。",
+      "explanation": "現在完了の経験に Yes, I have. と答える。"
+    },
+    {
+      "id": "c011",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: (　)\nB: It's about five minutes on foot.",
+      "choices": [
+        "How far is the station from here?",
+        "How many stations are there?",
+        "What time is dinner?",
+        "How long have you lived here?"
+      ],
+      "correctAnswer": "How far is the station from here?",
+      "translation": "A: 駅はここからどのくらい離れていますか。 B: 歩いて約5分です。",
+      "explanation": "距離を尋ねる How far。"
+    },
+    {
+      "id": "c012",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: You look tired today.\nB: (　) I didn't get much sleep last night.",
+      "choices": [
+        "Yes, I am.",
+        "No, I won't.",
+        "It's in my bag.",
+        "That's my sister."
+      ],
+      "correctAnswer": "Yes, I am.",
+      "translation": "A: 今日は疲れているようだね。 B: うん。昨夜あまり眠れなかったんだ。",
+      "explanation": "疲れていることを認める返答。"
+    },
+    {
+      "id": "c013",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: (　)\nB: Sure. Here is my pen.",
+      "choices": [
+        "May I borrow your pen?",
+        "Where did you go yesterday?",
+        "How often do you swim?",
+        "What is your favorite sport?"
+      ],
+      "correctAnswer": "May I borrow your pen?",
+      "translation": "A: ペンを借りてもいいですか。 B: もちろん。どうぞ。",
+      "explanation": "許可を求める May I。"
+    },
+    {
+      "id": "c014",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Why were you absent from school yesterday?\nB: (　)",
+      "choices": [
+        "Because I had a fever.",
+        "By bus.",
+        "At eight o'clock.",
+        "For two dollars."
+      ],
+      "correctAnswer": "Because I had a fever.",
+      "translation": "A: 昨日なぜ学校を休んだの？ B: 熱があったからだよ。",
+      "explanation": "Why には理由を答える。"
+    },
+    {
+      "id": "c015",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Shall we meet at nine?\nB: (　) I have a lesson until ten.",
+      "choices": [
+        "How about eleven?",
+        "Nine is fine.",
+        "I bought it yesterday.",
+        "It's next to the school."
+      ],
+      "correctAnswer": "How about eleven?",
+      "translation": "A: 9時に会おうか。 B: 11時はどう？ 10時までレッスンがあるんだ。",
+      "explanation": "予定があるため別の時間を提案する。"
+    },
+    {
+      "id": "c016",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: What would you like to order?\nB: (　)",
+      "choices": [
+        "I'd like a sandwich, please.",
+        "I went to the park.",
+        "It's on Sunday.",
+        "I'm fourteen."
+      ],
+      "correctAnswer": "I'd like a sandwich, please.",
+      "translation": "A: 何をご注文なさいますか。 B: サンドイッチをお願いします。",
+      "explanation": "注文時の I'd like。"
+    },
+    {
+      "id": "c017",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: Thank you for showing me around the city.\nB: (　) I enjoyed it, too.",
+      "choices": [
+        "You're welcome.",
+        "I'm not sure where it is.",
+        "It's ten yen.",
+        "I'm sorry I lost it."
+      ],
+      "correctAnswer": "You're welcome.",
+      "translation": "A: 街を案内してくれてありがとう。 B: どういたしまして。私も楽しかったです。",
+      "explanation": "感謝に対する返答。"
+    },
+    {
+      "id": "c018",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: How often do you go swimming?\nB: (　)",
+      "choices": [
+        "Twice a week.",
+        "For an hour.",
+        "With my cousin.",
+        "At the pool."
+      ],
+      "correctAnswer": "Twice a week.",
+      "translation": "A: どのくらいの頻度で泳ぎに行くの？ B: 週2回です。",
+      "explanation": "How often は頻度。"
+    },
+    {
+      "id": "c019",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: It's raining outside.\nB: (　) You can use mine.",
+      "choices": [
+        "Do you need an umbrella?",
+        "Do you like ice cream?",
+        "Did you finish lunch?",
+        "Have you read this book?"
+      ],
+      "correctAnswer": "Do you need an umbrella?",
+      "translation": "A: 外は雨が降っています。 B: 傘が必要ですか。私のを使っていいですよ。",
+      "explanation": "雨と貸し出しの文脈から傘が自然。"
+    },
+    {
+      "id": "c020",
+      "grade": "3",
+      "category": "会話文空所補充",
+      "difficulty": "標準",
+      "question": "A: (　)\nB: Yes. Turn right at the next corner.",
+      "choices": [
+        "Could you tell me how to get to the library?",
+        "Would you like some tea?",
+        "Did you play soccer yesterday?",
+        "Are you from Canada?"
+      ],
+      "correctAnswer": "Could you tell me how to get to the library?",
+      "translation": "A: 図書館への行き方を教えていただけますか。 B: はい。次の角を右に曲がってください。",
+      "explanation": "道案内を求める表現。"
+    }
+  ]
+}
