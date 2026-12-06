@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10121e">
-  <title>EIKEN QUEST｜英検3級 単語と文法</title>
+  <title>EIKEN QUEST｜英検3級 装備図鑑</title>
   <link rel="icon" href="./icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./css/style.css">
   <script defer src="./js/game.js"></script>
+  <script defer src="./js/collection.js"></script>
+  <script defer src="./js/exam.js"></script>
   <script defer src="./js/storage.js"></script>
   <script defer src="./js/audio.js"></script>
   <script defer src="./js/app.js"></script>
@@ -32,26 +34,37 @@
       <div class="hero panel">
         <div class="hero-copy">
           <p class="eyebrow">英検3級対策</p>
-          <h1 id="home-title" tabindex="-1">学習ゲーム</h1>
+          <h1 id="home-title" tabindex="-1">冒険者の広間</h1>
           <div class="home-actions">
             <button id="start" class="button primary" type="button" disabled>
-              <span aria-hidden="true">▶</span> 単語バトル
+              <span aria-hidden="true">▶</span> 単語クエスト
             </button>
             <button id="grammar-start" class="button secondary" type="button" disabled>
-              <span aria-hidden="true">◇</span> 文法パズル
+              <span aria-hidden="true">◇</span> 文法クエスト
             </button>
-            <button id="listening-start" class="button secondary" type="button" disabled><span aria-hidden="true">♫</span> リスニングバトル</button>
+            <button id="listening-start" class="button secondary" type="button" disabled><span aria-hidden="true">♫</span> リスニングクエスト</button>
             <button id="quest-open" class="button secondary" type="button" disabled><span aria-hidden="true">▤</span> 英文クエスト</button>
-            <button id="boss-start" class="button secondary" type="button" disabled><span aria-hidden="true">◆</span> ボスバトル</button>
+            <button id="boss-start" class="button secondary" type="button" disabled><span aria-hidden="true">◆</span> 総合クエスト</button>
           </div>
           <p class="small" id="home-status" role="status">教材を読み込み中…</p>
         </div>
-        <div class="hero-art"><img src="./icons/monster.svg" width="240" height="208" alt=""></div>
+        <div class="hero-art"><span class="equipment-sprite showcase" aria-hidden="true"></span></div>
       </div>
       <div class="stats">
         <div class="panel stat"><span>一次試験まで</span><strong id="countdown">—</strong><small>2027年1月23日</small></div>
-        <div class="panel stat"><span>レベル</span><strong id="home-level">1</strong><small id="home-xp">0 XP</small></div>
-        <div class="panel stat"><span>クリアしたステージ</span><strong id="home-stages">0</strong></div>
+        <div class="panel stat"><span>冒険者レベル</span><strong id="home-level">1</strong><small id="home-xp">0 XP</small></div>
+        <div class="panel stat"><span>装備図鑑</span><strong id="home-stages">0 / 100</strong><small id="home-final">最終 0 / 1</small></div>
+      </div>
+      <p id="home-goal" class="collection-goal"></p>
+      <div class="home-actions">
+        <button type="button" class="button secondary" id="collection-open" disabled>装備図鑑</button>
+        <button type="button" class="button secondary" id="achievements-open" disabled>実績一覧</button>
+        <button type="button" class="button secondary" id="exam-open" disabled>本番形式練習テスト</button>
+        <button type="button" class="button primary" id="final-home" hidden>最終試練へ</button>
+        <label>出題優先 <select id="study-order">
+          <option value="new">新規優先</option><option value="review">復習優先</option>
+          <option value="mastery">定着練習</option><option value="correct">正解済み</option>
+        </select></label>
       </div>
       <div class="home-actions">
         <button class="button secondary" type="button" id="review-open"><span aria-hidden="true">↻</span> 復習リスト <b id="review-count">0</b></button>
@@ -61,10 +74,9 @@
 
     <section id="battle" aria-labelledby="question" hidden>
       <div class="battle-grid">
-        <aside class="panel arena" aria-label="対戦ステータス">
-          <img src="./icons/monster.svg" width="240" height="208" alt="モンスター">
-          <div class="meter-label"><label for="hp">モンスター HP</label><b id="hp-label">100 / 100</b></div>
-          <progress id="hp" max="100" value="100"></progress>
+        <aside class="panel arena" aria-label="学習ステータス">
+          <div class="meter-label"><label for="quest-progress">学習進捗</label><b id="quest-progress-label">0 / 10</b></div>
+          <progress id="quest-progress" max="10" value="0"></progress>
           <dl class="battle-stats">
             <div><dt>コンボ</dt><dd id="combo">0</dd></div>
             <div><dt>レベル</dt><dd id="battle-level">1</dd></div>
@@ -73,7 +85,7 @@
         </aside>
         <div class="panel question-panel">
           <div class="question-meta">
-            <div><span id="battle-mode" hidden>文法パズル</span><span id="question-number"></span></div>
+            <div><span id="battle-mode" hidden>文法クエスト</span><span id="question-number"></span></div>
             <button class="button secondary" type="button" id="leave"><span aria-hidden="true">←</span> ホーム</button>
           </div>
           <div class="reading-layout">
@@ -132,12 +144,12 @@
       <p>まちがえた問題は同じモードの次のステージで優先して出題されます。正解するとリストから外れます。</p>
       <p id="review-empty">いまは復習する問題がありません。</p>
       <section id="review-vocabulary" class="review-group" aria-labelledby="review-vocabulary-title" hidden>
-        <h2 id="review-vocabulary-title">単語バトル</h2>
+        <h2 id="review-vocabulary-title">単語クエスト</h2>
         <ul id="review-list" class="review-list"></ul>
         <button class="button primary" id="review-start" type="button"><span aria-hidden="true">▶</span> 単語を復習</button>
       </section>
       <section id="review-grammar" class="review-group" aria-labelledby="review-grammar-title" hidden>
-        <h2 id="review-grammar-title">文法パズル</h2>
+        <h2 id="review-grammar-title">文法クエスト</h2>
         <ul id="review-grammar-list" class="review-list"></ul>
         <button class="button primary" id="review-grammar-start" type="button"><span aria-hidden="true">▶</span> 文法を復習</button>
       </section>
@@ -151,6 +163,8 @@
         <ul id="review-reading-list" class="review-list"></ul>
         <div id="review-passages" class="home-actions"></div>
       </section>
+      <section id="review-contextual" class="review-group" hidden><h2>語句空所補充</h2><ul id="review-contextual-list" class="review-list"></ul><button class="button secondary" type="button" id="review-contextual-start">語句空所補充を復習</button></section>
+      <section id="review-conversation" class="review-group" hidden><h2>会話文空所補充</h2><ul id="review-conversation-list" class="review-list"></ul><button class="button secondary" type="button" id="review-conversation-start">会話文空所補充を復習</button></section>
       <div class="home-actions">
         <button class="button secondary" type="button" data-home><span aria-hidden="true">←</span> ホーム</button>
       </div>
@@ -158,6 +172,10 @@
 
     <section id="quest" class="panel detail" aria-labelledby="quest-title" hidden>
       <h1 id="quest-title" tabindex="-1">英文クエスト</h1>
+      <div class="home-actions">
+        <button type="button" class="button secondary" id="contextual-start">語句空所補充</button>
+        <button type="button" class="button secondary" id="conversation-start">会話文空所補充</button>
+      </div>
       <div class="quest-grid">
         <section aria-labelledby="quest-reading-title">
           <h2 id="quest-reading-title">長文読解</h2>
@@ -178,6 +196,61 @@
         <button class="button secondary" type="button" data-home><span aria-hidden="true">←</span> ホーム</button>
       </div>
     </section>
+
+    <section id="collection" class="panel detail" aria-labelledby="collection-title" hidden>
+      <h1 id="collection-title" tabindex="-1">装備図鑑</h1>
+      <p id="collection-count"></p>
+      <div id="collection-proof" class="collection-goal" hidden></div>
+      <div class="home-actions collection-filters">
+        <label id="series-filter">シリーズ <select id="collection-series"></select></label>
+        <label id="rarity-filter">レア度 <select id="collection-rarity"></select></label>
+        <label>解除状態 <select id="collection-state"><option value="">すべて</option><option value="locked">未解除</option><option value="earned">解除済み</option></select></label>
+        <label>並び順 <select id="collection-order"><option value="number">番号順</option><option value="near">達成が近い順</option></select></label>
+      </div>
+      <div id="collection-list" class="equipment-grid"></div>
+      <div class="home-actions"><button type="button" class="button secondary" data-home>ホーム</button></div>
+    </section>
+
+    <section id="exam-entry" class="panel detail" aria-labelledby="exam-entry-title" hidden>
+      <h1 id="exam-entry-title" tabindex="-1">本番形式練習テスト</h1>
+      <p>既存教材を使う練習です。筆記65分（選択30問・作文2題）、リスニング約25分（30問）。第1部はイラストなしの簡易形式です。</p>
+      <p>筆記は前後に移動できます。リスニングは各問50秒で自動進行し、前の問題には戻れません。未解答は不正解扱いです。中断・再読み込みした試験は再開できません。完走した結果を記録します。</p>
+      <p>得点は練習用です。英検公式の合否・CSEスコアは算出しません。</p>
+      <div class="home-actions">
+        <button class="button primary" type="button" id="exam-start">練習テストを開始</button>
+        <button class="button secondary" type="button" data-home>ホーム</button>
+      </div>
+    </section>
+
+    <section id="exam" class="panel detail" aria-labelledby="exam-title" hidden>
+      <h1 id="exam-title" tabindex="-1"></h1>
+      <p id="exam-clock" class="exam-clock"></p>
+      <p id="exam-note" role="status"></p>
+      <nav id="exam-nav" class="exam-nav" aria-label="筆記の設問"></nav>
+      <div id="exam-question"></div>
+      <div class="home-actions">
+        <button id="exam-prev" class="button secondary" type="button">前の問題</button>
+        <button id="exam-next" class="button secondary" type="button">次の問題</button>
+        <button id="exam-audio" class="button secondary" type="button">音声を開始</button>
+        <button id="exam-action" class="button primary" type="button"></button>
+        <button id="exam-leave" class="button secondary" type="button">中断する</button>
+      </div>
+    </section>
+
+    <section id="exam-results" class="panel detail" aria-labelledby="exam-results-title" hidden>
+      <h1 id="exam-results-title" tabindex="-1">試験結果</h1>
+      <div id="exam-report"></div>
+      <div class="home-actions">
+        <button id="exam-retry" class="button primary" type="button">もう一度</button>
+        <button class="button secondary" type="button" data-home>ホーム</button>
+      </div>
+    </section>
+
+    <dialog id="reward-dialog" class="panel detail" aria-labelledby="reward-title">
+      <h2 id="reward-title">宝箱を開けた！</h2>
+      <ul id="reward-list"></ul>
+      <form method="dialog"><button class="button primary">閉じる・スキップ</button></form>
+    </dialog>
 
     <section id="writing" class="panel detail" aria-labelledby="writing-title" hidden>
       <h1 id="writing-title" tabindex="-1"></h1>
@@ -212,6 +285,8 @@
         <li id="record-grammar"></li>
         <li id="record-listening"></li>
         <li id="record-reading"></li>
+        <li id="record-contextual"></li>
+        <li id="record-conversation"></li>
       </ul>
       <div class="home-actions">
         <button class="button secondary" type="button" id="export"><span aria-hidden="true">↓</span> JSONを保存</button>

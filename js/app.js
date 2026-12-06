@@ -6,11 +6,14 @@
   const headings = {
     home: 'home-title', battle: 'question', results: 'results-title', review: 'review-title',
     quest: 'quest-title', writing: 'writing-title', records: 'records-title',
+    collection: 'collection-title', 'exam-entry': 'exam-entry-title', exam: 'exam-title', 'exam-results': 'exam-results-title',
   };
   const modes = {
-    vocabulary: { label: '単語バトル', file: './data/vocabulary.json', reviewList: 'review-list' },
-    grammar: { label: '文法パズル', file: './data/grammar.json', reviewList: 'review-grammar-list' },
-    listening: { label: 'リスニング', file: './data/listening.json', reviewList: 'review-listening-list' },
+    vocabulary: { label: '単語クエスト', file: './data/vocabulary.json', reviewList: 'review-list' },
+    grammar: { label: '文法クエスト', file: './data/grammar.json', reviewList: 'review-grammar-list' },
+    listening: { label: 'リスニングクエスト', file: './data/listening.json', reviewList: 'review-listening-list' },
+    contextual: { label: '語句空所補充', file: './data/contextual.json', reviewList: 'review-contextual-list' },
+    conversation: { label: '会話文空所補充', file: './data/conversation.json', reviewList: 'review-conversation-list' },
     reading: { label: '長文読解', file: './data/reading.json', reviewList: 'review-reading-list' },
   };
   const gameButtons = [
@@ -30,6 +33,11 @@
   let stage;
   let screen = 'home';
   let importCandidate;
+  let equipment, catalog, finalData;
+  let achievementView = false;
+  let lastExamFinal = false;
+  let activeOrder, activeFocus;
+  let audioContext;
 
   function notify(message = '') {
     setText('notice', message);
@@ -72,11 +80,18 @@
     if (!progress) return;
     setText('home-level', Game.level(progress.xp));
     setText('home-xp', `${progress.xp} XP`);
-    setText('home-stages', progress.stages);
+    const count = Collection.ordinaryCount(progress.collection, equipment);
+    setText('home-stages', `${count} / ${equipment.ordinaryCount}`);
+    byId('final-home').hidden = count < equipment.ordinaryCount;
+    setText('home-final', `最終 ${progress.collection.final ? 1 : 0} / 1`);
+    const next = collectionRows().filter(row => !row.earned && row.item.id !== equipment.finalId).sort(byNear)[0];
+    setText('home-goal', next ? `次の目標　${next.item.achievement} · ${next.item.condition.description}（${next.value}/${next.item.condition.target}）` :
+      progress.collection.final ? `GAME COMPLETE · ${progress.collection.final.date}` : '図鑑100種達成。最終試練に挑戦できます。');
     setText('review-count', progress.review.length);
   }
 
   function goHome() {
+    if (screen === 'exam') { byId('exam-leave').click(); return; }
     if (screen === 'battle' && !window.confirm('ステージを終了してホームへ戻りますか？ ここまでの回答は保存されます。')) {
       return;
     }
@@ -86,8 +101,9 @@
   }
 
   function renderBattleStats() {
-    byId('hp').value = stage.hp;
-    setText('hp-label', `${stage.hp} / ${Game.ENEMY_HP}`);
+    byId('quest-progress').max = stage.questions.length;
+    byId('quest-progress').value = stage.answers.length;
+    setText('quest-progress-label', `${stage.answers.length} / ${stage.questions.length}`);
     setText('combo', stage.combo);
     setText('battle-level', Game.level(progress.xp));
     setText('stage-xp', stage.xp);
@@ -134,19 +150,21 @@
     const prompt = {
       vocabulary: '日本語の意味を選ぼう。',
       grammar: '空欄に入る語句を選ぼう。',
+      contextual: '文の空欄に入る語句を選ぼう。',
+      conversation: '会話がつながる語句を選ぼう。',
       listening: listenByNumber ? 'この練習ではイラストを使いません。応答を聞き、番号を選ぼう。' : '音声を聞き、答えを選ぼう。繰り返し聞けます。',
       reading: '英文を読み、答えを選ぼう。',
     };
     byId('battle').dataset.field = mode;
     byId('battle-mode').hidden = activeMode === 'vocabulary';
-    setText('battle-mode', activeMode === 'boss' ? `ボスバトル · ${modeLabel}` : modeLabel);
+    setText('battle-mode', activeMode === 'boss' ? `総合クエスト · ${modeLabel}` : modeLabel);
     setText('question-number', `第 ${stage.index + 1} / ${stage.questions.length} 問${progress.review.includes(question.id) ? ' · 復習' : ''}`);
     setText('question', listenByNumber ? '応答を選ぼう' : question.question);
     byId('question').lang = listenByNumber ? 'ja' : 'en';
     setText('prompt', prompt[mode]);
     byId('audio-word').hidden = !(vocabulary || listening);
     setText('audio-word-label', listening ? '問題を聞く' : '単語を聞く');
-    byId('audio-example').hidden = reading || listening;
+    byId('audio-example').hidden = !(vocabulary || mode === 'grammar');
     setText('audio-example-label', vocabulary ? '例文を聞く' : '英文を聞く');
     byId('passage').hidden = !reading;
     setText('passage-title', question.passage?.title || '');
@@ -167,19 +185,31 @@
     if (listening) listen(question, true);
   }
 
-  function startStage(mode, passage) {
+  function startStage(mode, passage, order = byId('study-order').value, focus) {
     if (!progress) return;
     notify();
     activeMode = mode;
     activePassage = passage;
+    activeOrder = order;
+    activeFocus = focus;
+    const bank = mode === 'boss' ? Object.values(banks).flat() : banks[mode];
+    const today = Collection.today();
+    const target = Collection.priority(progress.collection, bank, progress.review, order, today);
+    if (focus) {
+      for (const entry of bank.filter(focus)) {
+        if (!progress.collection.questions[entry.id]?.c && !target.includes(entry.id)) target.push(entry.id);
+      }
+      const focused = target.filter(id => bank.some(entry => entry.id === id && focus(entry)));
+      if (focused.length) target.splice(0, target.length, ...focused);
+    }
     if (mode === 'boss') {
-      stage = Game.createBossStage(banks, progress.review);
+      stage = Game.createBossStage(banks, target);
     } else if (mode === 'reading') {
       stage = Game.prepareStage(banks.reading.filter(item => item.passage === passage));
     } else if (mode === 'listening') {
-      stage = Game.createListeningStage(banks.listening, progress.review);
+      stage = Game.createListeningStage(banks.listening, target);
     } else {
-      stage = Game.createStage(banks[mode], progress.review);
+      stage = Game.createStage(banks[mode], target);
     }
     byId('battle').dataset.mode = mode;
     show('battle');
@@ -191,6 +221,7 @@
     const result = Game.answer(stage, choice);
     if (!result) return;
     const { mode } = question;
+    Collection.answer(progress.collection, question.id, result.correct, activeOrder === 'review' || progress.review.includes(question.id), Collection.today());
     const field = mode === 'vocabulary' ? null : progress[mode];
     progress.answered++;
     if (field) field.answered++;
@@ -203,7 +234,12 @@
     } else if (!progress.review.includes(result.id)) {
       progress.review.push(result.id);
     }
-    saveProgress();
+    if (stage.answers.length === stage.questions.length) {
+      progress.stages++;
+      if (activeMode === 'boss') progress.bossStages++;
+      else if (activeMode !== 'vocabulary') progress[activeMode].stages++;
+      Collection.complete(progress.collection, activeMode, stage.correct, activePassage, stage.questions.length);
+    }
     for (const [index, button] of [...byId('choices').children].entries()) {
       button.disabled = true;
       if (question.choices[index] === question.correctAnswer) button.classList.add('correct');
@@ -211,13 +247,14 @@
     if (!result.correct) selectedButton.classList.add('incorrect');
 
     setText('feedback-title', result.correct
-      ? `正解！ +${result.earned} XP${result.damage ? ` ／ ${result.damage} ダメージ` : ''}`
+      ? `正解！ +${result.earned} XP`
       : '不正解。復習リストに追加したよ。');
     renderExplanation(question);
     setText('next', stage.index + 1 === stage.questions.length ? '結果を見る →' : '次の問題 →');
     byId('feedback').hidden = false;
     renderBattleStats();
     byId('feedback-title').focus();
+    saveLearning();
   }
 
   function renderExplanation(question) {
@@ -231,6 +268,10 @@
       setText('example-translation', question.translation);
     } else if (question.mode === 'grammar') {
       setText('answer-label', `文法　${question.grammar}`);
+      setText('example', Game.completeSentence(question));
+      setText('example-translation', question.translation);
+    } else if (question.mode === 'contextual' || question.mode === 'conversation') {
+      setText('answer-label', `正解　${question.correctAnswer}`);
       setText('example', Game.completeSentence(question));
       setText('example-translation', question.translation);
     } else {
@@ -251,7 +292,7 @@
 
   function renderResultDetails() {
     const isBoss = activeMode === 'boss';
-    const title = isBoss ? 'ボスバトル' : modes[activeMode].label;
+    const title = isBoss ? '総合クエスト' : modes[activeMode].label;
     setText('results-title', activeMode === 'vocabulary' ? '学習結果' : `${title}の学習結果`);
     byId('result-breakdown').hidden = !isBoss;
     byId('results-quest').hidden = activeMode !== 'reading';
@@ -295,12 +336,7 @@
       renderQuestion();
       return;
     }
-    progress.stages++;
-    if (activeMode === 'boss') progress.bossStages++;
-    else if (activeMode !== 'vocabulary') progress[activeMode].stages++;
-    saveProgress();
-    const completion = activeMode === 'reading' ? '長文読解の解答が完了しました。' :
-      stage.hp === 0 ? 'モンスターを倒した！' : '10問のチャレンジ完了！';
+    const completion = activeMode === 'reading' ? '長文読解の解答が完了しました。' : 'クエスト完走！';
     setText('result-summary', completion);
     setText('result-score', `${stage.correct} / ${stage.questions.length}`);
     setText('result-xp', `+${stage.xp}`);
@@ -312,7 +348,7 @@
 
   function reviewHeading(question) {
     switch (question.mode) {
-      case 'grammar': return Game.completeSentence(question);
+      case 'grammar': case 'contextual': case 'conversation': return Game.completeSentence(question);
       case 'listening': return question.script.map(line => line.text).join(' ');
       case 'reading': return `${question.passage.title} · ${question.question}`;
       default: return question.question;
@@ -405,7 +441,11 @@
     if (completed && !Game.countWords(text)) return;
     byId('writing-copy-fallback').hidden = true;
     progress.drafts[activeWriting.id] = { text, completed };
-    saveProgress();
+    if (completed) {
+      const eligible = Collection.submitWriting(progress.collection, activeWriting, text, Collection.today());
+      if (!eligible) notify('目安語数に収まった提出が、英作文の実績になります。');
+      saveLearning();
+    } else saveProgress();
     renderWriting();
   }
 
@@ -449,7 +489,7 @@
     notify();
     try {
       if (file.size > Records.FILE_LIMIT) throw new Error('file too large');
-      importCandidate = Records.parse(await file.text(), validIds, writingIds);
+      importCandidate = Records.parse(await file.text(), validIds, writingIds, new Set(catalog.passages.keys()));
       if (screen !== 'records') {
         importCandidate = undefined;
         return;
@@ -469,6 +509,7 @@
     const candidate = importCandidate;
     importCandidate = undefined;
     if (byId('import-dialog').returnValue !== 'replace' || !candidate) return;
+    unlock(candidate, null);
     if (!Records.save(candidate)) {
       notify('書き込みに失敗しました。現在の学習記録をそのまま使います。');
       return;
@@ -483,14 +524,18 @@
     try {
       const entries = await Promise.all([
         ...Object.entries(modes).map(([mode, config]) => [mode, config.file]),
-        ['writing', writingFile],
+        ['writing', writingFile], ['equipment', './data/equipment.json'], ['final', './data/final-exam.json'],
       ].map(async ([mode, file]) => {
         const response = await fetch(file);
         if (!response.ok) throw new Error('教材を取得できませんでした。');
         return [mode, await response.json()];
       }));
       for (const [mode, items] of entries) {
-        if (mode === 'writing') {
+        if (mode === 'equipment') {
+          equipment = items;
+        } else if (mode === 'final') {
+          finalData = Exam.validateFinal(items);
+        } else if (mode === 'writing') {
           writingItems = Game.validateWriting(items);
         } else if (mode === 'reading') {
           passages = Game.validateReading(items);
@@ -507,17 +552,210 @@
       }
       validIds = new Set(questionIds);
       writingIds = new Set(writingItems.map(item => item.id));
-      const saved = Records.load(validIds, writingIds);
+      catalog = {
+        questions: new Map(Object.values(banks).flat().map(item => [item.id, item])),
+        passages: new Map(passages.map(item => [item.id, item])),
+        writing: new Map(writingItems.map(item => [item.id, item])),
+      };
+      const saved = Records.load(validIds, writingIds, new Set(catalog.passages.keys()));
       progress = saved.data;
+      if (unlock(progress, null).length && !saved.issue) saveProgress();
+      prepareFilters();
       if (saved.issue === 'invalid') notify('保存済みの記録を読み込めなかったため、新しい記録で開始します。');
       if (saved.issue === 'unavailable') notify('端末の保存領域にアクセスできません。学習記録はJSONで保存できます。');
       setText('home-status', '目安は1日30分。好きなペースで進めよう。');
-      for (const id of [...gameButtons.map(([id]) => id), 'quest-open', 'sound', 'review-open', 'records-open']) byId(id).disabled = false;
+      for (const id of [...gameButtons.map(([id]) => id), 'quest-open', 'sound', 'review-open', 'records-open', 'collection-open', 'achievements-open', 'exam-open']) byId(id).disabled = false;
       updateSound();
       renderHome();
     } catch {
       setText('home-status', '教材を読み込めませんでした。通信を確認してページを開き直してください。');
     }
+  }
+
+  function unlock(data, date) {
+    const added = Collection.unlocks(equipment.items, Collection.metrics(data, catalog), data.collection.earned);
+    for (const item of added) data.collection.earned[item.achievementId] = date ??
+      (item.id === equipment.finalId ? data.collection.final.date : null);
+    return added;
+  }
+
+  function rewardSound() {
+    if (!progress.audio || !AudioGuide.idle()) return;
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    try {
+      audioContext ||= new Context();
+      audioContext.resume().catch(() => {});
+      [523, 659, 784].forEach((hz, index) => {
+        const start = audioContext.currentTime + index * 0.075;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = 'triangle';
+        oscillator.frequency.value = hz;
+        gain.gain.setValueAtTime(0.045, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.12);
+        oscillator.connect(gain).connect(audioContext.destination);
+        oscillator.start(start);
+        oscillator.stop(start + 0.13);
+      });
+    } catch { /* Audio is optional. */ }
+  }
+
+  function saveLearning() {
+    const added = unlock(progress, Collection.today());
+    const saved = saveProgress();
+    if (!saved || !added.length) return;
+    const dialog = byId('reward-dialog');
+    const list = byId('reward-list');
+    list.replaceChildren();
+    for (const item of added) addText(list, 'li', `${item.name} ／ ${item.achievement}`);
+    dialog.showModal();
+    rewardSound();
+  }
+
+  function collectionRows() {
+    const values = Collection.metrics(progress, catalog);
+    return equipment.items.map(item => ({
+      item, value: values[item.condition.metric], earned: Object.hasOwn(progress.collection.earned, item.achievementId),
+    }));
+  }
+
+  function byNear(a, b) {
+    return Number(a.earned) - Number(b.earned) ||
+      b.value / b.item.condition.target - a.value / a.item.condition.target || a.item.number - b.item.number;
+  }
+
+  function prepareFilters() {
+    const options = (id, rows) => {
+      const select = byId(id);
+      select.replaceChildren(new Option('すべて', ''), ...rows.map(([key, label]) => new Option(label, key)));
+    };
+    options('collection-series', [...equipment.groups.map(group => [group.series, group.series]), ['最終試練', '最終試練']]);
+    options('collection-rarity', Object.entries(equipment.rarities));
+  }
+
+  function showCollection(achievements = false) {
+    achievementView = achievements;
+    byId('collection-order').value = achievements ? 'near' : 'number';
+    for (const id of ['collection-series', 'collection-rarity', 'collection-state']) byId(id).value = '';
+    setText('collection-title', achievements ? '実績一覧' : '装備図鑑');
+    renderCollection();
+    show('collection');
+  }
+
+  function renderCollection() {
+    const state = progress.collection;
+    const ordinary = Collection.ordinaryCount(state, equipment);
+    setText('collection-count', `通常 ${ordinary} / ${equipment.ordinaryCount}　最終 ${state.final ? 1 : 0} / 1`);
+    const proof = byId('collection-proof');
+    proof.hidden = !state.final;
+    proof.textContent = state.final
+      ? `GAME COMPLETE · 完全攻略証明　${state.final.date}　読解 ${state.final.reading}/30・聴解 ${state.final.listening}/30（EIKEN QUEST アプリ内の達成証）` : '';
+    const list = byId('collection-list');
+    list.replaceChildren();
+    const filter = id => byId(id).value;
+    const rows = collectionRows().filter(({ item, earned }) =>
+      (!filter('collection-series') || item.series === filter('collection-series')) &&
+      (!filter('collection-rarity') || item.rarity === filter('collection-rarity')) &&
+      (!filter('collection-state') || earned === (filter('collection-state') === 'earned')));
+    if (filter('collection-order') === 'near') rows.sort(byNear);
+    if (!rows.length) addText(list, 'p', '条件に合う装備はありません。');
+    for (const { item, value, earned } of rows) {
+      const card = addText(list, 'article', '', { className: 'equipment-card' });
+      const sprite = addText(card, 'span', '', { className: `equipment-sprite${earned ? '' : ' locked'}` });
+      sprite.setAttribute('aria-hidden', 'true');
+      sprite.style.backgroundPosition = `${100 * item.sprite.col / (equipment.spriteSheet.columns - 1)}% ${100 * item.sprite.row / (equipment.spriteSheet.rows - 1)}%`;
+      const body = addText(card, 'div', '');
+      addText(body, 'h2', `No.${String(item.number).padStart(3, '0')} ${achievementView ? item.achievement : item.name}`);
+      addText(body, 'p', achievementView ? item.name : item.achievement);
+      addText(body, 'p', `${item.series} · ${equipment.rarities[item.rarity]}`);
+      const condition = addText(card, 'div', '', { className: 'condition' });
+      addText(condition, 'p', item.condition.description);
+      addText(condition, 'p', `${value} / ${item.condition.target} · 残り ${Math.max(0, item.condition.target - value)}`);
+      const date = state.earned[item.achievementId];
+      addText(condition, 'p', earned ? `解除済み · ${date || '旧記録から引き継ぎ（日付なし）'}` : '🔒 未解除');
+      if (item.id === equipment.finalId) {
+        const start = makeButton(state.final ? '最終試練を再挑戦' : '最終試練へ', () => openExam(true));
+        start.disabled = ordinary < equipment.ordinaryCount;
+        condition.append(start);
+      } else if (!earned) condition.append(makeButton('対応する学習へ', () => goToAchievement(item)));
+    }
+  }
+
+  function goToAchievement(item) {
+    const { metric } = item.condition;
+    const order = metric.startsWith('spaced') ? 'mastery' : 'new';
+    if (/Practice|practiceExam/.test(metric)) { show('exam-entry'); return; }
+    if (item.category === 'writing') {
+      const type = metric.includes('Email') ? 'email' : 'opinion';
+      const choices = writingItems.filter(q => q.type === type);
+      showWriting(choices.find(q => !progress.collection.writing[q.id]) || choices[0]);
+      return;
+    }
+    if (item.category === 'reading') {
+      const type = { perfectNoticePassages: 'notice', perfectEmailPassages: 'email', perfectStoryPassages: 'story' }[metric];
+      const choices = passages.filter(p => !type || p.type === type);
+      const s = progress.collection;
+      const chosen = choices.find(p => type ? !s.passages[p.id] :
+        metric === 'distinctCompletedPassages' ? !Object.hasOwn(s.passages, p.id) :
+          p.questions.some(q => !s.questions[q.id]?.c));
+      startStage('reading', chosen || choices[0], order);
+      return;
+    }
+    const mode = /Contextual/.test(metric) ? 'contextual' : /Conversation/.test(metric) ? 'conversation' :
+      /Grammar/.test(metric) || item.category === 'grammar' ? 'grammar' :
+      /Listening/.test(metric) || item.category === 'listening' ? 'listening' :
+      item.category === 'mixed' ? 'boss' : 'vocabulary';
+    byId('study-order').value = order;
+    const part = /Part([123])/.exec(metric)?.[1];
+    const focus = /Idioms/.test(metric) ? q => q.category === '熟語' : part ? q => q.part === Number(part) : undefined;
+    startStage(mode, undefined, order, focus);
+  }
+
+  function openExam(final) {
+    if (!progress || (final && Collection.ordinaryCount(progress.collection, equipment) < equipment.ordinaryCount)) return;
+    if (!progress.audio) { notify('試験を始める前に音声をONにしてください。'); return; }
+    if (final && !window.confirm('最終試練を始めますか？ 筆記65分、リスニング約25分です。中断後の再開はできません。')) return;
+    notify();
+    lastExamFinal = final;
+    show('exam');
+    exam.start(final ? finalData : { ...banks, reading: passages, writing: writingItems }, final);
+  }
+
+  function examDone(result, final) {
+    Collection.completeExam(progress.collection, equipment, result, final, Collection.today());
+    const report = byId('exam-report');
+    report.replaceChildren();
+    const s = progress.collection;
+    setText('exam-results-title', final ? s.final ? 'GAME COMPLETE' : '最終試練の結果' : '本番形式練習テストの結果');
+    addText(report, 'p', `読解 ${result.reading} / 30　聴解 ${result.listening} / 30`);
+    if (final) {
+      addText(report, 'p', Collection.qualifies(result) ? `完全攻略証明 · ${s.final.date}` :
+        '今回の合格条件は、時間内の提出、読解・聴解それぞれ27問、作文2題の目安語数と自己チェックです。');
+      if (s.final && !Collection.qualifies(result)) addText(report, 'p', `完全攻略証明 · ${s.final.date}`);
+    }
+    addText(report, 'p', 'アプリ内の結果です。英検公式の合否・CSEスコアは算出しません。');
+    for (const essay of result.essays) {
+      addText(report, 'h2', essay.item.type === 'email' ? 'Eメール返信' : '意見英作文');
+      addText(report, 'p', essay.text || '未解答', { className: 'passage-text', lang: 'en' });
+      addText(report, 'p', `${essay.words}語 ／ 目安 ${essay.item.minWords}〜${essay.item.maxWords}語`);
+      const list = addText(report, 'ul', '');
+      essay.item.checkpoints.forEach((check, i) => addText(list, 'li', `${essay.checks[i] ? '確認済み' : '未確認'} · ${check}`));
+    }
+    show('exam-results');
+    saveLearning();
+  }
+
+  const exam = Exam.mount({ button: makeButton, onDone: examDone, onLeave: () => goHomeFromExam(), sound: () => progress?.audio });
+  function goHomeFromExam() { renderHome(); show('home'); }
+  byId('exam-open').onclick = () => show('exam-entry');
+  byId('exam-start').onclick = () => openExam(false);
+  byId('final-home').onclick = () => openExam(true);
+  byId('exam-retry').onclick = () => openExam(lastExamFinal);
+  byId('collection-open').onclick = () => showCollection(false);
+  byId('achievements-open').onclick = () => showCollection(true);
+  for (const id of ['collection-series', 'collection-rarity', 'collection-state', 'collection-order']) {
+    byId(id).onchange = renderCollection;
   }
 
   function setUpOffline() {
@@ -536,9 +774,10 @@
   for (const id of ['sound', 'review-open', 'records-open']) byId(id).disabled = true;
   for (const [id, mode] of [
     ...gameButtons, ['review-start', 'vocabulary'], ['review-grammar-start', 'grammar'],
-    ['review-listening-start', 'listening'],
-  ]) byId(id).addEventListener('click', () => startStage(mode));
-  byId('restart').addEventListener('click', () => startStage(activeMode, activePassage));
+    ['review-listening-start', 'listening'], ['review-contextual-start', 'contextual'], ['review-conversation-start', 'conversation'],
+    ['contextual-start', 'contextual'], ['conversation-start', 'conversation'],
+  ]) byId(id).addEventListener('click', () => startStage(mode, undefined, id.startsWith('review-') ? 'review' : undefined));
+  byId('restart').addEventListener('click', () => startStage(activeMode, activePassage, activeOrder, activeFocus));
   for (const element of document.querySelectorAll('[data-home], #brand, #leave')) {
     element.addEventListener('click', goHome);
   }
@@ -553,6 +792,7 @@
     AudioGuide.stop();
     progress.audio = !progress.audio;
     updateSound();
+    if (screen === 'exam') exam.soundChanged();
     saveProgress();
   });
   byId('audio-word').addEventListener('click', () => {

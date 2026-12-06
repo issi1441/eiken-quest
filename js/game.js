@@ -3,7 +3,6 @@
 const Game = (() => {
   const STAGE_SIZE = 10;
   const POINTS_PER_LEVEL = 100;
-  const ENEMY_HP = 100;
   const QUESTION_FIELDS = [
     'id', 'grade', 'category', 'difficulty', 'question', 'correctAnswer',
     'translation', 'explanation',
@@ -13,6 +12,8 @@ const Game = (() => {
     vocabulary: ['example', 'exampleTranslation', 'audioText'],
     grammar: ['grammar'],
     listening: [],
+    contextual: [],
+    conversation: [],
   };
   const BLANK = '(　)';
 
@@ -20,8 +21,8 @@ const Game = (() => {
     return question.question.replace(BLANK, () => question.correctAnswer);
   }
 
-  function validateQuestions(questions, mode = 'vocabulary') {
-    if (!Array.isArray(questions) || questions.length < STAGE_SIZE) {
+  function validateQuestions(questions, mode = 'vocabulary', minimum = STAGE_SIZE) {
+    if (!Array.isArray(questions) || questions.length < minimum) {
       throw new Error('教材の問題数が不足しています。');
     }
     const fields = [...QUESTION_FIELDS, ...MODE_FIELDS[mode]];
@@ -35,7 +36,7 @@ const Game = (() => {
         new Set(question.choices).size !== question.choices.length ||
         !question.choices.every(choice => typeof choice === 'string' && choice.trim()) ||
         !question.choices.includes(question.correctAnswer) ||
-        (mode === 'grammar' && question.question.split(BLANK).length !== 2) ||
+        (['grammar', 'contextual', 'conversation'].includes(mode) && question.question.split(BLANK).length !== 2) ||
         (mode === 'listening' && (!([1, 2, 3].includes(question.part)) ||
           !Array.isArray(question.script) || !question.script.length ||
           !question.script.every(line => line && nonempty(line.text) && nonempty(line.speaker))))) {
@@ -125,7 +126,6 @@ const Game = (() => {
         choices: shuffle(question.choices, random),
       })),
       index: 0,
-      hp: ENEMY_HP,
       combo: 0,
       answers: [],
       bestCombo: 0,
@@ -145,12 +145,10 @@ const Game = (() => {
     const correct = choice === question.correctAnswer;
     stage.combo = correct ? stage.combo + 1 : 0;
     const earned = correct ? 10 + 2 * (stage.combo - 1) : 0;
-    const damage = correct ? Math.min(stage.hp, 10 + Math.min(stage.combo - 1, 5) * 2) : 0;
-    stage.hp -= damage;
     stage.xp += earned;
     stage.correct += Number(correct);
     stage.bestCombo = Math.max(stage.bestCombo, stage.combo);
-    const result = { id: question.id, correct, earned, damage };
+    const result = { id: question.id, correct, earned };
     stage.answers.push({ question, choice, correct });
     return result;
   }
@@ -176,8 +174,8 @@ const Game = (() => {
   }
 
   return Object.freeze({
-    STAGE_SIZE, ENEMY_HP, validateQuestions, validateReading, validateWriting, countWords,
+    STAGE_SIZE, validateQuestions, validateReading, validateWriting, countWords,
     completeSentence, createStage, createListeningStage, createBossStage, prepareStage,
-    answer, advance, level, daysUntilExam,
+    answer, advance, level, daysUntilExam, shuffle,
   });
 })();

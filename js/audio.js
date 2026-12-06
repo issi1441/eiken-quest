@@ -4,6 +4,7 @@ const AudioGuide = (() => {
   let active;
   let player;
   function recordingSource(question, originalChoices) {
+    if (/^final-l0(?:[012][0-9]|30)$/.test(question.id)) return `./audio/${question.id}.mp3?voice=male-v1`;
     if (!/^l[0-9]{3}$/.test(question.id)) return null;
     if (question.part !== 1) return `./audio/${question.id}.mp3?voice=male-v1`;
     const order = question.choices.map(choice => originalChoices.indexOf(choice));
@@ -11,7 +12,7 @@ const AudioGuide = (() => {
     return `./audio/${question.id}-${order.join('')}.mp3?voice=male-v1`;
   }
 
-  function playRecording(question, originalChoices, onError) {
+  function playRecording(question, originalChoices, onError, onEnd = () => {}) {
     try {
       const source = recordingSource(question, originalChoices);
       if (!source || typeof Audio !== 'function') return false;
@@ -27,7 +28,11 @@ const AudioGuide = (() => {
         },
       };
       active = playback;
-      player.onended = () => { if (active === playback) stop(); };
+      player.onended = () => {
+        if (active !== playback) return;
+        stop();
+        onEnd();
+      };
       const fail = () => {
         if (active !== playback) return;
         stop();
@@ -99,5 +104,5 @@ const AudioGuide = (() => {
     return speakSequence([{ text }], onError);
   }
 
-  return Object.freeze({ playRecording, speak, speakSequence, stop });
+  return Object.freeze({ idle: () => !active, playRecording, speak, speakSequence, stop });
 })();

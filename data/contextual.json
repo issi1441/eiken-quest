@@ -1,0 +1,242 @@
+[
+  {
+    "id": "cv001",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "The bus was very crowded, so I decided to (　) to school instead.",
+    "choices": [
+      "walk",
+      "lend",
+      "collect",
+      "invite"
+    ],
+    "correctAnswer": "walk",
+    "translation": "バスがとても混んでいたので、代わりに歩いて学校へ行くことにしました。",
+    "explanation": "通学方法として walk が適切。"
+  },
+  {
+    "id": "cv002",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "My sister wants to be a nurse because she likes to (　) sick people.",
+    "choices": [
+      "help",
+      "hide",
+      "lose",
+      "borrow"
+    ],
+    "correctAnswer": "help",
+    "translation": "妹は病気の人を助けるのが好きなので看護師になりたいです。",
+    "explanation": "help 人 は「人を助ける」。"
+  },
+  {
+    "id": "cv003",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "The library is (　) today. Let's go there tomorrow.",
+    "choices": [
+      "closed",
+      "hungry",
+      "heavy",
+      "round"
+    ],
+    "correctAnswer": "closed",
+    "translation": "図書館は今日は閉まっています。明日行きましょう。",
+    "explanation": "明日行く理由として closed が適切。"
+  },
+  {
+    "id": "cv004",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "I couldn't find my wallet, so I (　) it everywhere in my room.",
+    "choices": [
+      "looked for",
+      "took off",
+      "gave up",
+      "turned on"
+    ],
+    "correctAnswer": "looked for",
+    "translation": "財布が見つからなかったので、部屋中を探しました。",
+    "explanation": "look for は「探す」。"
+  },
+  {
+    "id": "cv005",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "Our teacher gave us some good (　) about how to study English.",
+    "choices": [
+      "advice",
+      "weather",
+      "furniture",
+      "traffic"
+    ],
+    "correctAnswer": "advice",
+    "translation": "先生は英語の勉強方法について良い助言をくれました。",
+    "explanation": "advice は助言。some advice と使う。"
+  },
+  {
+    "id": "cv006",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "Please (　) your shoes before you enter this room.",
+    "choices": [
+      "take off",
+      "look after",
+      "turn on",
+      "find out"
+    ],
+    "correctAnswer": "take off",
+    "translation": "この部屋に入る前に靴を脱いでください。",
+    "explanation": "take off one's shoes は靴を脱ぐこと。"
+  },
+  {
+    "id": "cv007",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "It took me two hours to (　) the picture, but now it is ready.",
+    "choices": [
+      "finish",
+      "lend",
+      "arrive",
+      "forget"
+    ],
+    "correctAnswer": "finish",
+    "translation": "絵を仕上げるのに2時間かかりましたが、もう完成しました。",
+    "explanation": "finish は終えること。"
+  },
+  {
+    "id": "cv008",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "This box is too heavy for me to (　) alone. Can you help me?",
+    "choices": [
+      "carry",
+      "hear",
+      "teach",
+      "cook"
+    ],
+    "correctAnswer": "carry",
+    "translation": "この箱は一人で運ぶには重すぎます。手伝ってくれますか。",
+    "explanation": "重い箱を運ぶので carry。"
+  },
+  {
+    "id": "cv009",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "My brother has a cold, so he should (　) at home today.",
+    "choices": [
+      "rest",
+      "shout",
+      "collect",
+      "arrive"
+    ],
+    "correctAnswer": "rest",
+    "translation": "兄は風邪をひいているので今日は家で休むべきです。",
+    "explanation": "rest は休むこと。"
+  },
+  {
+    "id": "cv010",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "We missed the first train, but (　) the next one arrived soon.",
+    "choices": [
+      "luckily",
+      "quietly",
+      "slowly",
+      "yesterday"
+    ],
+    "correctAnswer": "luckily",
+    "translation": "最初の電車に乗り遅れましたが、幸い次の電車はすぐに来ました。",
+    "explanation": "luckily は幸運にも。"
+  },
+  {
+    "id": "cv011",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "I want to buy this shirt, but I don't have (　) money.",
+    "choices": [
+      "enough",
+      "both",
+      "each",
+      "every"
+    ],
+    "correctAnswer": "enough",
+    "translation": "このシャツを買いたいのですが、お金が十分にありません。",
+    "explanation": "enough money は十分なお金。"
+  },
+  {
+    "id": "cv012",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "There were no empty seats, so we had to (　) during the concert.",
+    "choices": [
+      "stand",
+      "swim",
+      "write",
+      "cook"
+    ],
+    "correctAnswer": "stand",
+    "translation": "空席がなかったので、コンサート中は立っていなければなりませんでした。",
+    "explanation": "席がないので stand。"
+  },
+  {
+    "id": "cv013",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "Ken didn't understand the question, so he asked his teacher to (　) it again.",
+    "choices": [
+      "explain",
+      "wear",
+      "plant",
+      "close"
+    ],
+    "correctAnswer": "explain",
+    "translation": "ケンは問題が理解できなかったので、先生にもう一度説明してもらいました。",
+    "explanation": "explain は説明すること。"
+  },
+  {
+    "id": "cv014",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "Mia loves animals. She often (　) her dog for a walk after dinner.",
+    "choices": [
+      "takes",
+      "makes",
+      "puts",
+      "keeps"
+    ],
+    "correctAnswer": "takes",
+    "translation": "ミアは動物が大好きです。よく夕食後に犬を散歩に連れて行きます。",
+    "explanation": "take one's dog for a walk で犬を散歩に連れて行く。"
+  },
+  {
+    "id": "cv015",
+    "grade": "3",
+    "category": "語句空所補充",
+    "difficulty": "標準",
+    "question": "I don't know the answer, but I'll try to (　) by reading this book.",
+    "choices": [
+      "find out",
+      "take off",
+      "turn down",
+      "come back"
+    ],
+    "correctAnswer": "find out",
+    "translation": "答えは分かりませんが、この本を読んで調べてみます。",
+    "explanation": "find out は調べて知ること。"
+  }
+]

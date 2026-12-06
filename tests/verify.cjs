@@ -12,6 +12,10 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const questions = JSON.parse(read('data/vocabulary.json'));
 const grammar = JSON.parse(read('data/grammar.json'));
 const listening = JSON.parse(read('data/listening.json'));
+const equipment = JSON.parse(read('data/equipment.json'));
+const finalExam = JSON.parse(read('data/final-exam.json'));
+const contextual = JSON.parse(read('data/contextual.json'));
+const conversation = JSON.parse(read('data/conversation.json'));
 const passages = JSON.parse(read('data/reading.json'));
 const writing = JSON.parse(read('data/writing.json'));
 const readingQuestions = passages.flatMap(passage => passage.questions);
@@ -22,8 +26,8 @@ const scope = 'https://example.test/eiken-quest/';
 
 function gameContext(localStorage) {
   const context = vm.createContext({ localStorage });
-  vm.runInContext(read('js/game.js') + '\n' + read('js/storage.js'), context);
-  return vm.runInContext('({ Game, Records })', context);
+  vm.runInContext(['js/game.js', 'js/collection.js', 'js/storage.js', 'js/exam.js'].map(read).join('\n'), context);
+  return vm.runInContext('({ Game, Records, Collection, Exam })', context);
 }
 
 const { Game } = gameContext();
@@ -32,7 +36,7 @@ const current = stage => stage.questions[stage.index];
 const wrong = question => question.choices.find(choice => choice !== question.correctAnswer);
 
 test('JavaScript syntax and JSON structure', () => {
-  for (const file of ['js/app.js', 'js/game.js', 'js/storage.js', 'js/audio.js', 'sw.js']) {
+  for (const file of ['js/app.js', 'js/game.js', 'js/collection.js', 'js/exam.js', 'js/storage.js', 'js/audio.js', 'sw.js']) {
     execFileSync(process.execPath, ['--check', path.join(root, file)]);
   }
   assert.equal(JSON.parse(read('manifest.webmanifest')).display, 'standalone');
@@ -141,30 +145,30 @@ test('Grammar uses the same scoring rules and prioritizes only its own review ID
   assert.equal(stage.questions.length, 10);
   assert.ok(stage.questions.every(item => ids.has(item.id) && /^g/.test(item.id)));
   const result = Game.answer(stage, current(stage).correctAnswer);
-  assert.equal(result.damage, 10);
+  assert.equal(stage.answers.length, 1);
   assert.equal(result.earned, 10);
   assert.equal(stage.combo, 1);
   assert.equal(Game.answer(stage, current(stage).correctAnswer), null);
 });
 
-test('Grading, HP, combo, XP, level, invalid choices and duplicate guards', () => {
+test('Grading, progress, combo, XP, level, invalid choices and duplicate guards', () => {
   const stage = makeStage();
   assert.equal(Game.advance(stage), false);
   assert.equal(Game.answer(stage, 'invalid'), null);
   assert.equal(Game.answer(stage, current(stage).correctAnswer).earned, 10);
   assert.equal(Game.answer(stage, current(stage).correctAnswer), null);
-  assert.equal(stage.hp, 90);
+  assert.equal(stage.answers.length, 1);
   assert.equal(stage.xp, 10);
   assert.equal(stage.combo, 1);
   assert.equal(Game.advance(stage), true);
   assert.equal(Game.advance(stage), false);
-  assert.equal(Game.answer(stage, current(stage).correctAnswer).damage, 12);
+  assert.equal(Game.answer(stage, current(stage).correctAnswer).earned, 12);
   assert.equal(stage.xp, 22);
   Game.advance(stage);
   assert.equal(Game.answer(stage, wrong(current(stage))).correct, false);
   assert.equal(stage.combo, 0);
   assert.equal(stage.bestCombo, 2);
-  assert.equal(stage.hp, 78);
+  assert.equal(stage.answers.length, 3);
   Game.advance(stage);
   assert.equal(Game.answer(stage, current(stage).correctAnswer).earned, 10);
   assert.equal(Game.level(99), 1);
@@ -181,7 +185,7 @@ test('All-correct and all-incorrect sessions finish after exactly ten questions'
       assert.equal(Game.advance(stage), true);
     }
     assert.equal(stage.finished, true);
-    assert.equal(stage.hp, allCorrect ? 0 : 100);
+    assert.equal(stage.answers.length, 10);
     assert.equal(stage.xp, allCorrect ? 190 : 0);
     assert.equal(stage.correct, allCorrect ? 10 : 0);
     assert.equal(Game.answer(stage, current(stage).correctAnswer), null);
@@ -222,10 +226,11 @@ test('Legacy version 1 and 2 data preserve progress, and version 3 validates dra
     version: 1, xp: 224, stages: 2, bestCombo: 9,
     answered: 23, correct: 19, review: ['q01', 'q09'], audio: false,
   };
-  const { Records } = gameContext({ getItem: () => JSON.stringify(old) });
+  const { Records, Collection } = gameContext({ getItem: () => JSON.stringify(old) });
   const empty = { answered: 0, correct: 0, stages: 0 };
   const migrated = {
-    ...old, version: 3, grammar: empty, listening: empty, reading: empty, bossStages: 0, drafts: {},
+    ...old, version: 4, grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
+    bossStages: 0, drafts: {}, collection: JSON.parse(JSON.stringify(Collection.fresh())),
   };
   const normalized = value => JSON.parse(Records.serialize(value));
   assert.deepEqual(normalized(Records.load(ids).data), migrated);
@@ -245,6 +250,7 @@ test('Legacy version 1 and 2 data preserve progress, and version 3 validates dra
     drafts: { we01: { text: 'My reply.', completed: true } },
   };
   assert.deepEqual(normalized(Records.parse(JSON.stringify(updated), ids, writingIds)), updated);
+  assert.deepEqual(normalized(Records.parse(JSON.stringify({ ...updated, version: 3 }), ids, writingIds)), updated);
   assert.deepEqual(normalized(Records.fieldStats(updated, 'vocabulary')), { stages: 2, answered: 26, correct: 19 });
   assert.throws(() => Records.parse(JSON.stringify({
     ...updated, drafts: { we01: { text: 'a'.repeat(3001), completed: false } },
@@ -373,8 +379,8 @@ function worker(source, cacheStore, failInstall = false) {
           },
           match: async url => {
             if (!cache.has(url)) return undefined;
-            if (url.endsWith('/data/listening-audio.json')) {
-              return new Response(read('data/listening-audio.json'));
+            if (/\/data\/(listening|final)-audio\.json$/.test(url)) {
+              return new Response(read(`data/${url.split('/').at(-1)}`));
             }
             if (url.includes('/audio/')) {
               return new Response(fs.readFileSync(path.join(root, new URL(url).pathname.split('/').slice(-2).join('/'))));
@@ -445,7 +451,7 @@ test('Cached listening media supports Safari-style byte-range requests', async (
 test('Cache replacement preserves unrelated caches and the old cache on failed install', async () => {
   const other = 'another-app';
   const storage = new Map([[other, new Map()]]);
-  const oldKey = `eiken-quest:${scope}:step07-v4`;
+  const oldKey = `eiken-quest:${scope}:step07-v5`;
   storage.set(oldKey, new Map());
   const updateSource = workerSource;
   await assert.rejects(worker(updateSource, storage, true).run('install'));
@@ -458,4 +464,128 @@ test('Cache replacement preserves unrelated caches and the old cache on failed i
   assert.ok(storage.has(other));
   assert.equal(storage.has(oldKey), false);
   assert.ok(update.claimed());
+});
+
+const { Collection, Exam, Records } = gameContext({ getItem: () => null });
+const collectionQuestions = new Map(Object.entries({
+  vocabulary: questions, grammar, listening, contextual, conversation, reading: readingQuestions,
+}).flatMap(([mode, bank]) => bank.map(q => [q.id, { ...q, mode }])));
+const catalog = { questions: collectionQuestions, passages: new Map(passages.map(p => [p.id, p])),
+  writing: new Map(writing.map(q => [q.id, q])) };
+
+test('Equipment catalogue matches every atlas cell, condition and achievable target', () => {
+  assert.equal(equipment.items.length, 101);
+  assert.equal(equipment.groups.length, 10);
+  assert.equal(new Set(equipment.items.map(q => q.id)).size, 101);
+  assert.equal(new Set(equipment.items.map(q => q.achievementId)).size, 101);
+  assert.equal(new Set(equipment.items.map(q => q.condition.metric)).size, 38);
+  const atlas = read('icons/equipment-atlas.svg');
+  assert.match(atlas, /viewBox="0 0 320 352"/);
+  assert.equal([...atlas.matchAll(/<g id="eq/g)].length, 101);
+  const rarities = {};
+  for (const [i, item] of equipment.items.entries()) {
+    const { col, row } = item.sprite;
+    assert.equal(item.number, i + 1);
+    assert.equal(col, i % 10);
+    assert.equal(row, Math.floor(i / 10));
+    assert.ok(atlas.includes(`id="${item.id}" transform="translate(${col * 32} ${row * 32})"`));
+    rarities[item.rarity] = (rarities[item.rarity] || 0) + 1;
+  }
+  assert.deepEqual(rarities, { normal: 30, rare: 30, epic: 20, legendary: 15, mythic: 5, ultimate: 1 });
+
+  const p = Records.load(new Set(collectionQuestions.keys())).data;
+  const state = p.collection;
+  const day = '2026-12-21';
+  for (const id of collectionQuestions.keys()) {
+    Collection.answer(state, id, true, false, '2026-12-01');
+    Collection.answer(state, id, true, true, '2026-12-02');
+  }
+  for (let i = 3; i <= 20; i++) for (let n = 0; n < 10; n++) {
+    Collection.answer(state, questions[0].id, true, true, `2026-12-${String(i).padStart(2, '0')}`);
+  }
+  for (const q of writing) assert.equal(Collection.submitWriting(state, q, q.sample, day), true);
+  for (const passage of passages) Collection.complete(state, 'reading', passage.questions.length, passage, passage.questions.length);
+  Object.assign(p, { stages: 80, answered: 1800, correct: 1800, bossStages: 3,
+    grammar: { stages: 5, answered: 69, correct: 69 }, listening: { stages: 8, answered: 90, correct: 90 }, reading: { stages: 5, answered: 20, correct: 20 } });
+  for (const mode of ['vocabulary', 'grammar', 'listening', 'boss']) Collection.complete(state, mode, 10);
+  Collection.completeExam(state, equipment, { reading: 26, listening: 24 }, false, day);
+  const good = { reading: 27, listening: 27, writing: true, inTime: true };
+  Collection.completeExam(state, equipment, good, true, day);
+  assert.equal(state.final, null);
+  const added = Collection.unlocks(equipment.items, Collection.metrics(p, catalog), state.earned);
+  assert.equal(added.length, 100);
+  for (const item of added) state.earned[item.achievementId] = day;
+  assert.equal(Collection.ordinaryCount(state, equipment), 100);
+  for (const fail of [{ reading: 26 }, { listening: 26 }, { writing: false }, { inTime: false }]) {
+    Collection.completeExam(state, equipment, { ...good, ...fail }, true, day);
+    assert.equal(state.final, null);
+  }
+  Collection.completeExam(state, equipment, good, true, day);
+  const final = Collection.unlocks(equipment.items, Collection.metrics(p, catalog), state.earned);
+  assert.equal(final.length, 1);
+  assert.equal(final[0].id, 'eq101');
+  state.earned.ach101 = day;
+  const payload = Records.serialize(p);
+  assert.equal(Records.serialize(Records.parse(payload, new Set(collectionQuestions.keys()), writingIds, new Set(catalog.passages.keys()))), payload);
+  Collection.completeExam(state, equipment, { ...good, inTime: false }, true, '2026-12-22');
+  assert.equal(state.final.date, day);
+  assert.equal(Collection.unlocks(equipment.items, Collection.metrics(p, catalog), state.earned).length, 0);
+  assert.throws(() => Records.parse(payload.replace('"ach101": "2026-12-21"', '"ach101": "2026-12-22"'),
+    new Set(collectionQuestions.keys()), writingIds, new Set(catalog.passages.keys())));
+});
+
+test('Calendar dates, mastery, writing eligibility and practice scores do not infer history', () => {
+  const p = Records.load(ids).data;
+  const s = p.collection;
+  assert.equal(Collection.today(new Date('2026-12-05T14:59:59Z')), '2026-12-05');
+  assert.equal(Collection.today(new Date('2026-12-05T15:00:00Z')), '2026-12-06');
+  for (let i = 0; i < 10; i++) Collection.answer(s, questions[0].id, true, true, '2026-12-05');
+  assert.equal(Collection.metrics(p, catalog).spacedMasteredIds, 0);
+  assert.equal(Collection.metrics(p, catalog).studyDays, 1);
+  Collection.answer(s, questions[0].id, true, true, '2026-12-06');
+  Collection.answer(s, questions[0].id, true, true, '2026-12-08');
+  assert.equal(Collection.metrics(p, catalog).spacedMasteredIds, 1);
+  assert.equal(Collection.metrics(p, catalog).distinctCorrectVocabulary, 1);
+  assert.equal(Collection.submitWriting(s, writing[0], 'Too short.', '2026-12-07'), false);
+  assert.equal(Collection.submitWriting(s, writing[0], writing[0].sample, '2026-12-09'), true);
+  assert.equal(Collection.submitWriting(s, writing[0], writing[0].sample, '2026-12-10'), true);
+  assert.equal(Collection.metrics(p, catalog).validEmailSubmissions, 1);
+  assert.equal(Collection.metrics(p, catalog).studyDays, 3);
+  Collection.completeExam(s, equipment, { reading: 30, listening: 23 }, false, '2026-12-10');
+  Collection.completeExam(s, equipment, { reading: 23, listening: 30 }, false, '2026-12-10');
+  assert.equal(Collection.metrics(p, catalog).practiceExamBoth80, 0);
+  assert.equal(Collection.metrics(p, catalog).bestPracticeReadingCorrect, 30);
+  Collection.complete(s, 'grammar', 8);
+  Collection.complete(s, 'grammar', 3);
+  assert.equal(Collection.metrics(p, catalog).bestGrammarQuestCorrect, 8);
+});
+
+test('Exam uses whole passages, distinct final materials and grades blanks and self-checks', () => {
+  assert.equal(Game.validateQuestions(contextual, 'contextual').length, 15);
+  assert.equal(Game.validateQuestions(conversation, 'conversation').length, 20);
+  assert.equal(Exam.validateFinal(finalExam), finalExam);
+  const standard = { contextual, conversation, reading: passages, writing, listening };
+  assert.equal(new Set([...collectionQuestions.keys()]).size, 219);
+  for (let i = 0; i < 10; i++) {
+    const practice = Exam.create(standard, false, 0);
+    const long = practice.written.filter(item => item.passage);
+    assert.equal(long.length, 10);
+    for (const passage of new Set(long.map(q => q.passage))) {
+      assert.equal(long.filter(q => q.passage === passage).length, passage.questions.length);
+    }
+    assert.equal(practice.deadline, 65 * 60000);
+  }
+  const final = Exam.create(finalExam, true, 0);
+  assert.equal(final.written.length + final.listening.length, 62);
+  for (const q of [...final.written, ...final.listening]) assert.ok(!collectionQuestions.has(q.id));
+  for (const q of final.written) final.answers[q.id] = q.writing ? q.sample : q.correctAnswer;
+  for (const q of final.listening.slice(0, 27)) final.answers[q.id] = q.correctAnswer;
+  assert.equal(Exam.grade(final).reading, 30);
+  assert.equal(Exam.grade(final).listening, 27);
+  assert.equal(Exam.grade(final).writing, false);
+  for (const q of final.written.filter(q => q.writing)) final.checks[q.id] = q.checkpoints.map(() => true);
+  assert.equal(Exam.grade(final).writing, true);
+  const audio = JSON.parse(read('data/final-audio.json'));
+  assert.equal(audio.length, 30);
+  for (const q of final.listening) assert.ok(audio.includes(`./audio/${q.id}.mp3`));
 });

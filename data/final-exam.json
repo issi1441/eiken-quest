@@ -1,0 +1,1247 @@
+{
+  "contextual": [
+    {
+      "id": "final-cv01",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "We took an umbrella because the sky was getting (　).",
+      "choices": [
+        "sweet",
+        "empty",
+        "clean",
+        "dark"
+      ],
+      "correctAnswer": "dark",
+      "translation": "空が暗くなってきたので傘を持って行きました。",
+      "explanation": "雨の前に空が暗くなるという文脈です。"
+    },
+    {
+      "id": "final-cv02",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "Please (　) the door quietly. The baby is asleep.",
+      "choices": [
+        "borrow",
+        "close",
+        "wash",
+        "draw"
+      ],
+      "correctAnswer": "close",
+      "translation": "赤ちゃんが寝ているので、静かにドアを閉めてください。",
+      "explanation": "close the door でドアを閉めるという意味です。"
+    },
+    {
+      "id": "final-cv03",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "I sent Aya a (　) to remind her about the meeting.",
+      "choices": [
+        "cloud",
+        "plate",
+        "message",
+        "bicycle"
+      ],
+      "correctAnswer": "message",
+      "translation": "会合のことを思い出してもらうため、アヤにメッセージを送りました。",
+      "explanation": "会合について連絡するために送れるのはメッセージです。"
+    },
+    {
+      "id": "final-cv04",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "The cookies smell delicious, but they are still too (　) to touch.",
+      "choices": [
+        "quick",
+        "deep",
+        "late",
+        "hot"
+      ],
+      "correctAnswer": "hot",
+      "translation": "クッキーはいい香りですが、まだ熱くて触れません。",
+      "explanation": "触れない理由として、熱さを示す hot が合います。"
+    },
+    {
+      "id": "final-cv05",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "I need to (　) my bicycle before I can ride it again.",
+      "choices": [
+        "return",
+        "invite",
+        "count",
+        "repair"
+      ],
+      "correctAnswer": "repair",
+      "translation": "また乗るためには自転車を修理しないといけません。",
+      "explanation": "再び乗れるようにするには repair が適切です。"
+    },
+    {
+      "id": "final-cv06",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "Our team (　) the match by one point.",
+      "choices": [
+        "grew",
+        "won",
+        "read",
+        "sang"
+      ],
+      "correctAnswer": "won",
+      "translation": "私たちのチームは１点差で試合に勝ちました。",
+      "explanation": "win a match の過去形 won を使います。"
+    },
+    {
+      "id": "final-cv07",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "The shop is on the (　) side of the river, so we must cross a bridge.",
+      "choices": [
+        "loud",
+        "other",
+        "simple",
+        "hungry"
+      ],
+      "correctAnswer": "other",
+      "translation": "店は川の向こう岸なので橋を渡らなければなりません。",
+      "explanation": "the other side は反対側です。"
+    },
+    {
+      "id": "final-cv08",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "The teacher asked us to (　) attention to the first line.",
+      "choices": [
+        "eat",
+        "pay",
+        "hold",
+        "break"
+      ],
+      "correctAnswer": "pay",
+      "translation": "先生は私たちに最初の行に注意するよう言いました。",
+      "explanation": "pay attention to は～に注意を払うという表現です。"
+    },
+    {
+      "id": "final-cv09",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "I wanted to bake bread, but we ran (　) of flour.",
+      "choices": [
+        "along",
+        "over",
+        "out",
+        "down"
+      ],
+      "correctAnswer": "out",
+      "translation": "パンを焼きたかったのですが、小麦粉を切らしていました。",
+      "explanation": "run out of は～を使い切るという表現です。"
+    },
+    {
+      "id": "final-cv10",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "The music was too loud, so Jo turned (　) the radio.",
+      "choices": [
+        "into",
+        "behind",
+        "across",
+        "down"
+      ],
+      "correctAnswer": "down",
+      "translation": "音楽が大きすぎたため、ジョーはラジオの音量を下げました。",
+      "explanation": "turn down は音量などを下げる意味です。"
+    },
+    {
+      "id": "final-cv11",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "I left home early in order to (　) the first bus.",
+      "choices": [
+        "paint",
+        "lend",
+        "push",
+        "catch"
+      ],
+      "correctAnswer": "catch",
+      "translation": "始発のバスに間に合うよう早く家を出ました。",
+      "explanation": "catch a bus はバスに間に合って乗ることです。"
+    },
+    {
+      "id": "final-cv12",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "The farmer grows vegetables and (　) them at the market.",
+      "choices": [
+        "carries on",
+        "sells",
+        "looks",
+        "watches"
+      ],
+      "correctAnswer": "sells",
+      "translation": "その農家は野菜を育て、市場で売っています。",
+      "explanation": "市場で野菜を売るので sells が適切です。"
+    },
+    {
+      "id": "final-cv13",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "You can use these scissors to (　) the paper.",
+      "choices": [
+        "pump",
+        "join",
+        "cut",
+        "taste"
+      ],
+      "correctAnswer": "cut",
+      "translation": "このはさみで紙を切れます。",
+      "explanation": "scissors ははさみで、紙を切るには cut を使います。"
+    },
+    {
+      "id": "final-cv14",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "I read the map to find the shortest (　) to the museum.",
+      "choices": [
+        "answer",
+        "glass",
+        "way",
+        "letter"
+      ],
+      "correctAnswer": "way",
+      "translation": "博物館までの最短の道を探すため地図を読みました。",
+      "explanation": "way to は～への道を表します。"
+    },
+    {
+      "id": "final-cv15",
+      "grade": "3",
+      "category": "cv",
+      "difficulty": "標準",
+      "question": "Miki was (　) of her brother when he finished the race.",
+      "choices": [
+        "proud",
+        "absent",
+        "ready",
+        "late"
+      ],
+      "correctAnswer": "proud",
+      "translation": "弟がレースを走り切ったとき、ミキは弟を誇りに思いました。",
+      "explanation": "be proud of は～を誇りに思うという表現です。"
+    }
+  ],
+  "conversation": [
+    {
+      "id": "final-c01",
+      "grade": "3",
+      "category": "c",
+      "difficulty": "標準",
+      "question": "A: Could you move your bag?\nB: (　) I'll put it on the floor.",
+      "choices": [
+        "Of course.",
+        "I need a new map.",
+        "It was open yesterday.",
+        "I don't know him."
+      ],
+      "correctAnswer": "Of course.",
+      "translation": "A：かばんをどけてもらえますか。 B：もちろん。床に置きます。",
+      "explanation": "依頼を受け入れ、その後に具体的な行動を伝えています。"
+    },
+    {
+      "id": "final-c02",
+      "grade": "3",
+      "category": "c",
+      "difficulty": "標準",
+      "question": "A: What does your uncle do?\nB: (　)",
+      "choices": [
+        "On Sunday.",
+        "He's my uncle.",
+        "For five years.",
+        "He's a cook."
+      ],
+      "correctAnswer": "He's a cook.",
+      "translation": "A：おじさんの職業は何ですか。 B：料理人です。",
+      "explanation": "What does ～ do? は職業を尋ねています。"
+    },
+    {
+      "id": "final-c03",
+      "grade": "3",
+      "category": "c",
+      "difficulty": "標準",
+      "question": "A: Which of these buses goes to the pool?\nB: (　) It leaves in five minutes.",
+      "choices": [
+        "Number six.",
+        "The pool is cold.",
+        "I left mine at home.",
+        "Two tickets, please."
+      ],
+      "correctAnswer": "Number six.",
+      "translation": "A：どのバスがプールへ行きますか。 B：６番です。あと５分で出ます。",
+      "explanation": "バスを特定する応答を選びます。"
+    },
+    {
+      "id": "final-c04",
+      "grade": "3",
+      "category": "c",
+      "difficulty": "標準",
+      "question": "A: (　)\nB: Just a little, please. I ate a big lunch.",
+      "choices": [
+        "Did you meet our teacher?",
+        "Is the paper on the floor?",
+        "Where is the kitchen?",
+        "Would you like some soup?"
+      ],
+      "correctAnswer": "Would you like some soup?",
+      "translation": "A：スープはいかがですか。 B：少しだけお願いします。昼食をたくさん食べました。",
+      "explanation": "昼食をたくさん食べたという理由は、食べ物の量とつながります。"
+    },
+    {
+      "id": "final-c05",
+      "grade": "3",
+      "category": "c",
+      "difficulty": "標準",
+      "question": "A: The office is closed on Friday.\nB: (　) Then I'll call on Thursday.",
+      "choices": [
+        "Happy birthday!",
+        "Thanks for telling me.",
+        "Congratulations!",
+        "It's nice to meet you."
+      ],
+      "correctAnswer": "Thanks for telling me.",
+      "translation": "A：事務所は金曜は休みです。 B：教えてくれてありがとう。では木曜に電話します。",
+      "explanation": "知らせへのお礼の後に、予定を変更しています。"
+    }
+  ],
+  "reading": [
+    {
+      "id": "final-rp1",
+      "grade": "3",
+      "type": "notice",
+      "title": "The River Room",
+      "passage": "The River Room will open on Sunday, February 7. Visitors can watch a short film about local fish at 11 a.m. and at 2 p.m. Each showing lasts twenty minutes. The room is small, so collect a free ticket at the front desk before entering. Children under twelve must come with an adult. The room closes at 4 p.m.",
+      "translation": "リバー・ルームは２月７日の日曜に開きます。地元の魚の短編映画を午前11時と午後２時に見られます。上映は各20分。部屋は小さいので入室前に受付で無料券を受け取ってください。12歳未満は大人と来てください。閉室は午後４時です。",
+      "questions": [
+        {
+          "id": "final-r01",
+          "question": "What are the two times for the film?",
+          "choices": [
+            "10 a.m. and 1 p.m.",
+            "Noon and 4 p.m.",
+            "11 a.m. and 2 p.m.",
+            "2 p.m. and 4 p.m."
+          ],
+          "correctAnswer": "11 a.m. and 2 p.m.",
+          "translation": "映画の開始時刻はいつですか。",
+          "explanation": "本文に午前11時と午後２時が示されています。"
+        },
+        {
+          "id": "final-r02",
+          "question": "What must visitors do before entering?",
+          "choices": [
+            "Pay for a film.",
+            "Bring a photograph.",
+            "Get a ticket at the front desk.",
+            "Watch the film online."
+          ],
+          "correctAnswer": "Get a ticket at the front desk.",
+          "translation": "来場者は入室前に何をしますか。",
+          "explanation": "受付で無料券を受け取ります。"
+        },
+        {
+          "id": "final-r03",
+          "question": "Can an eleven-year-old visit alone?",
+          "choices": [
+            "Yes, if the child has a ticket.",
+            "Yes, if the child comes early.",
+            "No, children are never allowed.",
+            "No, an adult must come too."
+          ],
+          "correctAnswer": "No, an adult must come too.",
+          "translation": "11歳の子が一人で来られますか。",
+          "explanation": "12歳未満は大人の同伴が必要です。"
+        }
+      ]
+    },
+    {
+      "id": "final-rp2",
+      "grade": "3",
+      "type": "email",
+      "title": "A Plan for Saturday",
+      "passage": "From: Leo\nTo: Haru\nHi Haru,\nWe planned to meet at the station on Saturday, but the road in front of it will be closed. Let's meet inside the post office at 9:15 instead. I have already bought our museum tickets, so you don't need to buy one. The museum cafe is closed this month. Please bring your lunch. After we eat, we can join the robot workshop. It starts at 1 p.m.\nSee you there,\nLeo",
+      "translation": "差出人レオ、宛先ハル。土曜は駅で待ち合わせる予定でしたが、駅前の道が通行止めになります。代わりに９時15分に郵便局の中で会いましょう。博物館の券はもう買ったので購入は不要です。今月カフェは休みなので昼食を持参してください。食後は午後１時開始のロボット講座に参加できます。ではまた。レオ",
+      "questions": [
+        {
+          "id": "final-r04",
+          "question": "Where will Leo and Haru meet?",
+          "choices": [
+            "In the workshop room.",
+            "Outside the station.",
+            "At the museum cafe.",
+            "Inside the post office."
+          ],
+          "correctAnswer": "Inside the post office.",
+          "translation": "二人はどこで待ち合わせますか。",
+          "explanation": "駅ではなく郵便局の中に変更されました。"
+        },
+        {
+          "id": "final-r05",
+          "question": "Why should Haru bring lunch?",
+          "choices": [
+            "The workshop ends late.",
+            "The museum cafe is closed.",
+            "Leo forgot to buy tickets.",
+            "Lunch is only sold at the station."
+          ],
+          "correctAnswer": "The museum cafe is closed.",
+          "translation": "ハルが昼食を持参するのはなぜですか。",
+          "explanation": "博物館のカフェは今月休みです。"
+        },
+        {
+          "id": "final-r06",
+          "question": "What can they do after eating?",
+          "choices": [
+            "Watch a film about fish.",
+            "Join a robot workshop.",
+            "Buy museum tickets.",
+            "Meet at the station."
+          ],
+          "correctAnswer": "Join a robot workshop.",
+          "translation": "食後に何ができますか。",
+          "explanation": "食後はロボット講座に参加できます。"
+        }
+      ]
+    },
+    {
+      "id": "final-rp3",
+      "grade": "3",
+      "type": "story",
+      "title": "The Windy Garden",
+      "passage": "Nana's class wanted to grow beans in the school garden. They planted seeds beside a low wall. At first, Nana wanted to put the plants next to the school door because it was easy to see them there. Her friend Ken explained that a strong wind often blew near the door. They decided to keep the plants beside the wall.\n\nTwo weeks later, some leaves had little holes. Nana thought the wind had broken them, but the teacher showed her a small insect on a leaf. Instead of using a chemical, the class covered the plants with a light net. By July, they had enough beans to share with the school kitchen. Nana wrote down their method so that next year's class could use it.",
+      "translation": "ナナのクラスは学校の庭で豆を育てることにし、低い壁のそばに種をまきました。最初、ナナは見やすい校舎の扉の横が良いと思いましたが、ケンは扉の近くには強い風がよく吹くと説明しました。二人は壁のそばに置くことにしました。\n\n２週間後、葉に小さな穴が開きました。ナナは風のせいだと思いましたが、先生が葉の上の小さな虫を見せました。クラスは薬剤を使わず、軽いネットをかぶせました。７月には給食室に分けられるほど豆が採れました。ナナは来年のクラスが使えるように方法を書き残しました。",
+      "questions": [
+        {
+          "id": "final-r07",
+          "question": "Why did Nana first want to put the plants by the door?",
+          "choices": [
+            "They would get more rain there.",
+            "There was no wind there.",
+            "It was easy to see them there.",
+            "There were already nets there."
+          ],
+          "correctAnswer": "It was easy to see them there.",
+          "translation": "ナナが最初、扉のそばを希望した理由は何ですか。",
+          "explanation": "扉のそばなら植物を見やすいと考えました。"
+        },
+        {
+          "id": "final-r08",
+          "question": "Where did they keep the plants?",
+          "choices": [
+            "Beside the low wall.",
+            "Under a classroom desk.",
+            "Inside the school kitchen.",
+            "Next to the door."
+          ],
+          "correctAnswer": "Beside the low wall.",
+          "translation": "植物はどこに置きましたか。",
+          "explanation": "強風を避けるため壁のそばに置きました。"
+        },
+        {
+          "id": "final-r09",
+          "question": "What did the class do about the holes in the leaves?",
+          "choices": [
+            "They covered the plants with a net.",
+            "They picked all the leaves.",
+            "They moved the plants indoors.",
+            "They used a chemical."
+          ],
+          "correctAnswer": "They covered the plants with a net.",
+          "translation": "葉の穴にクラスはどう対応しましたか。",
+          "explanation": "薬剤の代わりに軽いネットをかぶせました。"
+        },
+        {
+          "id": "final-r10",
+          "question": "Why did Nana write down what they did?",
+          "choices": [
+            "To tell people when the kitchen opened.",
+            "To remind herself where to plant flowers.",
+            "To help next year's class.",
+            "To ask Ken to buy some beans."
+          ],
+          "correctAnswer": "To help next year's class.",
+          "translation": "ナナはなぜ方法を書き残しましたか。",
+          "explanation": "来年のクラスが使えるようにするためです。"
+        }
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "id": "final-we01",
+      "grade": "3",
+      "type": "email",
+      "prompt": "Hi!\nOur school is having a sports day. What sport will you play? Who will watch you?\nYour friend,\nJamie",
+      "questions": [
+        "What sport will you play?",
+        "Who will watch you?"
+      ],
+      "sample": "I will play basketball with my classmates. My cousin will come to our school and watch the game.",
+      "checkpoints": [
+        "何のスポーツをするか",
+        "誰が見に来るか"
+      ],
+      "minWords": 15,
+      "maxWords": 25
+    },
+    {
+      "id": "final-wo01",
+      "grade": "3",
+      "type": "opinion",
+      "prompt": "Do you think students should learn how to cook?",
+      "sample": "Yes, I do. First, cooking helps students make healthy meals at home. Second, they can help their family when other people are busy after school.",
+      "checkpoints": [
+        "自分の意見がある",
+        "理由が1つある",
+        "別の理由がもう1つある"
+      ],
+      "minWords": 25,
+      "maxWords": 35
+    }
+  ],
+  "listening": [
+    {
+      "id": "final-l001",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Can you help me carry this chair?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "Sure. Where should I put it?",
+        "It costs five dollars.",
+        "I ate it yesterday."
+      ],
+      "correctAnswer": "Sure. Where should I put it?",
+      "translation": "この椅子を運ぶのを手伝えますか。",
+      "explanation": "運ぶ依頼を引き受け、置き場所を確認します。"
+    },
+    {
+      "id": "final-l002",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How long will you stay in Kobe?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "At the station.",
+        "With my aunt.",
+        "For three days."
+      ],
+      "correctAnswer": "For three days.",
+      "translation": "神戸にはどのくらい滞在しますか。",
+      "explanation": "How long には期間で答えます。"
+    },
+    {
+      "id": "final-l003",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Sorry I used your pen without asking."
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "That's all right. You can use it.",
+        "Yes, I know the answer.",
+        "It's half past eight."
+      ],
+      "correctAnswer": "That's all right. You can use it.",
+      "translation": "断らずペンを使ってごめんなさい。",
+      "explanation": "謝罪を受け入れる That's all right が合います。"
+    },
+    {
+      "id": "final-l004",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Why did you bring a jacket?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "Because the room might be cold.",
+        "Every Tuesday afternoon.",
+        "Blue and white, please."
+      ],
+      "correctAnswer": "Because the room might be cold.",
+      "translation": "なぜ上着を持ってきたのですか。",
+      "explanation": "Why に寒いかもしれないという理由で答えます。"
+    },
+    {
+      "id": "final-l005",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "May I sit next to you?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "I usually get up at six.",
+        "She's my sister.",
+        "Of course. This seat is free."
+      ],
+      "correctAnswer": "Of course. This seat is free.",
+      "translation": "隣に座ってもいいですか。",
+      "explanation": "許可を与え、席が空いていると伝えます。"
+    },
+    {
+      "id": "final-l006",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Have you finished your homework yet?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "I went there last year.",
+        "Three apples, please.",
+        "Not yet. I need ten more minutes."
+      ],
+      "correctAnswer": "Not yet. I need ten more minutes.",
+      "translation": "もう宿題を終えましたか。",
+      "explanation": "Not yet はまだ終えていないことを示します。"
+    },
+    {
+      "id": "final-l007",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Would you like to come to the concert?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "I lost my watch.",
+        "Not in that drawer.",
+        "Yes, I'd love to."
+      ],
+      "correctAnswer": "Yes, I'd love to.",
+      "translation": "コンサートに来たいですか。",
+      "explanation": "誘いを受ける応答を選びます。"
+    },
+    {
+      "id": "final-l008",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "What's the weather like today?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "It's near the bank.",
+        "He's already there.",
+        "It's sunny but cold."
+      ],
+      "correctAnswer": "It's sunny but cold.",
+      "translation": "今日はどんな天気ですか。",
+      "explanation": "晴れているが寒いという天気の説明です。"
+    },
+    {
+      "id": "final-l009",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How do you usually get to school?"
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "I walk there with my brother.",
+        "The last lesson ends at three.",
+        "My school has four classrooms."
+      ],
+      "correctAnswer": "I walk there with my brother.",
+      "translation": "普段どうやって通学しますか。",
+      "explanation": "移動手段を尋ねているので、歩いて行くと答えます。"
+    },
+    {
+      "id": "final-l010",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 1,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Thank you for bringing me some water."
+        }
+      ],
+      "question": "Choose the best response.",
+      "choices": [
+        "Let's turn left.",
+        "Twenty minutes ago.",
+        "You're welcome."
+      ],
+      "correctAnswer": "You're welcome.",
+      "translation": "水を持ってきてくれてありがとう。",
+      "explanation": "感謝への応答です。"
+    },
+    {
+      "id": "final-l011",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Are you free at noon?"
+        },
+        {
+          "speaker": "B",
+          "text": "No, I have a class. Can we meet at two?"
+        },
+        {
+          "speaker": "A",
+          "text": "Sure. I'll see you then."
+        }
+      ],
+      "question": "When will they meet?",
+      "choices": [
+        "At three.",
+        "At noon.",
+        "At two.",
+        "At ten."
+      ],
+      "correctAnswer": "At two.",
+      "translation": "A：正午は空いてる？ B：授業がある。２時に会える？ A：もちろん。またそのときに。",
+      "explanation": "正午は都合が悪く、２時で合意しています。"
+    },
+    {
+      "id": "final-l012",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I can't find my green notebook. Did I leave it on the desk?"
+        },
+        {
+          "speaker": "B",
+          "text": "It was there, but I put it on the shelf."
+        }
+      ],
+      "question": "Where is the notebook now?",
+      "choices": [
+        "Under the chair.",
+        "On the desk.",
+        "On the shelf.",
+        "In a bag."
+      ],
+      "correctAnswer": "On the shelf.",
+      "translation": "A：緑のノートが見つからない。机に置いたかな？ B：あったけど棚に移したよ。",
+      "explanation": "今の置き場所は棚です。"
+    },
+    {
+      "id": "final-l013",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Shall we buy apples or pears?"
+        },
+        {
+          "speaker": "B",
+          "text": "We have apples at home. Let's buy pears."
+        }
+      ],
+      "question": "What will they buy?",
+      "choices": [
+        "Apples.",
+        "Bananas.",
+        "Pears.",
+        "Oranges."
+      ],
+      "correctAnswer": "Pears.",
+      "translation": "A：りんごか梨を買おうか。 B：家にりんごがあるから梨を買おう。",
+      "explanation": "家にあるりんごは買い足さず、梨を選びます。"
+    },
+    {
+      "id": "final-l014",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "How was your bike ride?"
+        },
+        {
+          "speaker": "B",
+          "text": "I stayed at home because of the heavy rain."
+        }
+      ],
+      "question": "Why did the second speaker stay home?",
+      "choices": [
+        "It was raining heavily.",
+        "The speaker was ill.",
+        "The park was closed.",
+        "The bicycle broke."
+      ],
+      "correctAnswer": "It was raining heavily.",
+      "translation": "A：サイクリングはどうだった？ B：大雨で家にいたよ。",
+      "explanation": "because of の後に大雨が理由として出ています。"
+    },
+    {
+      "id": "final-l015",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "I need four copies of this picture. How much is each copy?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ten yen. There is no extra charge."
+        }
+      ],
+      "question": "How much will four copies cost?",
+      "choices": [
+        "Forty yen.",
+        "Ten yen.",
+        "Twenty yen.",
+        "Thirty yen."
+      ],
+      "correctAnswer": "Forty yen.",
+      "translation": "A：写真のコピーが４枚必要です。１枚いくらですか。 B：10円です。追加料金はありません。",
+      "explanation": "10円のコピー４枚で40円です。"
+    },
+    {
+      "id": "final-l016",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Will you go home by train?"
+        },
+        {
+          "speaker": "B",
+          "text": "The trains are late. My sister will pick me up by car."
+        }
+      ],
+      "question": "How will the second speaker go home?",
+      "choices": [
+        "By train.",
+        "By bike.",
+        "By car.",
+        "On foot."
+      ],
+      "correctAnswer": "By car.",
+      "translation": "A：電車で帰るの？ B：電車が遅れている。姉が車で迎えに来るよ。",
+      "explanation": "姉が車で迎えに来ます。"
+    },
+    {
+      "id": "final-l017",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Is our basketball game on Saturday?"
+        },
+        {
+          "speaker": "B",
+          "text": "It was on Saturday, but the gym will be busy then. We will play on Sunday instead."
+        }
+      ],
+      "question": "On what day will they play?",
+      "choices": [
+        "Monday.",
+        "Friday.",
+        "Sunday.",
+        "Saturday."
+      ],
+      "correctAnswer": "Sunday.",
+      "translation": "A：試合は土曜？ B：元は土曜だったけど体育館が使えないので、代わりに日曜にするよ。",
+      "explanation": "変更後は日曜日です。"
+    },
+    {
+      "id": "final-l018",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Should I bring my own lunch?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, but I'll bring drinks for both of us."
+        }
+      ],
+      "question": "What should the first speaker bring?",
+      "choices": [
+        "Lunch.",
+        "Both lunches.",
+        "A dictionary.",
+        "Drinks."
+      ],
+      "correctAnswer": "Lunch.",
+      "translation": "A：自分のお昼を持って行けばいい？ B：うん。飲み物は私が二人分持って行くよ。",
+      "explanation": "最初の人は昼食を持参します。"
+    },
+    {
+      "id": "final-l019",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Did you enjoy the music club?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes, I learned to play the drums. My friend played the piano."
+        }
+      ],
+      "question": "What did the second speaker learn to play?",
+      "choices": [
+        "The piano.",
+        "The guitar.",
+        "The drums.",
+        "The violin."
+      ],
+      "correctAnswer": "The drums.",
+      "translation": "A：音楽クラブは楽しかった？ B：うん。ドラムを習ったよ。友達はピアノを弾いたよ。",
+      "explanation": "２人目が習った楽器はドラムです。"
+    },
+    {
+      "id": "final-l020",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 2,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "When does the shop close?"
+        },
+        {
+          "speaker": "B",
+          "text": "At six on most days, but today it closes at five."
+        }
+      ],
+      "question": "When will the shop close today?",
+      "choices": [
+        "At seven.",
+        "At five.",
+        "At six.",
+        "At four."
+      ],
+      "correctAnswer": "At five.",
+      "translation": "A：店は何時に閉まる？ B：普段は６時だけど、今日は５時に閉まるよ。",
+      "explanation": "今日の閉店時刻は５時です。"
+    },
+    {
+      "id": "final-l021",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Pia wanted to go to the library on Tuesday, but the library was closed that day. She went on Wednesday and borrowed a book about plants."
+        }
+      ],
+      "question": "When did Pia visit the library?",
+      "choices": [
+        "Thursday.",
+        "Friday.",
+        "Wednesday.",
+        "Tuesday."
+      ],
+      "correctAnswer": "Wednesday.",
+      "translation": "ピアは火曜に図書館へ行きたかったのですが、休館だったので水曜に行き、植物の本を借りました。",
+      "explanation": "実際に行ったのは水曜日です。"
+    },
+    {
+      "id": "final-l022",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "The green bus leaves at nine and goes to the beach. The blue bus leaves at ten and goes to the museum. Matt wants to see old paintings. He will take the blue bus."
+        }
+      ],
+      "question": "Where is Matt going?",
+      "choices": [
+        "To the park.",
+        "To the airport.",
+        "To the beach.",
+        "To the museum."
+      ],
+      "correctAnswer": "To the museum.",
+      "translation": "緑のバスは９時に海岸へ、青いバスは10時に博物館へ行きます。古い絵を見たいマットは青いバスに乗ります。",
+      "explanation": "青いバスの行き先は博物館です。"
+    },
+    {
+      "id": "final-l023",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kim has two baskets. The small one is full of bread. She put the peaches in the large basket because the small one had no space."
+        }
+      ],
+      "question": "Where are the peaches?",
+      "choices": [
+        "On the table.",
+        "In the oven.",
+        "In the small basket.",
+        "In the large basket."
+      ],
+      "correctAnswer": "In the large basket.",
+      "translation": "キムにはかごが２つあります。小さいかごはパンでいっぱいなので、桃は大きいかごに入れました。",
+      "explanation": "桃を入れたのは大きいかごです。"
+    },
+    {
+      "id": "final-l024",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "The town will hold a morning walk in March. People should meet at the park entrance at eight. If it rains, the walk will take place the following week."
+        }
+      ],
+      "question": "Where should people meet?",
+      "choices": [
+        "At the town hall.",
+        "Inside a store.",
+        "At the bus stop.",
+        "At the park entrance."
+      ],
+      "correctAnswer": "At the park entrance.",
+      "translation": "３月に町の朝の散歩会があります。８時に公園入口集合です。雨なら翌週に行います。",
+      "explanation": "集合場所は公園入口です。"
+    },
+    {
+      "id": "final-l025",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Riku usually writes to his cousin on his computer. Yesterday his computer did not work, so he called his cousin instead."
+        }
+      ],
+      "question": "How did Riku contact his cousin yesterday?",
+      "choices": [
+        "By letter.",
+        "By phone.",
+        "In person.",
+        "By computer."
+      ],
+      "correctAnswer": "By phone.",
+      "translation": "リクは普段パソコンでいとこに連絡します。昨日はパソコンが使えなかったので電話しました。",
+      "explanation": "昨日の連絡手段は電話です。"
+    },
+    {
+      "id": "final-l026",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Ben planned to make ten sandwiches. He made six before he ran out of bread. His neighbor gave him some bread, and he made four more."
+        }
+      ],
+      "question": "How many sandwiches did Ben make altogether?",
+      "choices": [
+        "Six.",
+        "Fourteen.",
+        "Four.",
+        "Ten."
+      ],
+      "correctAnswer": "Ten.",
+      "translation": "ベンはサンドイッチを10個作る予定でした。６個作ってパンがなくなり、近所の人にパンをもらってあと４個作りました。",
+      "explanation": "６個と４個で合計10個です。"
+    },
+    {
+      "id": "final-l027",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "The art class starts at half past three. Students need a pencil, but the teacher will give them paper and paint. The class will end at five."
+        }
+      ],
+      "question": "What do students need to bring?",
+      "choices": [
+        "Paper.",
+        "A pencil.",
+        "A clock.",
+        "Paint."
+      ],
+      "correctAnswer": "A pencil.",
+      "translation": "美術の授業は３時半から５時までです。生徒は鉛筆が必要で、紙と絵の具は先生が配ります。",
+      "explanation": "持参するのは鉛筆です。"
+    },
+    {
+      "id": "final-l028",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Ava lives near a small river. In summer she goes there to count birds. Last Sunday she saw five ducks, two white birds, and one black bird."
+        }
+      ],
+      "question": "What does Ava do at the river in summer?",
+      "choices": [
+        "She catches fish.",
+        "She counts birds.",
+        "She collects rocks.",
+        "She swims."
+      ],
+      "correctAnswer": "She counts birds.",
+      "translation": "エイバは小川の近くに住み、夏は鳥を数えに行きます。先週の日曜はカモ５羽、白い鳥２羽と黒い鳥１羽を見ました。",
+      "explanation": "川に行く目的は鳥を数えることです。"
+    },
+    {
+      "id": "final-l029",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Before the trip, Sam put a sandwich in his bag. He did not pack a bottle of water because his teacher said the bus driver would give everyone water."
+        }
+      ],
+      "question": "Why didn't Sam pack water?",
+      "choices": [
+        "He preferred orange juice.",
+        "The driver would give them water.",
+        "There was no room in his bag.",
+        "He forgot the bottle at school."
+      ],
+      "correctAnswer": "The driver would give them water.",
+      "translation": "サムは遠足の前にサンドイッチをかばんに入れました。運転手が全員に水を渡すと先生が言ったので水は持参しませんでした。",
+      "explanation": "運転手から水がもらえるためです。"
+    },
+    {
+      "id": "final-l030",
+      "grade": "3",
+      "category": "リスニング",
+      "difficulty": "標準",
+      "part": 3,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Mia wanted to return a book on Friday, but it was in her brother's room. Her brother found it that evening. Mia returned the book on Saturday morning."
+        }
+      ],
+      "question": "When did Mia return the book?",
+      "choices": [
+        "Friday morning.",
+        "Friday evening.",
+        "Sunday morning.",
+        "Saturday morning."
+      ],
+      "correctAnswer": "Saturday morning.",
+      "translation": "ミアは金曜に本を返したかったのですが、弟の部屋にありました。弟がその晩見つけ、ミアは土曜の朝に返しました。",
+      "explanation": "実際に返したのは土曜の朝です。"
+    }
+  ]
+}

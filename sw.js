@@ -2,20 +2,22 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'step07-v5';
+const CACHE_NAME = CACHE_PREFIX + 'collection-v1';
 const AUDIO_REVISION = '?voice=male-v1';
 const AUDIO_INDEX = './data/listening-audio.json';
 const APP_FILES = [
   './', './index.html', './css/style.css', './js/app.js', './js/game.js',
-  './js/storage.js', './js/audio.js', './data/vocabulary.json', './data/grammar.json',
+  './js/collection.js', './js/exam.js', './js/storage.js', './js/audio.js', './data/vocabulary.json', './data/grammar.json',
   './data/listening.json', './data/reading.json', './data/writing.json',
+  './data/contextual.json', './data/conversation.json', './data/equipment.json',
+  './data/final-exam.json', './data/final-audio.json', './icons/equipment-atlas.svg',
   AUDIO_INDEX, './manifest.webmanifest', './icons/monster.svg', './icons/icon-192.png',
   './icons/icon-512.png',
 ];
 const scoped = path => new URL(path, self.registration.scope).href;
 const urls = new Set(APP_FILES.map(scoped));
 const audioRoot = scoped('./audio/');
-const audioFilename = /^l[0-9]{3}(?:-[0-2]{3})?\.mp3$/;
+const audioFilename = /^(?:l[0-9]{3}(?:-[0-2]{3})?|final-l0(?:[012][0-9]|30))\.mp3$/;
 
 function reloadRequest(path) {
   return new Request(scoped(path), { cache: 'reload' });
@@ -26,7 +28,9 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(APP_FILES.map(reloadRequest));
     const index = await cache.match(scoped(AUDIO_INDEX));
-    await cache.addAll((await index.json()).map(path => reloadRequest(path + AUDIO_REVISION)));
+    const finals = await cache.match(scoped('./data/final-audio.json'));
+    const sounds = [...await index.json(), ...await finals.json()];
+    await cache.addAll(sounds.map(path => reloadRequest(path + AUDIO_REVISION)));
   })());
 });
 

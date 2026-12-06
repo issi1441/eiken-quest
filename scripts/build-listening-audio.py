@@ -1,4 +1,5 @@
 """Build independently playable listening MP3s with local FFmpeg/Flite."""
+import argparse
 import itertools
 import json
 import pathlib
@@ -37,8 +38,10 @@ def encode(path, clips, gap=GAP):
            "-b:a", "96k", str(path), audio=pcm)
 
 
-def main():
-    questions = json.loads((ROOT / "data/listening.json").read_text())
+def main(final=False):
+    data = ROOT / "data"
+    questions = (json.loads((data / "final-exam.json").read_text())["listening"] if final
+                 else json.loads((data / "listening.json").read_text()))
     OUTPUT.mkdir(exist_ok=True)
     file_paths = []
     with tempfile.TemporaryDirectory(prefix="eiken-audio-") as temp:
@@ -48,7 +51,13 @@ def main():
             voices = dict(zip(speakers, itertools.cycle((DEFAULT_VOICE, PARTNER_VOICE))))
             lines = [synthesize(voices[line["speaker"]], line["text"], textfile)
                      for line in item["script"]]
-            if item["part"] == 1:
+            if final and item["part"] == 1:
+                path = OUTPUT / f"{item['id']}.mp3"
+                options = [synthesize(DEFAULT_VOICE, f"{number}. {choice}", textfile)
+                           for number, choice in zip(("One", "Two", "Three"), item["choices"])]
+                encode(path, lines + options)
+                file_paths.append(f"./audio/{path.name}")
+            elif item["part"] == 1:
                 numbered_choices = [
                     [
                         synthesize(DEFAULT_VOICE, f"{number}. {choice}", textfile)
@@ -65,8 +74,10 @@ def main():
                 encode(path, [*lines, synthesize(DEFAULT_VOICE, item["question"], textfile)],
                        gap=DIALOGUE_GAP if item["part"] == 2 else GAP)
                 file_paths.append(f"./audio/{path.name}")
-    (ROOT / "data/listening-audio.json").write_text(json.dumps(file_paths, indent=2) + "\n")
+    (data / ("final-audio.json" if final else "listening-audio.json")).write_text(json.dumps(file_paths, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--final", action="store_true")
+    main(parser.parse_args().final)

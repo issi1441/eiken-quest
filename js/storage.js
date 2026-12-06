@@ -2,11 +2,11 @@
 
 const Records = (() => {
   const KEY = 'eiken-quest:progress';
-  const VERSION = 3;
+  const VERSION = 4;
   const LIMIT = 1_000_000_000;
-  const FILE_LIMIT = 1_000_000;
+  const FILE_LIMIT = 2_000_000;
   const DRAFT_LIMIT = 3000;
-  const BREAKDOWN = ['grammar', 'listening', 'reading'];
+  const BREAKDOWN = ['grammar', 'listening', 'reading', 'contextual', 'conversation'];
 
   function emptyField() {
     return { stages: 0, answered: 0, correct: 0 };
@@ -17,7 +17,7 @@ const Records = (() => {
       version: VERSION, xp: 0, stages: 0, bestCombo: 0,
       answered: 0, correct: 0, review: [], audio: true,
       grammar: emptyField(), listening: emptyField(), reading: emptyField(),
-      bossStages: 0, drafts: {},
+      bossStages: 0, drafts: {}, contextual: emptyField(), conversation: emptyField(), collection: Collection.fresh(),
     };
   }
 
@@ -34,12 +34,12 @@ const Records = (() => {
     return totals;
   }
 
-  function parse(text, validIds, writingIds = new Set()) {
+  function parse(text, validIds, writingIds = new Set(), passageIds = new Set()) {
     if (typeof text !== 'string' || text.length > FILE_LIMIT) {
       throw new Error('学習記録のファイルが大きすぎます。');
     }
     const data = JSON.parse(text);
-    if (!data || ![1, 2, VERSION].includes(data.version) ||
+    if (!data || ![1, 2, 3, VERSION].includes(data.version) ||
       !counter(data.xp) || !counter(data.stages) || !counter(data.bestCombo, Game.STAGE_SIZE) ||
       !counter(data.answered) || !counter(data.correct, data.answered) ||
       data.bestCombo > data.correct ||
@@ -54,7 +54,7 @@ const Records = (() => {
       review: data.review.filter(id => validIds.has(id)), audio: data.audio,
     };
     for (const mode of BREAKDOWN) {
-      if (data.version < (mode === 'grammar' ? 2 : 3)) continue;
+      if (data.version < (mode === 'grammar' ? 2 : ['contextual', 'conversation'].includes(mode) ? 4 : 3)) continue;
       const field = data[mode];
       if (!field || !counter(field.stages, data.stages) || !counter(field.answered, data.answered) ||
         !counter(field.correct, field.answered)) {
@@ -62,17 +62,18 @@ const Records = (() => {
       }
       result[mode] = { stages: field.stages, answered: field.answered, correct: field.correct };
     }
-    if (data.version === VERSION) {
-      if (!counter(data.bossStages, data.stages)) throw new Error('ボスバトルの集計が不正です。');
+    if (data.version >= 3) {
+      if (!counter(data.bossStages, data.stages)) throw new Error('総合クエストの集計が不正です。');
       result.bossStages = data.bossStages;
       result.drafts = parseDrafts(data.drafts, writingIds);
     }
+    if (data.version === VERSION) result.collection = Collection.validate(data.collection, validIds, writingIds, passageIds);
     const vocabulary = fieldStats(result, 'vocabulary');
     if (!counter(vocabulary.stages) || !counter(vocabulary.answered) ||
       !counter(vocabulary.correct, vocabulary.answered)) {
       throw new Error('学習記録の種別ごとの集計が一致しません。');
     }
-    const bossQuota = { vocabulary: 3, grammar: 3, listening: 2, reading: 2 };
+    const bossQuota = { vocabulary: 3, grammar: 3, listening: 2, reading: 2, contextual: 0, conversation: 0 };
     for (const [mode, quota] of Object.entries(bossQuota)) {
       const field = fieldStats(result, mode);
       const minimum = field.stages * (mode === 'reading' ? 2 : Game.STAGE_SIZE) + result.bossStages * quota;
@@ -100,7 +101,7 @@ const Records = (() => {
     return JSON.stringify(data, null, 2);
   }
 
-  function load(validIds, writingIds) {
+  function load(validIds, writingIds, passageIds) {
     let text;
     try {
       text = localStorage.getItem(KEY);
@@ -109,7 +110,7 @@ const Records = (() => {
     }
     if (text === null) return { data: fresh(), issue: null };
     try {
-      return { data: parse(text, validIds, writingIds), issue: null };
+      return { data: parse(text, validIds, writingIds, passageIds), issue: null };
     } catch {
       return { data: fresh(), issue: 'invalid' };
     }
