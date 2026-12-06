@@ -226,19 +226,19 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Woman",
+        "speaker": "A",
         "text": "What time shall we meet tomorrow?"
       },
       {
-        "speaker": "Man",
+        "speaker": "B",
         "text": "How about ten?"
       },
       {
-        "speaker": "Woman",
+        "speaker": "A",
         "text": "I have a piano lesson then. Let's meet at eleven."
       },
       {
-        "speaker": "Man",
+        "speaker": "B",
         "text": "OK."
       }
     ],
@@ -250,7 +250,7 @@
       "At twelve."
     ],
     "correctAnswer": "At eleven.",
-    "translation": "女：明日は何時に会おうか。男：10時は？ 女：その時間はピアノのレッスンがあるから11時にしよう。男：いいよ。",
+    "translation": "A：明日は何時に会おうか。B：10時は？ A：その時間はピアノのレッスンがあるから11時にしよう。B：いいよ。",
     "explanation": "最後に11時で合意している。",
     "category": "リスニング"
   },
@@ -261,15 +261,15 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Boy",
+        "speaker": "A",
         "text": "Mom, where is my blue cap?"
       },
       {
-        "speaker": "Woman",
+        "speaker": "B",
         "text": "I saw it on your desk this morning."
       },
       {
-        "speaker": "Boy",
+        "speaker": "A",
         "text": "Oh, here it is. Thanks!"
       }
     ],
@@ -281,7 +281,7 @@
       "On the sofa."
     ],
     "correctAnswer": "On his desk.",
-    "translation": "少年：お母さん、青い帽子はどこ？ 女性：今朝机の上で見たよ。少年：あった、ありがとう。",
+    "translation": "A：お母さん、青い帽子はどこ？ B：今朝机の上で見たよ。A：あった、ありがとう。",
     "explanation": "机の上にあった。",
     "category": "リスニング"
   },
@@ -292,11 +292,11 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Man",
+        "speaker": "A",
         "text": "Did you walk to school today?"
       },
       {
-        "speaker": "Girl",
+        "speaker": "B",
         "text": "No. It was raining, so my father drove me there."
       }
     ],
@@ -308,7 +308,7 @@
       "By bike."
     ],
     "correctAnswer": "By car.",
-    "translation": "男性：今日は歩いて学校に行った？ 少女：いいえ。雨だったので父が車で学校まで送ってくれました。",
+    "translation": "A：今日は歩いて学校に行った？ B：いいえ。雨だったので父が車で学校まで送ってくれました。",
     "explanation": "父が車で送った。",
     "category": "リスニング"
   },
@@ -319,11 +319,11 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Girl",
+        "speaker": "A",
         "text": "Are you going to buy the red bag?"
       },
       {
-        "speaker": "Boy",
+        "speaker": "B",
         "text": "I like it, but it's too expensive. I'll buy the black one."
       }
     ],
@@ -335,7 +335,7 @@
       "The white bag."
     ],
     "correctAnswer": "The black bag.",
-    "translation": "少女：赤いかばんを買うの？ 少年：気に入っているけど高すぎる。黒い方を買うよ。",
+    "translation": "A：赤いかばんを買うの？ B：気に入っているけど高すぎる。黒い方を買うよ。",
     "explanation": "買うのは黒いかばん。",
     "category": "リスニング"
   },
@@ -346,11 +346,11 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Woman",
+        "speaker": "A",
         "text": "What did you do last Saturday, Ken?"
       },
       {
-        "speaker": "Boy",
+        "speaker": "B",
         "text": "I wanted to play soccer, but it rained. I watched a movie at home."
       }
     ],
@@ -362,7 +362,7 @@
       "He visited a friend."
     ],
     "correctAnswer": "He watched a movie.",
-    "translation": "女性：ケン、この前の土曜日は何をしたの？ 少年：サッカーをしたかったけど雨だった。家で映画を見たよ。",
+    "translation": "A：ケン、この前の土曜日は何をしたの？ B：サッカーをしたかったけど雨だった。家で映画を見たよ。",
     "explanation": "実際にしたのは映画鑑賞。",
     "category": "リスニング"
   },
@@ -373,15 +373,15 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Boy",
+        "speaker": "A",
         "text": "Do you have any plans for lunch?"
       },
       {
-        "speaker": "Girl",
+        "speaker": "B",
         "text": "I'm going to the bakery. Do you want to come?"
       },
       {
-        "speaker": "Boy",
+        "speaker": "A",
         "text": "Yes. I'd like to buy a sandwich."
       }
     ],
@@ -393,8 +393,8 @@
       "A ticket."
     ],
     "correctAnswer": "A sandwich.",
-    "translation": "少年：昼食の予定は？ 少女：パン屋に行くよ。一緒に来る？ 少年：うん。サンドイッチを買いたいな。",
-    "explanation": "少年が買いたいのはサンドイッチ。",
+    "translation": "A：昼食の予定は？ B：パン屋に行くよ。一緒に来る？ A：うん。サンドイッチを買いたいな。",
+    "explanation": "話者Aが買いたいのはサンドイッチ。",
     "category": "リスニング"
   },
   {
@@ -404,11 +404,11 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Girl",
+        "speaker": "A",
         "text": "How often do you practice the guitar?"
       },
       {
-        "speaker": "Boy",
+        "speaker": "B",
         "text": "Every Tuesday and Friday. I used to practice only on Fridays."
       }
     ],
@@ -420,7 +420,7 @@
       "Once a month."
     ],
     "correctAnswer": "Twice a week.",
-    "translation": "少女：どのくらいギターを練習するの？ 少年：毎週火曜日と金曜日。以前は金曜日だけだったよ。",
+    "translation": "A：どのくらいギターを練習するの？ B：毎週火曜日と金曜日。以前は金曜日だけだったよ。",
     "explanation": "現在は週2回。",
     "category": "リスニング"
   },
@@ -431,11 +431,11 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Man",
+        "speaker": "A",
         "text": "Would you like to see the lions first?"
       },
       {
-        "speaker": "Girl",
+        "speaker": "B",
         "text": "Yes, but the lion area is closed this morning. Let's see the elephants instead."
       }
     ],
@@ -447,7 +447,7 @@
       "The pandas."
     ],
     "correctAnswer": "The elephants.",
-    "translation": "男性：最初にライオンを見る？ 少女：うん、でもライオンのエリアは今朝閉まっている。代わりにゾウを見よう。",
+    "translation": "A：最初にライオンを見る？ B：うん、でもライオンのエリアは今朝閉まっている。代わりにゾウを見よう。",
     "explanation": "代わりにゾウを見る。",
     "category": "リスニング"
   },
@@ -458,15 +458,15 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Woman",
+        "speaker": "A",
         "text": "How much are these notebooks?"
       },
       {
-        "speaker": "Man",
+        "speaker": "B",
         "text": "Two dollars each. Three notebooks are five dollars."
       },
       {
-        "speaker": "Woman",
+        "speaker": "A",
         "text": "I'll take three, please."
       }
     ],
@@ -478,7 +478,7 @@
       "Six dollars."
     ],
     "correctAnswer": "Five dollars.",
-    "translation": "女性：このノートはいくらですか。男性：1冊2ドル、3冊で5ドルです。女性：3冊ください。",
+    "translation": "A：このノートはいくらですか。B：1冊2ドル、3冊で5ドルです。A：3冊ください。",
     "explanation": "3冊の価格は5ドル。",
     "category": "リスニング"
   },
@@ -489,11 +489,11 @@
     "difficulty": "標準",
     "script": [
       {
-        "speaker": "Boy",
+        "speaker": "A",
         "text": "Will you go to the music festival with us?"
       },
       {
-        "speaker": "Girl",
+        "speaker": "B",
         "text": "I'd love to, but I have to help my grandmother that day."
       }
     ],
@@ -505,7 +505,7 @@
       "She doesn't like music."
     ],
     "correctAnswer": "She has to help her grandmother.",
-    "translation": "少年：一緒に音楽祭に行く？ 少女：行きたいけど、その日は祖母を手伝わないといけないの。",
+    "translation": "A：一緒に音楽祭に行く？ B：行きたいけど、その日は祖母を手伝わないといけないの。",
     "explanation": "祖母を手伝う必要がある。",
     "category": "リスニング"
   },

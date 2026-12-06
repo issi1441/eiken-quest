@@ -69,6 +69,12 @@ test('STEP 07 materials preserve counts, unique IDs, structure and word ranges',
   assert.equal(Game.validateWriting(writing), writing);
   assert.equal(listening.length, 30);
   for (const part of [1, 2, 3]) assert.equal(listening.filter(item => item.part === part).length, 10);
+  for (const question of listening.filter(item => item.part === 2)) {
+    const speakers = question.script.map(line => line.speaker);
+    assert.deepEqual([...new Set(speakers)], ['A', 'B']);
+    assert.deepEqual([...question.translation.matchAll(/([AB])：/g)].map(match => match[1]), speakers);
+    assert.doesNotMatch(question.translation, /(?:男性|女性|少年|少女|男|女)：/);
+  }
   assert.equal(passages.length, 5);
   assert.equal(readingQuestions.length, 14);
   assert.equal(writing.filter(item => item.type === 'email').length, 5);
@@ -439,7 +445,7 @@ test('Cached listening media supports Safari-style byte-range requests', async (
 test('Cache replacement preserves unrelated caches and the old cache on failed install', async () => {
   const other = 'another-app';
   const storage = new Map([[other, new Map()]]);
-  const oldKey = `eiken-quest:${scope}:step07-v3`;
+  const oldKey = `eiken-quest:${scope}:step07-v4`;
   storage.set(oldKey, new Map());
   const updateSource = workerSource;
   await assert.rejects(worker(updateSource, storage, true).run('install'));
