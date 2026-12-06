@@ -6,22 +6,34 @@ const Game = (() => {
   const ENEMY_HP = 100;
   const QUESTION_FIELDS = [
     'id', 'grade', 'category', 'difficulty', 'question', 'correctAnswer',
-    'translation', 'explanation', 'example', 'exampleTranslation', 'audioText',
+    'translation', 'explanation',
   ];
 
-  function validateQuestions(questions) {
+  const MODE_FIELDS = {
+    vocabulary: ['example', 'exampleTranslation', 'audioText'],
+    grammar: ['grammar'],
+  };
+  const BLANK = '(　)';
+
+  function completeSentence(question) {
+    return question.question.replace(BLANK, () => question.correctAnswer);
+  }
+
+  function validateQuestions(questions, mode = 'vocabulary') {
     if (!Array.isArray(questions) || questions.length < STAGE_SIZE) {
       throw new Error('教材の問題数が不足しています。');
     }
+    const fields = [...QUESTION_FIELDS, ...MODE_FIELDS[mode]];
     const ids = new Set();
     for (const question of questions) {
-      if (!question || !QUESTION_FIELDS.every(key =>
+      if (!question || !fields.every(key =>
         typeof question[key] === 'string' && question[key].trim()) ||
         !/^[a-z0-9-]+$/.test(question.id) || ids.has(question.id) ||
         question.grade !== '3' || !Array.isArray(question.choices) ||
         question.choices.length !== 4 || new Set(question.choices).size !== 4 ||
         !question.choices.every(choice => typeof choice === 'string' && choice.trim()) ||
-        !question.choices.includes(question.correctAnswer)) {
+        !question.choices.includes(question.correctAnswer) ||
+        (mode === 'grammar' && question.question.split(BLANK).length !== 2)) {
         throw new Error('教材の形式にエラーがあります。');
       }
       ids.add(question.id);
@@ -97,6 +109,6 @@ const Game = (() => {
   }
 
   return Object.freeze({
-    STAGE_SIZE, ENEMY_HP, validateQuestions, createStage, answer, advance, level, daysUntilExam,
+    STAGE_SIZE, ENEMY_HP, validateQuestions, completeSentence, createStage, answer, advance, level, daysUntilExam,
   });
 })();

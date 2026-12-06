@@ -26,8 +26,8 @@
     "choices": [
       "since",
       "for",
-      "during",
-      "until"
+      "at",
+      "to"
     ],
     "correctAnswer": "since",
     "translation": "彼女は2020年からここに住んでいます。",
@@ -47,7 +47,7 @@
       "from"
     ],
     "correctAnswer": "for",
-    "translation": "私たちは5年間お互いを知っています。",
+    "translation": "私たちは知り合って5年になります。",
     "explanation": "期間 five years の前には for を使う。"
   },
   {
@@ -127,9 +127,9 @@
     "question": "These windows were (　) yesterday.",
     "choices": [
       "cleaned",
-      "clean",
-      "cleaning",
-      "cleans"
+      "cleans",
+      "to clean",
+      "cleaning"
     ],
     "correctAnswer": "cleaned",
     "translation": "これらの窓は昨日掃除されました。",
@@ -268,7 +268,7 @@
       "to take"
     ],
     "correctAnswer": "taking",
-    "translation": "私は動物の写真を撮るのを楽しんでいます。",
+    "translation": "私は動物の写真を撮るのが好きです。",
     "explanation": "enjoy の後は動詞ing。"
   },
   {
@@ -384,7 +384,7 @@
       "sitting",
       "sit",
       "sits",
-      "sat"
+      "is sitting"
     ],
     "correctAnswer": "sitting",
     "translation": "木の下に座っている女の子を見てください。",
@@ -418,7 +418,7 @@
       "heavier",
       "heavy",
       "heaviest",
-      "more heavy"
+      "more heavily"
     ],
     "correctAnswer": "heavier",
     "translation": "私のかばんはあなたのものより重いです。",
@@ -450,9 +450,9 @@
     "question": "Ken is the (　) runner in his class.",
     "choices": [
       "fastest",
-      "fast",
-      "faster",
-      "more fast"
+      "more quickly",
+      "quickly",
+      "most quickly"
     ],
     "correctAnswer": "fastest",
     "translation": "ケンはクラスで一番速い走者です。",
@@ -586,7 +586,7 @@
     "question": "If it (　) tomorrow, we will stay home.",
     "choices": [
       "rains",
-      "rained",
+      "rain",
       "raining",
       "will rain"
     ],

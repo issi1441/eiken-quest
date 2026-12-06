@@ -2,14 +2,18 @@
 
 const Records = (() => {
   const KEY = 'eiken-quest:progress';
-  const VERSION = 1;
+  const VERSION = 2;
   const LIMIT = 1_000_000_000;
   const FILE_LIMIT = 1_000_000;
+
+  function emptyGrammar() {
+    return { stages: 0, answered: 0, correct: 0 };
+  }
 
   function fresh() {
     return {
       version: VERSION, xp: 0, stages: 0, bestCombo: 0,
-      answered: 0, correct: 0, review: [], audio: true,
+      answered: 0, correct: 0, review: [], audio: true, grammar: emptyGrammar(),
     };
   }
 
@@ -22,7 +26,7 @@ const Records = (() => {
       throw new Error('学習記録のファイルが大きすぎます。');
     }
     const data = JSON.parse(text);
-    if (!data || data.version !== VERSION ||
+    if (!data || ![1, VERSION].includes(data.version) ||
       !counter(data.xp) || !counter(data.stages) || !counter(data.bestCombo, Game.STAGE_SIZE) ||
       !counter(data.answered) || !counter(data.correct, data.answered) ||
       data.bestCombo > data.correct || data.stages * Game.STAGE_SIZE > data.answered ||
@@ -31,10 +35,19 @@ const Records = (() => {
       !data.review.every(id => typeof id === 'string' && /^[a-z0-9-]{1,64}$/.test(id))) {
       throw new Error('学習記録の形式またはバージョンが対応していません。');
     }
+    const grammar = data.version === 1 ? emptyGrammar() : data.grammar;
+    if (!grammar || !counter(grammar.stages, data.stages) ||
+      !counter(grammar.answered, data.answered) || !counter(grammar.correct, data.correct) ||
+      !counter(grammar.answered - grammar.correct, data.answered - data.correct) ||
+      grammar.stages * Game.STAGE_SIZE > grammar.answered ||
+      (data.stages - grammar.stages) * Game.STAGE_SIZE > data.answered - grammar.answered) {
+      throw new Error('学習記録の種別ごとの集計が一致しません。');
+    }
     return {
       version: VERSION, xp: data.xp, stages: data.stages, bestCombo: data.bestCombo,
       answered: data.answered, correct: data.correct,
       review: data.review.filter(id => validIds.has(id)), audio: data.audio,
+      grammar: { stages: grammar.stages, answered: grammar.answered, correct: grammar.correct },
     };
   }
 

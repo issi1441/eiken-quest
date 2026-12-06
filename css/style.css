@@ -86,6 +86,8 @@ dd { margin-top: .2rem; color: var(--lavender); font-size: 1.25rem; font-weight:
 .question-meta, .word-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
 .question-meta { margin-bottom: .65rem; color: var(--lavender); font-weight: 750; }
 .word-row h1 { font-size: clamp(1.9rem, 5vw, 3.35rem); max-width: 100%; }
+#battle[data-mode="grammar"] .word-row h1 { font-size: clamp(1.5rem, 3.6vw, 2.5rem); }
+#battle-mode { display: block; font-size: .85rem; }
 .prompt { margin: .4rem 0 .85rem; color: var(--subtle); }
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
 .choice {
@@ -102,7 +104,9 @@ dd { margin-top: .2rem; color: var(--lavender); font-size: 1.25rem; font-weight:
 .detail h1, dialog h2 { margin-bottom: .75rem; }
 .detail p + p { margin-top: .5rem; }
 .result-stats { max-width: 30rem; }
-.review-list { padding-left: 1.35rem; line-height: 1.65; }
+.review-group { margin-top: 1.25rem; }
+.review-group h2 { font-size: 1.15rem; }
+.review-list, .record-modes { padding-left: 1.35rem; line-height: 1.65; }
 .review-list li + li { margin-top: .4rem; }
 .review-list strong { color: var(--lime); }
 dialog { width: min(100% - 2rem, 31rem); }

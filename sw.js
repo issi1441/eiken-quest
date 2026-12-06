@@ -2,10 +2,10 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'step03-v1';
+const CACHE_NAME = CACHE_PREFIX + 'step06-v1';
 const APP_FILES = [
   './', './index.html', './css/style.css', './js/app.js', './js/game.js',
-  './js/storage.js', './js/audio.js', './data/vocabulary.json',
+  './js/storage.js', './js/audio.js', './data/vocabulary.json', './data/grammar.json',
   './manifest.webmanifest', './icons/monster.svg', './icons/icon-192.png',
   './icons/icon-512.png',
 ];

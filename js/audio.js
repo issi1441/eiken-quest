@@ -1,8 +1,16 @@
 'use strict';
 
 const AudioGuide = (() => {
+  let activeUtterance;
+
   function stop() {
-    window.speechSynthesis?.cancel();
+    if (!activeUtterance) return;
+    activeUtterance = undefined;
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // 音声エンジンにアクセスできない場合もゲーム操作を続ける。
+    }
   }
 
   function englishVoice() {
@@ -12,18 +20,29 @@ const AudioGuide = (() => {
   }
 
   function speak(text, onError) {
-    const voice = englishVoice();
-    if (!voice || typeof SpeechSynthesisUtterance !== 'function') return false;
     stop();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
-    utterance.rate = 0.88;
-    utterance.onerror = event => {
-      if (!['canceled', 'interrupted'].includes(event.error)) onError();
-    };
-    window.speechSynthesis.speak(utterance);
-    return true;
+    try {
+      const voice = englishVoice();
+      if (!voice || typeof SpeechSynthesisUtterance !== 'function') return false;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+      utterance.rate = 0.88;
+      utterance.onend = () => {
+        if (activeUtterance === utterance) activeUtterance = undefined;
+      };
+      utterance.onerror = event => {
+        if (activeUtterance !== utterance) return;
+        activeUtterance = undefined;
+        if (!['canceled', 'interrupted'].includes(event.error)) onError();
+      };
+      activeUtterance = utterance;
+      window.speechSynthesis.speak(utterance);
+      return true;
+    } catch {
+      activeUtterance = undefined;
+      return false;
+    }
   }
 
   return Object.freeze({ speak, stop });
