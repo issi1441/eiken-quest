@@ -1063,11 +1063,11 @@ test('All regular quests use an explicit synchronous start gesture and cancel pa
 });
 test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
   const storage=new Map();
-  const old=worker(workerSource.replace('quest-v19','quest-v18'),storage);
+  const old=worker(workerSource.replace('quest-v20','quest-v19'),storage);
   await old.run('install');
   const next=worker(workerSource,storage);
   await next.run('install');
-  const cached=storage.get(`eiken-quest:${scope}:quest-v19`);
+  const cached=storage.get(`eiken-quest:${scope}:quest-v20`);
   assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
   assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
   await next.run('activate');
@@ -1127,4 +1127,93 @@ test('Title scene keeps original castle and uses local transparent dragon sprite
   assert.ok(css.includes("url('../icons/moon-castle.svg') center 56% / cover no-repeat"));
   assert.ok(workerSource.includes("'./icons/title-dragon.webp'"));
   assert.ok(fs.statSync(path.join(root,'icons/title-dragon.webp')).size < 5000);
+});
+
+test('Stale tabs cannot overwrite learning, imports, reset or acknowledged equipment', () => {
+  const key='eiken-quest:release:progress';
+  const map=new Map();
+  const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+  const a=gameContext(storage), b=gameContext(storage);
+  const p=a.Records.load(ids).data, q=b.Records.load(ids).data;
+  p.answered=1; p.correct=1; p.xp=10;
+  a.Collection.answer(p.collection,'q01',true,false,'2026-12-08');
+  p.collection.earned.ach001='2026-12-08'; p.newEquipment=['ach001'];
+  assert.equal(a.Records.save(p,[ids]),true);
+  const saved=map.get(key);
+  q.answered=1; q.correct=1; q.xp=10;
+  b.Collection.answer(q.collection,'q02',true,false,'2026-12-08');
+  assert.equal(b.Records.hasConflict(),true);
+  assert.equal(b.Records.save(q,[ids]),false);
+  assert.equal(b.Records.save({...q,newEquipment:[]},[ids]),false);
+  assert.equal(b.Records.reset(),null);
+  assert.equal(map.get(key),saved);
+  assert.equal(b.Records.readBackup(b.Records.exportText(q,100),ids).data.collection.questions.q02.c,1);
+  const reloaded=b.Records.load(ids).data;
+  assert.equal(b.Records.hasConflict(),false);
+  assert.equal(reloaded.collection.questions.q01.c,1);
+  assert.equal(reloaded.newEquipment[0],'ach001');
+  reloaded.answered++; reloaded.correct++; reloaded.xp+=10;
+  b.Collection.answer(reloaded.collection,'q02',true,false,'2026-12-08');
+  assert.equal(b.Records.save(reloaded,[ids]),true);
+  assert.equal(a.Records.hasConflict(),true);
+  assert.equal(a.Records.save(p,[ids]),false);
+  assert.deepEqual(Object.keys(b.Records.load(ids).data.collection.questions),['q01','q02']);
+});
+
+test('Final trial automatic end accepts a perfect timely attempt and rejects late answers', async () => {
+  let now=1000000, tick, result, calls=0;
+  const nodes=new Map();
+  const make=()=>({children:[],dataset:{},classList:{add(){}},textContent:'',value:'',
+    hidden:false,disabled:false,focus(){},setAttribute(){},append(...x){this.children.push(...x);},
+    replaceChildren(...x){this.children=x;},addEventListener(){}});
+  const document={hidden:false,getElementById(id){if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);},
+    createElement:make,createElementNS:make};
+  const context=vm.createContext({document,Date:{now:()=>now},
+    AudioGuide:{stop(){},playRecording(){return true;}},
+    setInterval:fn=>{tick=fn;return 1;},clearInterval(){},setTimeout:()=>2,clearTimeout(){}});
+  vm.runInContext(read('js/game.js')+'\n'+read('js/exam.js')+'\n'+read('js/collection.js'),context);
+  const {Exam,Collection}=vm.runInContext('({Exam,Collection})',context);
+  const mounted=Exam.mount({button:(_text,handler)=>Object.assign(make(),{handler}),confirmAction:async()=>true,
+    onDone:r=>{result=r;calls++;},onLeave(){},onCheckpoint(){},sound:()=>true});
+  const session=Exam.create(finalExam,true,now);
+  const answers=Object.fromEntries([...session.written,...session.listening].map(q=>[q.id,q.writing?q.sample:q.correctAnswer]));
+  const checks=Object.fromEntries(session.written.filter(q=>q.writing).map(q=>[q.id,Object.fromEntries(q.checkpoints.map((_,i)=>[i,true]))]));
+  const resume=(overrides={})=>mounted.start(finalExam,true,{phase:'listening',index:29,deadline:now+50000,answers:{...answers},checks,inTime:true,heard:2,...overrides});
+  resume(); now+=50000; tick();
+  assert.equal(result.reading,30); assert.equal(result.listening,30);
+  assert.equal(result.writing,true); assert.equal(result.inTime,true); assert.equal(Collection.qualifies(result),true);
+  tick(); assert.equal(calls,1);
+  const late={...answers}; delete late[session.listening[29].id];
+  resume({answers:late});
+  const last=nodes.get('exam-question').children.at(-1);
+  const correctIndex=session.listening[29].choices.indexOf(session.listening[29].correctAnswer);
+  now+=50000; last.children[correctIndex].handler();
+  assert.equal(result.listening,29); assert.equal(result.inTime,true);
+  resume({deadline:now-1}); assert.equal(result.inTime,true);
+  resume({inTime:false}); now+=50000; tick(); assert.equal(result.inTime,false);
+  mounted.start(finalExam,true,{phase:'written',index:0,deadline:now-1,answers:{...answers},checks,inTime:true,heard:0});
+  assert.equal(nodes.get('exam-action').textContent,'リスニングを開始');
+  await nodes.get('exam-action').onclick();
+  now+=30*50000; tick();
+  assert.equal(result.inTime,false);
+});
+
+test('Mixed quest reports only attempted fields and correctly handles tied weak fields', () => {
+  const app=read('js/app.js');
+  const modes=app.slice(app.indexOf('  const modes ='),app.indexOf('  const gameButtons'));
+  const fn=app.slice(app.indexOf('  function renderResultDetails()'),app.indexOf('  function nextQuestion()'));
+  const calculate=allCorrect=>{
+    const nodes=new Map(), values={}, rows=[];
+    const stage={answers:Object.entries({vocabulary:3,grammar:3,reading:2,listening:2}).flatMap(([mode,n])=>
+      Array.from({length:n},(_,i)=>({question:{mode,passage:mode==='reading'?{title:'Story',translation:'訳'}:undefined},choice:'A',correct:allCorrect||i!==0})))};
+    const context=vm.createContext({activeMode:'boss',stage,byId:id=>{if(!nodes.has(id))nodes.set(id,{replaceChildren(){}});return nodes.get(id);},
+      setText:(id,value)=>{values[id]=value;},addText:(_node,tag,value)=>{if(tag==='li')rows.push(value);},
+      accuracy:(c,n)=>n?Math.round(c/n*100)+'%':'—'});
+    vm.runInContext(modes+'\n'+fn+'\nrenderResultDetails();',context);
+    return {values,rows};
+  };
+  const mixed=calculate(false);
+  assert.equal(mixed.values['result-weak'],'苦手分野：リスニングクエスト、長文読解');
+  assert.ok(!mixed.rows.some(row=>typeof row==='string'&&row.includes('0 / 0')));
+  assert.equal(calculate(true).values['result-weak'],'苦手分野：今回は全問正解');
 });

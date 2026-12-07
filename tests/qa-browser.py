@@ -21,7 +21,8 @@ def click(page,id):
     page.locator('#'+id).click(timeout=15000)
 def dismiss(page,id):
     if page.locator('#'+id).is_visible():
-        page.locator('#'+id+' form button').last.click()
+        if id=='reward-dialog': click(page,'reward-close')
+        else: page.locator('#'+id+' form button').last.click()
 def home(page):
     click(page,'brand')
     if page.locator('#confirmation-dialog').is_visible():
@@ -44,7 +45,8 @@ def run(engine,name):
     page.on('pageerror',lambda e:errors.append(str(e)))
     start=time.monotonic()
     page.goto(URL,wait_until='domcontentloaded')
-    expect(page.locator('#start')).to_be_enabled(timeout=30000)
+    expect(page.locator('#game-start')).to_be_enabled(timeout=30000)
+    click(page,'game-start')
     print(name,'interactive seconds',round(time.monotonic()-start,3),flush=True)
     assert '0 / 100' in page.locator('#home-stages').inner_text()
     for w,h in [(320,568),(375,667),(390,844),(402,874),(414,896),(440,956),(768,1024),(1024,768)]:
@@ -69,6 +71,7 @@ def run(engine,name):
     click(page,'sound')
     for mode in ['start','grammar-start','listening-start','boss-start']:
         click(page,mode)
+        click(page,'quest-begin')
         visible(page,'battle')
         fits(page,(name,mode))
         page.locator('#choices button').first.click()
@@ -81,6 +84,7 @@ def run(engine,name):
     expect(page.locator('#quest-opinion button')).to_have_count(50)
     fits(page,(name,'quest'))
     page.locator('#quest-email button').last.click()
+    click(page,'quest-begin')
     visible(page,'writing')
     page.locator('#writing-answer').fill(data('writing')[-1]['sample'] if data('writing')[-1]['type']=='email' else 'I like our park because it is quiet. You can walk around the lake and see many beautiful birds.')
     click(page,'writing-done')
@@ -91,7 +95,8 @@ def run(engine,name):
     assert saved['answered']>=4
     assert saved['drafts']
     page.reload(wait_until='domcontentloaded')
-    expect(page.locator('#start')).to_be_enabled(timeout=30000)
+    expect(page.locator('#game-start')).to_be_enabled(timeout=30000)
+    click(page,'game-start')
     assert state(page)['answered']==saved['answered']
     assert state(page)['drafts']==saved['drafts']
     if page.locator('#sound').get_attribute('aria-pressed')=='false':
@@ -133,17 +138,43 @@ def run(engine,name):
             # The interval ticks every 250 ms. Cross the deadline with a small
             # margin and run scheduled callbacks rather than coalescing them.
             page.clock.run_for(50250)
-    click(page,'exam-action')
-    confirm(page)
+    page.clock.run_for(50250)
     visible(page,'exam-results')
     dismiss(page,'reward-dialog')
     expect(page.locator('#exam-report')).to_contain_text('読解 30 / 30')
     expect(page.locator('#exam-report')).to_contain_text('聴解 30 / 30')
-    assert state(page)['examHistory'][-1]['mockNumber']==5
+    assert state(page)['examHistory'][0]['mockNumber']==5
+    assert state(page)['examHistory'][0]['inTime'] is True
     home(page)
+    # Actual second tab: stale learning/import/reset must not replace the active save.
+    other=ctx.new_page()
+    other.goto(URL,wait_until='domcontentloaded')
+    expect(other.locator('#game-start')).to_be_enabled(timeout=30000)
+    click(other,'game-start')
+    before=state(page)
+    click(page,'start')
+    click(page,'quest-begin')
+    page.locator('#choices button').first.click()
+    dismiss(page,'reward-dialog')
+    home(page)
+    updated=state(page)
+    assert updated['answered']==before['answered']+1
+    expect(other.locator('#save-conflict')).to_be_visible()
+    click(other,'start')
+    click(other,'quest-begin')
+    other.locator('#choices button').first.click()
+    assert state(page)==updated
+    expect(other.locator('#save-conflict')).to_be_visible()
+    other.on('dialog',lambda d:d.accept())
+    click(other,'save-conflict-reload')
+    expect(other.locator('#game-start')).to_be_enabled(timeout=30000)
+    click(other,'game-start')
+    expect(other.locator('#save-conflict')).not_to_be_visible()
+    assert state(other)==updated
+    other.close()
     # Full offline readiness: await service-worker activation and count actual cache entries.
     page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=180000)
-    cache=page.evaluate('''async () => {const keys=await caches.keys(); const c=await caches.open(keys.find(k=>k.endsWith('quest-v8'))); const r=await c.keys();return {total:r.length,audio:r.filter(x=>x.url.includes('/audio/')).length}}''')
+    cache=page.evaluate('''async () => {const keys=await caches.keys(); const c=await caches.open(keys.find(k=>k.endsWith('quest-v20'))); const r=await c.keys();return {total:r.length,audio:r.filter(x=>x.url.includes('/audio/')).length}}''')
     assert cache['audio']==980,cache
     # Use a real origin outage instead of WebKit's offline-emulation switch.
     print(name, 'online exam and cache PASS', cache, flush=True)
@@ -158,11 +189,13 @@ def run(engine,name):
         raise AssertionError('Origin remains reachable')
     print(name, 'origin unavailable', flush=True)
     page.reload(wait_until='domcontentloaded')
-    expect(page.locator('#start')).to_be_enabled(timeout=30000)
+    expect(page.locator('#game-start')).to_be_enabled(timeout=30000)
+    click(page,'game-start')
     fits(page,(name,'offline home'))
-    result=page.evaluate('''async () => {let r=await fetch('./audio/lx1-001-012.mp3?voice=male-v1',{headers:{Range:'bytes=0-99'}});return [r.status,(await r.arrayBuffer()).byteLength,r.headers.get('Content-Range')]}''')
+    result=page.evaluate('''async () => {let r=await fetch('./audio/lx1-001-012.mp3?voice=male-piper-v2',{headers:{Range:'bytes=0-99'}});return [r.status,(await r.arrayBuffer()).byteLength,r.headers.get('Content-Range')]}''')
     assert result[0:2]==[206,100],result
     click(page,'listening-start')
+    click(page,'quest-begin')
     visible(page,'battle')
     page.locator('#audio-word').click()
     fits(page,(name,'offline listening'))

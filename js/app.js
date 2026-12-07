@@ -86,6 +86,12 @@
     byId('notice').hidden = !message;
   }
 
+  function showSaveConflict() {
+    if (!progress || !Records.hasConflict()) return false;
+    byId('save-conflict').hidden = false;
+    return true;
+  }
+
   function saveProgress() {
     const updatedAt = Date.now();
     const next = { ...progress, updatedAt };
@@ -95,7 +101,7 @@
       Backup.save(backupSettings);
       return true;
     }
-    notify('端末に保存できませんでした。学習記録からJSONを保存できます。');
+    if (!showSaveConflict()) notify('端末に保存できませんでした。学習記録からJSONを保存できます。');
     return false;
   }
 
@@ -441,7 +447,7 @@
     const list = byId('result-fields');
     list.replaceChildren();
     if (isBoss) {
-      const scores = Object.entries(modes).map(([mode, config]) => {
+      const scores = Object.entries(modes).filter(([mode]) => stage.answers.some(answer => answer.question.mode === mode)).map(([mode, config]) => {
         const answers = stage.answers.filter(answer => answer.question.mode === mode);
         const correct = answers.filter(answer => answer.correct).length;
         addText(list, 'li', `${config.label}　${correct} / ${answers.length}（${accuracy(correct, answers.length)}）`);
@@ -646,7 +652,7 @@
   }
 
   async function exportRecords() {
-    if (exportBusy) return;
+    if (exportBusy || !progress) return;
     exportBusy = true;
     const now = Date.now();
     try {
@@ -706,7 +712,7 @@
     if (byId('import-dialog').returnValue !== 'replace' || !candidate) return;
     unlock(candidate, null);
     if (!Records.save(candidate, saveIds)) {
-      notify('書き込みに失敗しました。現在の学習記録をそのまま使います。');
+      if (!showSaveConflict()) notify('書き込みに失敗しました。現在の学習記録をそのまま使います。');
       return;
     }
     progress = candidate;
@@ -726,7 +732,7 @@
       { accept: '削除して最初から' })) return;
     const fresh = Records.reset();
     if (!fresh) {
-      notify('初期化できませんでした。現在の学習記録をそのまま使います。');
+      if (!showSaveConflict()) notify('初期化できませんでした。現在の学習記録をそのまま使います。');
       return;
     }
     progress = fresh;
@@ -924,7 +930,7 @@
       // Keep badges for this visit; acknowledge only after rendering the catalog.
       const next = { ...progress, newEquipment: [] };
       if (Records.save(next, saveIds)) progress.newEquipment = [];
-      else notify('新着装備の確認状態を保存できませんでした。');
+      else if (!showSaveConflict()) notify('新着装備の確認状態を保存できませんでした。');
     }
   }
 
@@ -1280,8 +1286,15 @@
   byId('export').addEventListener('click', exportRecords);
   byId('export-before-reset').addEventListener('click', exportRecords);
   byId('reset-progress').addEventListener('click', resetProgress);
+  // No forced reload: the learner can export unsaved work before reopening.
   window.addEventListener('storage', event => {
-    if (Records.resetInAnotherTab(event)) location.reload();
+    if (event.key === 'eiken-quest:release:progress' || event.key === null) showSaveConflict();
+  });
+  window.addEventListener('pageshow', showSaveConflict);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) showSaveConflict(); });
+  byId('save-conflict-export').addEventListener('click', exportRecords);
+  byId('save-conflict-reload').addEventListener('click', () => {
+    if (window.confirm('保存できていない学習は失われます。必要なら先にこの画面のJSONを保存してください。最新の端末内記録を開き直しますか？')) location.reload();
   });
   byId('import').addEventListener('click', () => byId('import-file').click());
   byId('import-file').addEventListener('change', readImport);
