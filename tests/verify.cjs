@@ -930,3 +930,17 @@ test('Update notices distinguish initial install, staged update, activation and 
   assert.match(read('index.html'), /id="update-reminder" hidden/);
   assert.match(read('js/app.js'), /location\.assign\('\.\/update\.html'\)/);
 });
+
+
+test('Pixel icons are embedded with the original path art and reward close is an explicit button', () => {
+  const html = read('index.html');
+  const original = read('icons/rpg-icons.svg');
+  for (const [, id, paths] of original.matchAll(/<symbol id="([^"]+)"[^>]*>([\s\S]*?)<\/symbol>/g)) {
+    assert.ok(html.includes('id="rpg-inline-' + id + '"'), id);
+    assert.ok(html.includes(paths), id);
+  }
+  assert.match(read('js/app.js'), /path\.cloneNode\(true\)/);
+  assert.doesNotMatch(read('js/app.js'), /rpg-icons\.svg#/);
+  assert.match(html, /id="reward-close" type="button"/);
+  assert.match(read('js/app.js'), /if \(dialog\.open\) dialog\.close\(\)/);
+});

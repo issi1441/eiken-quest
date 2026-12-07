@@ -198,8 +198,12 @@ select { color: var(--fg, #e8edff); background: #202740; border: 1px solid #6873
 #exam-question .passage-text { white-space: pre-wrap; margin-block: .7rem; }
 #reward-dialog { padding: 0; }
 .reward-content { display: flex; flex-direction: column; max-height: min(80vh, 34rem); max-height: min(75dvh, 34rem); padding: .9rem; }
-.reward-content ul { overflow: auto; min-height: 0; padding-inline-start: 1.35rem; }
-.reward-content form .button { width: 100%; }
+.reward-content ul { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding-inline-start: 1.35rem; }
+.reward-content > .reward-chest, .reward-content > h2, #reward-close { flex: 0 0 auto; }
+#reward-close { width: 100%; min-height: 44px; }
+@media (max-height: 420px) {
+  .reward-content > .reward-chest { height: 44px; background-size: 42px, auto; }
+}
 @media (prefers-reduced-motion: no-preference) {
   #reward-dialog[open] { animation: treasure-open .23s ease-out; }
   @keyframes treasure-open { from { opacity: 0; transform: translateY(.8rem); } to { opacity: 1; transform: none; } }

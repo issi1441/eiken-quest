@@ -50,9 +50,11 @@
     icon.setAttribute('class', 'rpg-icon');
     icon.setAttribute('aria-hidden', 'true');
     icon.setAttribute('focusable', 'false');
-    const graphic = document.createElementNS(ns, 'use');
-    graphic.setAttribute('href', `./icons/rpg-icons.svg#${name}`);
-    icon.append(graphic);
+    const drawing = byId('rpg-inline-' + name);
+    if (!drawing) return;
+    icon.setAttribute('viewBox', drawing.getAttribute('viewBox'));
+    icon.setAttribute('shape-rendering', 'crispEdges');
+    for (const path of drawing.children) icon.append(path.cloneNode(true));
     element.prepend(icon);
   }
 
@@ -767,11 +769,14 @@
     if (!saved || !added.length) return;
     const dialog = byId('reward-dialog');
     const list = byId('reward-list');
-    list.replaceChildren();
-    const highest = Object.keys(equipment.rarities).reverse().find(rarity => added.some(item => item.rarity === rarity));
-    dialog.dataset.rarity = highest;
+    const alreadyOpen = dialog.open;
+    if (!alreadyOpen) list.replaceChildren();
+    const seen = new Set([...list.querySelectorAll('[data-item-id]')].map(entry => entry.dataset.itemId));
     for (const item of added) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
       const entry = addText(list, 'li', '', { className: 'reward-item' });
+      entry.dataset.itemId = item.id;
       entry.dataset.rarity = item.rarity;
       equipmentSprite(entry, item, true);
       const description = addText(entry, 'div', '');
@@ -780,9 +785,19 @@
       addText(description, 'p', `実績解除 · ${item.achievement}`);
     }
     if (!progress.collection.final && Collection.ordinaryCount(progress.collection, equipment) === equipment.ordinaryCount &&
-        added.some(item => item.id !== equipment.finalId)) addText(list, 'li', '装備100種達成。隠し試練が出現しました！', { className: 'trial-reveal' });
-    if (!dialog.open) dialog.showModal();
-    rewardSound(['legendary', 'mythic', 'ultimate'].includes(highest));
+        added.some(item => item.id !== equipment.finalId) && !list.querySelector('.trial-reveal')) {
+      addText(list, 'li', '装備100種達成。隠し試練が出現しました！', { className: 'trial-reveal' });
+    }
+    const entries = [...list.querySelectorAll('[data-item-id]')];
+    const highest = Object.keys(equipment.rarities).reverse().find(rarity => entries.some(entry => entry.dataset.rarity === rarity));
+    dialog.dataset.rarity = highest;
+    setText('reward-title', entries.length + '個の装備を獲得！');
+    setText('reward-close', entries.length > 1 ? 'すべて閉じる（' + entries.length + '個）' : '閉じる');
+    if (!alreadyOpen) {
+      dialog.showModal();
+      list.scrollTop = 0;
+      rewardSound(['legendary', 'mythic', 'ultimate'].includes(highest));
+    }
   }
 
   function collectionRows() {
@@ -1030,6 +1045,10 @@
   for (const element of document.querySelectorAll('[data-home], #brand, #leave')) {
     element.addEventListener('click', goHome);
   }
+  byId('reward-close').addEventListener('click', () => {
+    const dialog = byId('reward-dialog');
+    if (dialog.open) dialog.close();
+  });
   byId('next').addEventListener('click', nextQuestion);
   byId('review-open').addEventListener('click', showReview);
   function showRecords() {
