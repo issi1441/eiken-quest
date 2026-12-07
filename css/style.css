@@ -549,3 +549,49 @@ body[data-screen="title"] main.wrap { padding-top: max(.75rem, env(safe-area-ins
 #game-start { width: 100%; min-height: 52px; font-size: 1.05rem; border-color: #d6b575; color: #ffe5a5; background: linear-gradient(#54406f, #2d254e); }
 #title-status { margin: .55rem 0 0; }
 @media (max-height: 500px) { .title-landscape { height: 110px; } .title-copy h1 { font-size: 2.4rem; } }
+
+/* Collection status contrast: preserve readable conditions and real progress. */
+.equipment-card[data-status="locked"], #equipment-dialog[data-status="locked"] {
+  border-color: #666c80;
+  background: linear-gradient(150deg, #343641, #252731 65%);
+  box-shadow: inset 0 0 0 2px #1b1d27, inset 0 1px 0 2px #b2b7c528, 0 2px 0 #08071e;
+}
+.equipment-card[data-status="locked"] .equipment-trigger strong,
+#equipment-dialog[data-status="locked"] #equipment-detail-title { color: #d2d4db; }
+.equipment-card[data-status="locked"] .rarity,
+#equipment-dialog[data-status="locked"] .rarity {
+  color: #d0d2db; border-color: #858997; background: #41434e;
+}
+.equipment-card[data-status="locked"] .condition { border-color: #696d7b; color: #d0d2db; }
+.equipment-card[data-status="locked"] .sprite-frame,
+#equipment-dialog[data-status="locked"] .sprite-frame {
+  background: radial-gradient(ellipse, #777b8c37, transparent 72%);
+}
+.equipment-sprite.locked { filter: brightness(0) invert(.40); }
+.equipment-card[data-status="earned"], #equipment-dialog[data-status="earned"] {
+  border-color: var(--rank, #e4c983);
+  background: linear-gradient(145deg, #414078, #282451 60%, #211e48);
+  box-shadow: inset 0 0 0 2px #5b4e89, inset 0 1px 0 2px #fff4bd55, 0 2px 0 #08071e;
+}
+.equipment-card[data-status="earned"] .equipment-trigger strong { color: #fff2cb; }
+.equipment-card[data-status="earned"] .sprite-frame.earned,
+#equipment-dialog[data-status="earned"] .sprite-frame.earned {
+  background: radial-gradient(ellipse, var(--glow, #ffdf9299), transparent 75%);
+}
+.equipment-card[data-status="earned"] .equipment-sprite,
+#equipment-dialog[data-status="earned"] .equipment-sprite { filter: brightness(1.12) saturate(1.12); }
+.equipment-card[data-status="earned"] .equipment-status,
+#equipment-dialog[data-status="earned"] .equipment-status { color: #f5e5aa; font-weight: 700; }
+.clear-stamp-line {
+  position: relative; height: 27px; clear: both; pointer-events: none;
+}
+.clear-stamp {
+  position: absolute; right: 5px; top: 2px;
+  transform: rotate(-12deg);
+  border: 3px double #ff9b8e; border-radius: 3px;
+  padding: 1px 5px 2px; background: #632c3add;
+  color: #ffc2ae; font-size: .88rem; font-weight: 900; line-height: 1.1;
+  letter-spacing: .09em; text-shadow: 1px 1px #451921;
+  white-space: nowrap;
+}
+#equipment-detail .clear-stamp-line { margin: .2rem 0 .4rem; }

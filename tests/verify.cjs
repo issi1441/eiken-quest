@@ -1063,11 +1063,11 @@ test('All regular quests use an explicit synchronous start gesture and cancel pa
 });
 test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
   const storage=new Map();
-  const old=worker(workerSource.replace('quest-v16','quest-v15'),storage);
+  const old=worker(workerSource.replace('quest-v17','quest-v16'),storage);
   await old.run('install');
   const next=worker(workerSource,storage);
   await next.run('install');
-  const cached=storage.get(`eiken-quest:${scope}:quest-v16`);
+  const cached=storage.get(`eiken-quest:${scope}:quest-v17`);
   assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
   assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
   await next.run('activate');
@@ -1081,4 +1081,15 @@ test('Background lifecycle stops recordings, speech, BGM and exam repeats', () =
   assert.ok(exam.includes('clearAudio();'));
   assert.ok(read('js/audio.js').includes('window.speechSynthesis?.cancel()'));
   assert.ok(read('update.html').includes('Wi-Fi接続済み・更新する'));
+});
+
+test('Collection cards distinguish permanent earned state from locked silhouettes', () => {
+  const app=read('js/app.js'), css=read('css/style.css');
+  assert.ok(app.includes("card.dataset.status = earned ? 'earned' : 'locked'"));
+  assert.ok(app.includes("if (achievementView && earned) clearStamp(card)"));
+  assert.ok(app.includes("if (achievementView && earned) clearStamp(detail)"));
+  assert.ok(app.includes("'クリア', { className: 'clear-stamp' }"));
+  assert.ok(css.includes('.equipment-sprite.locked { filter: brightness(0) invert(.40); }'));
+  assert.ok(css.includes('transform: rotate(-12deg)'));
+  assert.ok(app.includes("revealed || item.id !== equipment.finalId"));
 });

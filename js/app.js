@@ -939,6 +939,8 @@
       const { item, earned } = row;
       const card = addText(list, 'article', '', { className: 'equipment-card' });
       card.dataset.rarity = item.rarity;
+      card.dataset.status = earned ? 'earned' : 'locked';
+      card.dataset.itemId = item.id;
       const trigger = makeButton('', () => inspectEquipment(row));
       trigger.className = 'equipment-trigger';
       equipmentSprite(trigger, item, earned);
@@ -947,6 +949,7 @@
       addText(body, 'strong', achievementView ? item.achievement : item.name);
       addText(body, 'span', equipment.rarities[item.rarity], { className: 'rarity' });
       card.append(trigger);
+      if (achievementView && earned) clearStamp(card);
       const condition = addText(card, 'div', '', { className: 'condition' });
       addText(condition, 'p', item.condition.description);
       equipmentProgress(condition, row);
@@ -964,9 +967,16 @@
     positionSprite(addText(frame, 'span', '', { className: `equipment-sprite${earned ? '' : ' locked'}` }), item);
   }
 
+  function clearStamp(container) {
+    const line = addText(container, 'div', '', { className: 'clear-stamp-line' });
+    const stamp = addText(line, 'span', 'クリア', { className: 'clear-stamp' });
+    stamp.setAttribute('aria-hidden', 'true');
+  }
+
   function equipmentProgress(container, { item, value, earned }) {
     const target = item.condition.target;
-    addText(container, 'p', earned ? `獲得済み · ${value} / ${target}` : `未獲得 · ${value} / ${target} · 残り ${Math.max(0, target - value)}`);
+    const label = achievementView ? (earned ? '解除済み' : '未解除') : (earned ? '獲得済み' : '未獲得');
+    addText(container, 'p', earned ? `${label} · ${value} / ${target}` : `${label} · ${value} / ${target} · 残り ${Math.max(0, target - value)}`, { className: 'equipment-status' });
     const meter = document.createElement('progress');
     meter.max = target;
     meter.value = Math.min(value, target);
@@ -980,11 +990,14 @@
     const detail = byId('equipment-detail');
     detail.replaceChildren();
     dialog.dataset.rarity = item.rarity;
+    dialog.dataset.status = earned ? 'earned' : 'locked';
+    dialog.dataset.view = achievementView ? 'achievements' : 'catalog';
     equipmentSprite(detail, item, earned);
     const heading = addText(detail, 'h2', item.name);
     heading.id = 'equipment-detail-title';
     addText(detail, 'p', `${equipment.rarities[item.rarity]} / ${equipment.rarityNames?.[item.rarity] || equipment.rarities[item.rarity]}`, { className: 'rarity' });
     addText(detail, 'p', `No.${String(item.number).padStart(3, '0')} · ${item.series} · ${item.achievement}`);
+    if (achievementView && earned) clearStamp(detail);
     addText(detail, 'p', item.condition.description);
     equipmentProgress(detail, row);
     if (earned) addText(detail, 'p', progress.collection.earned[item.achievementId] || '旧記録から引き継ぎ（日付なし）');
