@@ -4,7 +4,7 @@
   const byId = id => document.getElementById(id);
   const setText = (id, text) => { byId(id).textContent = text; };
   const headings = {
-    home: 'home-title', battle: 'question', results: 'results-title', review: 'review-title',
+    title: 'title-heading', home: 'home-title', battle: 'question', results: 'results-title', review: 'review-title',
     quest: 'quest-title', writing: 'writing-title', records: 'records-title',
     collection: 'collection-title', 'exam-entry': 'exam-entry-title', exam: 'exam-title', 'exam-results': 'exam-results-title',
   };
@@ -31,7 +31,7 @@
   let activeWriting;
   let progress;
   let stage;
-  let screen = 'home';
+  let screen = 'title';
   let importCandidate;
   let equipment, catalog, finalData;
   const mockData = new Map();
@@ -98,7 +98,7 @@
   function renderMusicPrompt() {
     const button = byId('music-start');
     if (!button) return;
-    button.hidden = !(progress?.audio && music.enabled() && !music.playing() && !document.hidden);
+    button.hidden = !(screen === 'home' && progress?.audio && music.enabled() && !music.playing() && !document.hidden);
   }
 
   function syncMusic(gesture = false) {
@@ -192,6 +192,7 @@
   }
 
   async function goHome() {
+    if (screen === 'title') return;
     if (screen === 'exam') { byId('exam-leave').click(); return; }
     if (screen === 'battle' && !await confirmAction('クエストを中断しますか？ ここまでの回答と獲得経験値は保存されます。ホームへ戻ると、次回は新しいクエストになります。',
       { cancel: 'クエストを続ける', accept: 'クエストを中断する' })) {
@@ -752,7 +753,10 @@
       for (const id of [...gameButtons.map(([id]) => id), 'quest-open', 'sound', 'review-open', 'records-open', 'collection-open', 'achievements-open', 'exam-open']) byId(id).disabled = false;
       updateSound();
       renderHome();
+      setText('title-status', '冒険の準備ができました。');
+      byId('game-start').disabled = false;
     } catch {
+      setText('title-status', '教材を読み込めませんでした。通信を確認して開き直してください。');
       setText('home-status', '教材を読み込めませんでした。');
       notify('通信を確認してページを開き直してください。');
       byId('home-status').dataset.error = 'true';
@@ -1104,7 +1108,14 @@
     if (event.isTrusted && progress?.audio && music.enabled()) music.unlock();
     syncMusic(event.isTrusted);
   });
-  byId('music-start').addEventListener('click', () => syncMusic(true));
+  byId('game-start').addEventListener('click', event => {
+    if (screen !== 'title' || !progress || byId('game-start').disabled) return;
+    // Start is a trusted gesture, not a navigation or reload.
+    renderHome();
+    show('home');
+    syncMusic(event.isTrusted);
+  });
+  byId('music-start').addEventListener('click', event => syncMusic(event.isTrusted));
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRewardSound(); syncMusic(); });
   window.addEventListener('pagehide', () => { stopRewardSound(); music.sync(false); });
   window.addEventListener('pageshow', () => syncMusic());
@@ -1191,6 +1202,7 @@
     fitVisualViewport();
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renderHome(); });
+  show('title');
   renderHome();
   loadContent();
   setUpOffline();

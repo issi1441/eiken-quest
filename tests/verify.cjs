@@ -1035,3 +1035,14 @@ test('BGM can unlock on a study-screen gesture and resume on home without toggli
   assert.equal(m.playing(),false);assert.equal(starts,1);
   assert.match(read('index.html'),/id="music-start"/);
 });
+
+
+test('Title screen requires an explicit start without altering saved progress', () => {
+  const html=read('index.html'), app=read('js/app.js');
+  assert.match(html, /<body data-screen="title">/);
+  assert.match(html, /id="game-start"[^>]*disabled>ゲームを開始する/);
+  assert.match(html, /id="home" aria-labelledby="home-title" hidden/);
+  assert.match(app, /let screen = 'title'/);
+  assert.match(app, /byId\('game-start'\)\.disabled = false/);
+  assert.match(app, /byId\('game-start'\)\.addEventListener\('click', event => \{[\s\S]*?show\('home'\);\s*syncMusic\(event\.isTrusted\);/);
+});

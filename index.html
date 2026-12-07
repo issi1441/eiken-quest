@@ -19,7 +19,7 @@
   <script defer src="./js/update.js"></script>
   <script defer src="./js/app.js"></script>
 </head>
-<body>
+<body data-screen="title">
   <!-- Original pixel art, embedded to work without external SVG fragment fetches. -->
   <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true" width="0" height="0"><symbol id="rpg-inline-book" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#090c27" d="M2 7h10l4 3 4-3h10v21H19l-3 2-3-2H2z"/><path fill="#a5594c" d="M4 8h8l4 3 4-3h8v18h-9l-3 2-3-2H4z"/><path fill="#fff0c6" d="M5 7h7l4 3 4-3h7v16h-8l-3 2-3-2H5z"/><path fill="#bc966e" d="M15 11h2v12h-2zM7 11h4v1H7zM7 14h6v1H7zM7 17h5v1H7zM19 11h5v1h-5zM19 14h6v1h-6zM19 17h5v1h-5z"/></symbol>
 <symbol id="rpg-inline-scroll" viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#945634" d="M8 3h19v2h3v6h-7l-8 13h9v5H3v-2H1v-5h5l8-13H7V7H5V5h3z"/><path fill="#f2ce8c" d="M8 5h18v4h-5L12 24h10v3H4v-3h4L17 8H8z"/><path fill="#fff2c0" d="M10 6h14v2h-14zM4 24h13v1H4zM15 13h4v1h-4zM12 18h5v1h-5z"/></symbol>
@@ -50,7 +50,20 @@
     <noscript><p class="notice">学習を始めるにはJavaScriptを有効にしてください。</p></noscript>
     <p class="notice" id="notice" role="status" hidden></p>
 
-    <section id="home" aria-labelledby="home-title">
+    <section id="title" class="title-screen panel" aria-labelledby="title-heading">
+      <div class="title-copy">
+        <p class="eyebrow">英検3級 学習RPG</p>
+        <h1 id="title-heading" tabindex="-1"><span>EIKEN</span><span>QUEST</span></h1>
+        <p class="title-tagline">知識を集め、伝説の冒険者へ。</p>
+      </div>
+      <div class="title-landscape" aria-hidden="true">
+        <img src="./icons/wizard.svg" width="104" height="104" alt="">
+      </div>
+      <button id="game-start" class="button secondary" type="button" disabled>ゲームを開始する</button>
+      <p id="title-status" class="small" role="status">冒険の準備をしています…</p>
+    </section>
+
+    <section id="home" aria-labelledby="home-title" hidden>
       <div class="night-scene" aria-hidden="true"></div>
       <div class="hero panel">
         <div class="hero-copy">
