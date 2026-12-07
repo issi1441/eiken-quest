@@ -1063,11 +1063,11 @@ test('All regular quests use an explicit synchronous start gesture and cancel pa
 });
 test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
   const storage=new Map();
-  const old=worker(workerSource.replace('quest-v18','quest-v17'),storage);
+  const old=worker(workerSource.replace('quest-v19','quest-v18'),storage);
   await old.run('install');
   const next=worker(workerSource,storage);
   await next.run('install');
-  const cached=storage.get(`eiken-quest:${scope}:quest-v18`);
+  const cached=storage.get(`eiken-quest:${scope}:quest-v19`);
   assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
   assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
   await next.run('activate');
@@ -1117,4 +1117,14 @@ test('Quest home uses supplied local magic book and accessible pixel heading', (
   assert.ok(!app.includes("querySelector('.showcase')"));
   assert.ok(workerSource.includes("'./icons/magic-book.webp'"));
   assert.ok(fs.statSync(path.join(root,'icons/magic-book.webp')).size < 10000);
+});
+
+test('Title scene keeps original castle and uses local transparent dragon sprite', () => {
+  const html=read('index.html'), css=read('css/style.css');
+  const scene=html.match(/<div class="title-landscape"[^>]*>[\s\S]*?<\/div>/)[0];
+  assert.ok(scene.includes('src="./icons/title-dragon.webp"'));
+  assert.ok(!scene.includes('wizard.svg'));
+  assert.ok(css.includes("url('../icons/moon-castle.svg') center 56% / cover no-repeat"));
+  assert.ok(workerSource.includes("'./icons/title-dragon.webp'"));
+  assert.ok(fs.statSync(path.join(root,'icons/title-dragon.webp')).size < 5000);
 });
