@@ -14,7 +14,7 @@ const grammar = JSON.parse(read('data/grammar.json'));
 const listening = JSON.parse(read('data/listening.json'));
 const equipment = JSON.parse(read('data/equipment.json'));
 const finalExam = JSON.parse(read('data/final-exam.json'));
-const mockForms = ['mock01', 'mock02'].map(name => [name, JSON.parse(read('data/' + name + '.json'))]);
+const mockForms = ['mock01', 'mock02', 'mock03', 'mock04', 'mock05'].map(name => [name, JSON.parse(read('data/' + name + '.json'))]);
 const contextual = JSON.parse(read('data/contextual.json'));
 const conversation = JSON.parse(read('data/conversation.json'));
 const passages = JSON.parse(read('data/reading.json'));
@@ -45,7 +45,7 @@ test('JavaScript syntax and JSON structure', () => {
   assert.equal(Game.validateQuestions(grammar, 'grammar'), grammar);
   assert.equal(questions.length, 1000);
   assert.equal(grammar.length, 300);
-  assert.equal(ids.size, 1375);
+  assert.equal(ids.size, 1734);
   assert.deepEqual(questions.slice(0, 100).map(item => item.id),
     Array.from({ length: 100 }, (_, index) => `q${String(index + 1).padStart(2, '0')}`));
   assert.deepEqual(grammar.slice(0, 40).map(item => item.id),
@@ -72,20 +72,20 @@ test('STEP 07 materials preserve counts, unique IDs, structure and word ranges',
   assert.equal(Game.validateQuestions(listening, 'listening'), listening);
   assert.equal(Game.validateReading(passages), passages);
   assert.equal(Game.validateWriting(writing), writing);
-  assert.equal(listening.length, 45);
-  for (const part of [1, 2, 3]) assert.equal(listening.filter(item => item.part === part).length, 15);
-  for (const question of listening.slice(0, 30).filter(item => item.part === 2)) {
+  assert.equal(listening.length, 300);
+  for (const part of [1, 2, 3]) assert.equal(listening.filter(item => item.part === part).length, 100);
+  for (const question of listening.filter(item => item.part === 2)) {
     const speakers = question.script.map(line => line.speaker);
     assert.deepEqual([...new Set(speakers)], ['A', 'B']);
     assert.deepEqual([...question.translation.matchAll(/([AB])：/g)].map(match => match[1]), speakers);
     assert.doesNotMatch(question.translation, /(?:男性|女性|少年|少女|男|女)：/);
   }
-  assert.equal(passages.length, 11);
-  assert.equal(readingQuestions.length, 30);
-  assert.equal(writing.filter(item => item.type === 'email').length, 14);
-  assert.equal(writing.filter(item => item.type === 'opinion').length, 14);
+  assert.equal(passages.length, 50);
+  assert.equal(readingQuestions.length, 134);
+  assert.equal(writing.filter(item => item.type === 'email').length, 50);
+  assert.equal(writing.filter(item => item.type === 'opinion').length, 50);
   const all = [...ids, ...writingIds, ...passages.map(passage => passage.id)];
-  assert.equal(new Set(all).size, 1414);
+  assert.equal(new Set(all).size, 1884);
   assert.ok(all.every(id => /^[a-z0-9-]{1,64}$/.test(id)));
   for (const question of [...listening, ...readingQuestions]) {
     assert.equal(question.choices.filter(choice => choice === question.correctAnswer).length, 1);
@@ -339,7 +339,7 @@ test('Standalone files cover all listening choices and stop before switching', (
   assert.equal(audio.playRecording(listening[10], listening[10].choices, assert.fail), true);
   audio.stop();
   assert.deepEqual(events, ['./audio/l001-201.mp3?voice=male-v1', 'pause', './audio/l011.mp3?voice=male-v1', 'pause']);
-  assert.equal(new Set(index).size, 120);
+  assert.equal(new Set(index).size, 800);
   for (const question of listening) {
     const paths = question.part === 1
       ? ['012', '021', '102', '120', '201', '210'].map(order => `./audio/${question.id}-${order}.mp3`)
@@ -506,7 +506,7 @@ test('Equipment catalogue matches every atlas cell, condition and achievable tar
   }
   for (const q of writing) assert.equal(Collection.submitWriting(state, q, q.sample, day), true);
   for (const passage of passages) Collection.complete(state, 'reading', passage.questions.length, passage, passage.questions.length);
-  Object.assign(p, { stages: 80, answered: 1800, correct: 1800, bossStages: 3,
+  Object.assign(p, { stages: 80, answered: 1800, correct: 1800, bossStages: 5,
     grammar: { stages: 5, answered: 69, correct: 69 }, listening: { stages: 8, answered: 90, correct: 90 }, reading: { stages: 5, answered: 20, correct: 20 } });
   for (const mode of ['vocabulary', 'grammar', 'listening', 'boss']) Collection.complete(state, mode, 10);
   Collection.completeExam(state, equipment, { reading: 26, listening: 24 }, false, day);
@@ -562,11 +562,11 @@ test('Calendar dates, mastery, writing eligibility and practice scores do not in
 });
 
 test('Exam uses whole passages, distinct final materials and grades blanks and self-checks', () => {
-  assert.equal(Game.validateQuestions(contextual, 'contextual').length, 15);
+  assert.equal(Game.validateQuestions(contextual, 'contextual').length, 150);
   assert.equal(Game.validateQuestions(conversation, 'conversation').length, 150);
   assert.equal(Exam.validateFinal(finalExam), finalExam);
   const standard = { contextual, conversation, reading: passages, writing, listening };
-  assert.equal(new Set([...collectionQuestions.keys()]).size, 1540);
+  assert.equal(new Set([...collectionQuestions.keys()]).size, 2034);
   for (let i = 0; i < 10; i++) {
     const practice = Exam.create(standard, false, 0);
     const long = practice.written.filter(item => item.passage);
@@ -832,4 +832,34 @@ test('Grammar and conversation practice and formal backups support old and new I
   const restored = Records.readBackup(Records.exportText(progress, 100), allQuestionIds).data;
   assert.deepEqual(Array.from(restored.review), review);
   for (const id of review) assert.equal(restored.collection.questions[id].c, 1);
+});
+
+test('Expanded audio IDs, all six permutations and five mock launch entries', () => {
+  const events = [];
+  const context = vm.createContext({ Audio: class {
+    play() { events.push(this.src); return Promise.resolve(); }
+    pause() {} removeAttribute() {} load() {}
+  } });
+  const audio = vm.runInContext(read('js/audio.js') + '\nAudioGuide', context);
+  const orders = ['012', '021', '102', '120', '201', '210'];
+  const q = listening.find(q => q.id === 'lx1-001');
+  for (const order of orders) {
+    assert.equal(audio.playRecording({ ...q, choices: [...order].map(i => q.choices[Number(i)]) }, q.choices, assert.fail), true);
+  }
+  for (const id of ['lx2-001', 'lx3-001']) {
+    const q = listening.find(x => x.id === id);
+    assert.equal(audio.playRecording(q, q.choices, assert.fail), true);
+  }
+  assert.deepEqual(events, [...orders.map(o => './audio/lx1-001-' + o + '.mp3?voice=male-v1'), './audio/lx2-001.mp3?voice=male-v1', './audio/lx3-001.mp3?voice=male-v1']);
+  audio.stop();
+  for (let n = 2; n <= 5; n++) assert.ok(read('index.html').includes('id="mock0' + n + '-start"'));
+  const files = [...JSON.parse(read('data/listening-audio.json')), ...mockForms.flatMap(([name]) => JSON.parse(read('data/' + name + '-audio.json'))), ...JSON.parse(read('data/final-audio.json'))];
+  const matcher = vm.runInNewContext(workerSource.match(/const audioFilename = (\/[^\n]+\/);/)[1]);
+  assert.equal(files.length, 980);
+  assert.equal(new Set(files).size, 980);
+  for (const file of files) {
+    assert.ok(matcher.test(path.basename(file)), file);
+    assert.ok(fs.statSync(path.join(root, file)).size > 1000, file);
+  }
+  assert.deepEqual(equipment.rarities, { normal:'N', rare:'R', epic:'SR', legendary:'SSR', mythic:'UR', ultimate:'GR' });
 });

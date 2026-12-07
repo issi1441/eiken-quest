@@ -671,7 +671,7 @@
     try {
       const entries = await Promise.all([
         ...Object.entries(modes).map(([mode, config]) => [mode, config.file]),
-        ['writing', writingFile], ['equipment', './data/equipment.json'], ['final', './data/final-exam.json'], [1, './data/mock01.json'], [2, './data/mock02.json'],
+        ['writing', writingFile], ['equipment', './data/equipment.json'], ['final', './data/final-exam.json'], [1, './data/mock01.json'], [2, './data/mock02.json'], [3, './data/mock03.json'], [4, './data/mock04.json'], [5, './data/mock05.json'],
       ].map(async ([mode, file]) => {
         const response = await fetch(file);
         if (!response.ok) throw new Error('教材を取得できませんでした。');
@@ -887,7 +887,7 @@
     equipmentSprite(detail, item, earned);
     const heading = addText(detail, 'h2', item.name);
     heading.id = 'equipment-detail-title';
-    addText(detail, 'p', equipment.rarities[item.rarity], { className: 'rarity' });
+    addText(detail, 'p', `${equipment.rarities[item.rarity]} / ${equipment.rarityNames?.[item.rarity] || equipment.rarities[item.rarity]}`, { className: 'rarity' });
     addText(detail, 'p', `No.${String(item.number).padStart(3, '0')} · ${item.series} · ${item.achievement}`);
     addText(detail, 'p', item.condition.description);
     equipmentProgress(detail, row);
@@ -982,7 +982,7 @@
   byId('exam-open').onclick = () => show('exam-entry');
   byId('exam-start').onclick = () => openExam(false);
   byId('mock-start').onclick = () => openExam(false, 1);
-  byId('mock02-start').onclick = () => openExam(false, 2);
+  for (const number of [2, 3, 4, 5]) byId(`mock0${number}-start`).onclick = () => openExam(false, number);
   byId('exam-retry').onclick = () => openExam(lastExamFinal, lastExamMock);
   byId('collection-open').onclick = () => showCollection(false);
   byId('achievements-open').onclick = () => showCollection(true);

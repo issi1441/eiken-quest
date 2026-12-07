@@ -5,7 +5,7 @@ const AudioGuide = (() => {
   let player;
   function recordingSource(question, originalChoices) {
     if (/^(?:final|mock0[1-5])-l0(?:[012][0-9]|30)$/.test(question.id)) return `./audio/${question.id}.mp3?voice=male-v1`;
-    if (!/^l[0-9]{3}$/.test(question.id)) return null;
+    if (!/^(?:l[0-9]{3}|lx[123]-[0-9]{3})$/.test(question.id)) return null;
     if (question.part !== 1) return `./audio/${question.id}.mp3?voice=male-v1`;
     const order = question.choices.map(choice => originalChoices.indexOf(choice));
     if (order.length !== 3 || order.includes(-1) || new Set(order).size !== 3) return null;

@@ -2,17 +2,17 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'quest-v7';
+const CACHE_NAME = CACHE_PREFIX + 'quest-v8';
 const AUDIO_REVISION = '?voice=male-v1';
 const AUDIO_INDEXES = [
-  './data/listening-audio.json', './data/final-audio.json', './data/mock01-audio.json', './data/mock02-audio.json',
+  './data/listening-audio.json', './data/final-audio.json', './data/mock01-audio.json', './data/mock02-audio.json', './data/mock03-audio.json', './data/mock04-audio.json', './data/mock05-audio.json',
 ];
 const APP_FILES = [
   './', './index.html', './css/style.css', './js/app.js', './js/game.js',
   './js/collection.js', './js/exam.js', './js/storage.js', './js/backup.js', './js/audio.js', './data/vocabulary.json', './data/grammar.json',
   './data/listening.json', './data/reading.json', './data/writing.json',
   './data/contextual.json', './data/conversation.json', './data/equipment.json',
-  './data/final-exam.json', './data/mock01.json', './data/mock02.json', './icons/mock-scenes.svg', './icons/equipment-atlas.svg',
+  './data/final-exam.json', './data/mock01.json', './data/mock02.json', './data/mock03.json', './data/mock04.json', './data/mock05.json', './icons/mock-scenes.svg', './icons/equipment-atlas.svg',
   ...AUDIO_INDEXES, './manifest.webmanifest', './icons/monster.svg', './icons/icon-192.png',
   './icons/icon-512.png', './icons/moon-castle.svg', './icons/castle-hall.svg',
   './icons/rpg-icons.svg', './icons/wizard.svg', './icons/chest.svg', './icons/chest-open.svg', './icons/shield.svg',
@@ -20,7 +20,7 @@ const APP_FILES = [
 const scoped = path => new URL(path, self.registration.scope).href;
 const urls = new Set(APP_FILES.map(scoped));
 const audioRoot = scoped('./audio/');
-const audioFilename = /^(?:l[0-9]{3}(?:-[0-2]{3})?|(?:final|mock0[1-5])-l0(?:[012][0-9]|30))\.mp3$/;
+const audioFilename = /^(?:l[0-9]{3}(?:-(?:012|021|102|120|201|210))?|lx1-[0-9]{3}-(?:012|021|102|120|201|210)|lx[23]-[0-9]{3}|(?:final|mock0[1-5])-l0(?:[012][0-9]|30))\.mp3$/;
 
 function reloadRequest(path) {
   return new Request(scoped(path), { cache: 'reload' });
