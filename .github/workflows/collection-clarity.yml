@@ -1,7 +1,7 @@
 name: Collection clarity regression
 on:
   push:
-    branches: [collection-clarity-20261207, home-book-design-20261207]
+    branches: [collection-clarity-20261207, home-book-design-20261207, title-dragon-20261207]
 permissions:
   contents: read
 jobs:
@@ -32,6 +32,7 @@ jobs:
         with:
           name: collection-${{ matrix.engine }}
           path: |
+            *-title.png
             *-home.png
             *-catalog.png
             *-achievements.png

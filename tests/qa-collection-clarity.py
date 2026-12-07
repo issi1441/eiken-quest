@@ -11,6 +11,20 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(URL,wait_until='domcontentloaded')
     expect(page.locator('#game-start')).to_be_enabled(timeout=30000)
+    expect(page.locator('.title-dragon')).to_be_visible()
+    page.wait_for_function("document.querySelector('.title-dragon').naturalWidth===96")
+    expect(page.locator('.title-landscape img[src*="wizard"]')).to_have_count(0)
+    for w,h in [(320,568),(375,667),(390,844),(402,874),(414,896),(440,956),(768,1024),(1024,768),(568,320)]:
+        page.set_viewport_size({'width':w,'height':h})
+        dragon=page.locator('.title-dragon').bounding_box()
+        scene=page.locator('.title-landscape').bounding_box()
+        assert dragon['x']>=scene['x'] and dragon['y']>=scene['y']
+        assert dragon['x']+dragon['width']<=scene['x']+scene['width']*.65
+        assert dragon['y']+dragon['height']<=scene['y']+scene['height']*.65
+        assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),(engine,w)
+    page.set_viewport_size({'width':402,'height':874})
+    page.screenshot(path=engine+'-title.png')
+    page.set_viewport_size({'width':320,'height':568})
     page.locator('#game-start').tap()
     expect(page.locator('#home-title')).to_have_text('QUEST SELECT')
     expect(page.locator('.home-magic-book')).to_be_visible()

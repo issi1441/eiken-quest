@@ -543,7 +543,11 @@ body[data-screen="title"] main.wrap { padding-top: max(.75rem, env(safe-area-ins
   image-rendering: pixelated;
   overflow: hidden;
 }
-.title-landscape img { position: absolute; bottom: 5%; left: 7%; width: clamp(55px, 20vw, 104px); height: auto; filter: drop-shadow(2px 3px #08091d); }
+.title-landscape .title-dragon {
+  position: absolute; top: 12%; left: 19%;
+  width: 43%; max-width: 240px; max-height: 48%;
+  height: auto; object-fit: contain; image-rendering: pixelated;
+}
 #game-start { width: 100%; min-height: 52px; font-size: 1.05rem; border-color: #d6b575; color: #ffe5a5; background: linear-gradient(#54406f, #2d254e); }
 #title-status { margin: .55rem 0 0; }
 @media (max-height: 500px) { .title-landscape { height: 110px; } .title-copy h1 { font-size: 2.4rem; } }
