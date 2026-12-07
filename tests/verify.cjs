@@ -230,7 +230,7 @@ test('Legacy version 1 and 2 data preserve progress, and version 3 validates dra
   const { Records, Collection } = gameContext({ getItem: () => JSON.stringify(old) });
   const empty = { answered: 0, correct: 0, stages: 0 };
   const migrated = {
-    ...old, version: 7, updatedAt: 0, checkpoint: null, examHistory: [], grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
+    ...old, version: 8, newEquipment: [], updatedAt: 0, checkpoint: null, examHistory: [], grammar: empty, listening: empty, reading: empty, contextual: empty, conversation: empty,
     bossStages: 0, drafts: {}, collection: JSON.parse(JSON.stringify(Collection.fresh())),
   };
   const normalized = value => JSON.parse(Records.serialize(value));
@@ -639,7 +639,7 @@ test('Version 4 recovery, backup round-trip, invalid checkpoint and storage fail
   old.xp = 240;
   store.set(key, Records.serialize(old));
   const current = Records.load(...validators).data;
-  assert.equal(current.version, 7);
+  assert.equal(current.version, 8);
   assert.equal(current.xp, 240);
   Records.recordExam(current, { reading: 28, listening: 29, writing: true, inTime: true }, 'practice', 200);
   const invalid = { ...current, checkpoint: { phase: 'written', index: 0, deadline: 200, inTime: true, heard: 0, answers: {}, checks: {} } };
@@ -721,7 +721,7 @@ test('Formal release starts fresh, rejects developer backups and keeps the two s
   const formal = { ...fresh, answered: 1, correct: 1, xp: 10 };
   assert.equal(Records.save(formal, validators), true);
   assert.equal(gameContext(storage).Records.load(...validators).data.xp, 10);
-  assert.equal(JSON.parse(store.get(releaseKey)).version, 7);
+  assert.equal(JSON.parse(store.get(releaseKey)).version, 8);
   assert.equal(JSON.parse(store.get(legacyKey)).xp, 50);
   assert.equal(JSON.parse(store.get(legacyKey + ':previous')).xp, 50);
   const backup = Records.readBackup(Records.exportText(formal, 100), ...validators);
@@ -1092,4 +1092,19 @@ test('Collection cards distinguish permanent earned state from locked silhouette
   assert.ok(css.includes('.equipment-sprite.locked { filter: brightness(0) invert(.40); }'));
   assert.ok(css.includes('transform: rotate(-12deg)'));
   assert.ok(app.includes("revealed || item.id !== equipment.finalId"));
+});
+
+test('New equipment is persisted, backup-compatible and never assigned to old acquisitions', () => {
+  const state=Records.load(ids,writingIds,new Set()).data;
+  state.collection.earned.ach001='2026-12-07';
+  state.newEquipment=['ach001'];
+  const restored=Records.readBackup(Records.exportText(state,100),ids,writingIds,new Set()).data;
+  assert.deepEqual(Array.from(restored.newEquipment),['ach001']);
+  const old={...state,version:7};
+  delete old.newEquipment;
+  const migrated=Records.parse(JSON.stringify(old),ids,writingIds,new Set());
+  assert.deepEqual(Array.from(migrated.newEquipment),[]);
+  assert.equal(migrated.collection.earned.ach001,'2026-12-07');
+  assert.throws(()=>Records.parse(JSON.stringify({...state,newEquipment:['ach002']}),ids,writingIds,new Set()));
+  assert.throws(()=>Records.parse(JSON.stringify({...state,newEquipment:['ach001','ach001']}),ids,writingIds,new Set()));
 });

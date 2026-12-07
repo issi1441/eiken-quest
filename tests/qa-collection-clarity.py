@@ -27,7 +27,24 @@ with sync_playwright() as p:
     page.locator('#confirmation-accept').tap()
     saved=page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',KEY)
     assert 'ach001' in saved['collection']['earned']
+    assert 'ach001' in saved['newEquipment']
+    page.reload(wait_until='domcontentloaded')
+    expect(page.locator('#game-start')).to_be_enabled(timeout=30000)
+    page.locator('#game-start').tap()
+    expect(page.locator('#home-new-equipment')).to_be_visible()
+    page.locator('#achievements-open').tap()
+    expect(page.locator('#collection-list .new-equipment-badge')).to_have_count(0)
+    page.locator('#top-back').tap()
+    assert page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',KEY)['newEquipment']==saved['newEquipment']
     page.locator('#collection-open').tap()
+    expect(page.locator('#collection-new-notice')).to_be_visible()
+    expect(page.locator('#collection-order')).to_have_value('new')
+    expect(page.locator('.equipment-card').first).to_have_attribute('data-new','true')
+    expect(page.locator('.equipment-card[data-item-id="eq001"] .new-equipment-badge')).to_have_text('NEW ✦')
+    page.locator('#collection-state').select_option('locked')
+    expect(page.locator('#collection-list .new-equipment-badge')).to_have_count(0)
+    page.locator('#collection-state').select_option('')
+    expect(page.locator('.equipment-card[data-item-id="eq001"] .new-equipment-badge')).to_have_text('NEW ✦')
     def card(id): return page.locator('.equipment-card[data-item-id="'+id+'"]')
     expect(card('eq001')).to_have_attribute('data-status','earned')
     expect(card('eq002')).to_have_attribute('data-status','locked')
@@ -76,7 +93,9 @@ with sync_playwright() as p:
     page.locator('#top-back').tap()
     page.locator('#collection-open').tap()
     page.screenshot(path=engine+'-catalog.png')
-    assert page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',KEY)==saved
+    expect(page.locator('#collection-list .new-equipment-badge')).to_have_count(0)
+    expect(page.locator('#collection-new-notice')).not_to_be_visible()
+    assert page.evaluate('(k)=>JSON.parse(localStorage.getItem(k))',KEY)==dict(saved,newEquipment=[])
     assert not errors,errors
     print(engine,'PASS: actual unlock, locked silhouettes, earned card contrast, clear stamp, filters, detail, 8 viewport sizes and unchanged records')
     browser.close()

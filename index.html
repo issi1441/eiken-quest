@@ -84,7 +84,7 @@
         <button type="button" class="button secondary" id="exam-open" disabled>模擬試験・練習</button>
       </nav>
         <nav class="collection-links" aria-label="コレクション">
-          <button type="button" class="button primary" id="collection-open" disabled>装備図鑑</button>
+          <button type="button" class="button primary" id="collection-open" disabled>装備図鑑 <span id="home-new-equipment" class="home-new-equipment" hidden></span></button>
           <button type="button" class="button secondary" id="achievements-open" disabled>実績一覧</button>
         </nav>
       </div>
@@ -268,12 +268,13 @@
         <p id="collection-count"></p>
         <button class="button secondary" type="button" data-home>← 戻る</button>
       </header>
+      <p id="collection-new-notice" class="collection-new-notice" role="status" hidden></p>
       <div id="collection-proof" class="collection-goal" hidden></div>
       <div class="collection-filters">
         <label id="series-filter">シリーズ <select id="collection-series"></select></label>
         <label id="rarity-filter">レア度 <select id="collection-rarity"></select></label>
         <label>解除状態 <select id="collection-state"><option value="">すべて</option><option value="locked">未解除</option><option value="earned">解除済み</option></select></label>
-        <label>並び順 <select id="collection-order"><option value="number">番号順</option><option value="near">達成が近い順</option></select></label>
+        <label>並び順 <select id="collection-order"><option value="number">番号順</option><option value="near">達成が近い順</option><option id="collection-new-sort" value="new">新着優先</option></select></label>
       </div>
       <div id="collection-list" class="equipment-grid"></div>
       <div class="home-actions"><button type="button" class="button secondary" data-home>ホーム</button></div>
