@@ -17,3 +17,6 @@ rows.sort(key=lambda x:x['peakDbFS'],reverse=True)
 summary={'files':len(rows),'peakMaxDbFS':rows[0]['peakDbFS'],'filesAtOrAboveFullScale':sum(x['nearFullScaleSamples']>0 for x in rows),'samplesAtOrAboveFullScale':sum(x['nearFullScaleSamples'] for x in rows),'filesAboveMinus3DbFS':sum(x['peakDbFS']>-3 for x in rows),'top10':rows[:10],'minRmsDbFS':min(x['rmsDbFS'] for x in rows),'maxRmsDbFS':max(x['rmsDbFS'] for x in rows)}
 print(json.dumps(summary,ensure_ascii=False),flush=True)
 (root/'audio-level-audit.json').write_text(json.dumps({'summary':summary,'files':rows},indent=2))
+
+assert summary['filesAtOrAboveFullScale']==0, 'Decoded clipping detected'
+assert summary['peakMaxDbFS']<=-3, 'Insufficient playback headroom'

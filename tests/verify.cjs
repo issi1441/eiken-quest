@@ -338,7 +338,7 @@ test('Standalone files cover all listening choices and stop before switching', (
   assert.equal(audio.playRecording({ ...item, choices: shuffled }, item.choices, assert.fail), true);
   assert.equal(audio.playRecording(listening[10], listening[10].choices, assert.fail), true);
   audio.stop();
-  assert.deepEqual(events, ['./audio/l001-201.mp3?voice=male-v1', 'pause', './audio/l011.mp3?voice=male-v1', 'pause']);
+  assert.deepEqual(events, ['./audio/l001-201.mp3?voice=male-piper-v2', 'pause', './audio/l011.mp3?voice=male-piper-v2', 'pause']);
   assert.equal(new Set(index).size, 800);
   for (const question of listening) {
     const paths = question.part === 1
@@ -853,7 +853,7 @@ test('Expanded audio IDs, all six permutations and five mock launch entries', ()
     const q = listening.find(x => x.id === id);
     assert.equal(audio.playRecording(q, q.choices, assert.fail), true);
   }
-  assert.deepEqual(events, [...orders.map(o => './audio/lx1-001-' + o + '.mp3?voice=male-v1'), './audio/lx2-001.mp3?voice=male-v1', './audio/lx3-001.mp3?voice=male-v1']);
+  assert.deepEqual(events, [...orders.map(o => './audio/lx1-001-' + o + '.mp3?voice=male-piper-v2'), './audio/lx2-001.mp3?voice=male-piper-v2', './audio/lx3-001.mp3?voice=male-piper-v2']);
   audio.stop();
   for (let n = 2; n <= 5; n++) assert.ok(read('index.html').includes('id="mock0' + n + '-start"'));
   const files = [...JSON.parse(read('data/listening-audio.json')), ...mockForms.flatMap(([name]) => JSON.parse(read('data/' + name + '-audio.json'))), ...JSON.parse(read('data/final-audio.json'))];
