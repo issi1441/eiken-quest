@@ -5,15 +5,22 @@ const Exam = (() => {
   const SLOT_MS = 50_000;
 
   function selectPassages(bank) {
+    // 練習テストも案内文2問・Eメール3問・物語文5問を含む。
+    // 通常教材の短い物語は本文を分割せず2題で5問にできる。
+    const shuffled = Game.shuffle(bank, Math.random);
+    const notice = shuffled.find(p => p.type === 'notice' && p.questions.length === 2);
+    const email = shuffled.find(p => p.type === 'email' && p.questions.length === 3);
+    const stories = shuffled.filter(p => p.type === 'story');
     const byCount = new Map([[0, []]]);
-    for (const passage of Game.shuffle(bank, Math.random)) {
+    for (const passage of stories) {
       for (const [count, chosen] of [...byCount.entries()]) {
         const total = count + passage.questions.length;
-        if (total <= 10 && !byCount.has(total)) byCount.set(total, [...chosen, passage]);
+        if (total <= 5 && !byCount.has(total)) byCount.set(total, [...chosen, passage]);
       }
-      if (byCount.has(10)) return byCount.get(10);
+      if (byCount.has(5)) break;
     }
-    throw new Error('読解10問を本文単位で構成できません。');
+    if (notice && email && byCount.has(5)) return [notice, email, ...byCount.get(5)];
+    throw new Error('読解10問を分野別・本文単位で構成できません。');
   }
 
   function validateForm(data, prefix) {

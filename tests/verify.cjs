@@ -571,6 +571,9 @@ test('Exam uses whole passages, distinct final materials and grades blanks and s
     const practice = Exam.create(standard, false, 0);
     const long = practice.written.filter(item => item.passage);
     assert.equal(long.length, 10);
+    assert.equal(long.filter(q => q.passage.type === 'notice').length, 2);
+    assert.equal(long.filter(q => q.passage.type === 'email').length, 3);
+    assert.equal(long.filter(q => q.passage.type === 'story').length, 5);
     for (const passage of new Set(long.map(q => q.passage))) {
       assert.equal(long.filter(q => q.passage === passage).length, passage.questions.length);
     }
