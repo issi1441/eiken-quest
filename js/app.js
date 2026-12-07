@@ -37,6 +37,7 @@
   let equipment, catalog, finalData;
   const mockData = new Map();
   let achievementView = false;
+  let catalogNew = new Set();
   let lastExamFinal = false, lastExamMock = 0;
   let activeOrder, activeFocus;
   let pendingQuest;
@@ -159,6 +160,9 @@
     setText('home-xp', `${progress.xp} XP`);
     const count = Collection.ordinaryCount(progress.collection, equipment);
     setText('home-stages', `${count} / ${equipment.ordinaryCount}`);
+    const pending = progress.newEquipment.length;
+    setText('home-new-equipment', `NEW ✦ ${pending}`);
+    byId('home-new-equipment').hidden = !pending;
     const revealed = count === equipment.ordinaryCount;
     const finalSlot = byId('final-home-slot');
     finalSlot.hidden = !revealed;
@@ -805,8 +809,11 @@
 
   function unlock(data, date) {
     const added = Collection.unlocks(equipment.items, Collection.metrics(data, catalog), data.collection.earned);
-    for (const item of added) data.collection.earned[item.achievementId] = date ??
-      (item.id === equipment.finalId ? data.collection.final.date : null);
+    for (const item of added) {
+      data.collection.earned[item.achievementId] = date ??
+        (item.id === equipment.finalId ? data.collection.final.date : null);
+      if (date) data.newEquipment.push(item.achievementId);
+    }
     return added;
   }
 
@@ -906,14 +913,22 @@
 
   function showCollection(achievements = false) {
     achievementView = achievements;
+    catalogNew = new Set(achievements ? [] : progress.newEquipment);
+    byId('collection-new-sort').hidden = achievements;
     byId('collection').dataset.view = achievements ? 'achievements' : 'catalog';
     prepareFilters();
-    byId('collection-order').value = achievements ? 'near' : 'number';
+    byId('collection-order').value = achievements ? 'near' : catalogNew.size ? 'new' : 'number';
     for (const id of ['collection-series', 'collection-rarity', 'collection-state']) byId(id).value = '';
     setText('collection-title', achievements ? '実績一覧' : '装備図鑑');
     insertIcon(byId('collection-title'), achievements ? 'trophy' : 'book');
     renderCollection();
     show('collection');
+    if (catalogNew.size) {
+      // Keep badges for this visit; acknowledge only after rendering the catalog.
+      const next = { ...progress, newEquipment: [] };
+      if (Records.save(next, saveIds)) progress.newEquipment = [];
+      else notify('新着装備の確認状態を保存できませんでした。');
+    }
   }
 
   function renderCollection() {
@@ -921,6 +936,9 @@
     const ordinary = Collection.ordinaryCount(state, equipment);
     const revealed = ordinary === equipment.ordinaryCount;
     setText('collection-count', `${achievementView ? '実績' : '装備'} ${ordinary} / ${equipment.ordinaryCount}${revealed ? `　隠し装備 ${state.final ? 1 : 0} / 1` : ''}`);
+    const newNotice = byId('collection-new-notice');
+    newNotice.hidden = achievementView || !catalogNew.size;
+    setText('collection-new-notice', `NEW ✦ 新しく獲得した装備 ${catalogNew.size}個`);
     const proof = byId('collection-proof');
     proof.hidden = !state.final;
     proof.textContent = state.final
@@ -934,11 +952,19 @@
       (!filter('collection-rarity') || item.rarity === filter('collection-rarity')) &&
       (!filter('collection-state') || earned === (filter('collection-state') === 'earned')));
     if (filter('collection-order') === 'near') rows.sort(byNear);
+    if (!achievementView && filter('collection-order') === 'new') rows.sort((a,b) =>
+      Number(catalogNew.has(b.item.achievementId)) - Number(catalogNew.has(a.item.achievementId)) || a.item.number - b.item.number);
     if (!rows.length) addText(list, 'p', '条件に合う装備はありません。');
     for (const row of rows) {
       const { item, earned } = row;
       const card = addText(list, 'article', '', { className: 'equipment-card' });
       card.dataset.rarity = item.rarity;
+      card.dataset.status = earned ? 'earned' : 'locked';
+      card.dataset.itemId = item.id;
+      if (!achievementView && earned && catalogNew.has(item.achievementId)) {
+        card.dataset.new = 'true';
+        addText(card, 'span', 'NEW ✦', { className: 'new-equipment-badge' });
+      }
       const trigger = makeButton('', () => inspectEquipment(row));
       trigger.className = 'equipment-trigger';
       equipmentSprite(trigger, item, earned);
@@ -947,6 +973,7 @@
       addText(body, 'strong', achievementView ? item.achievement : item.name);
       addText(body, 'span', equipment.rarities[item.rarity], { className: 'rarity' });
       card.append(trigger);
+      if (achievementView && earned) clearStamp(card);
       const condition = addText(card, 'div', '', { className: 'condition' });
       addText(condition, 'p', item.condition.description);
       equipmentProgress(condition, row);
@@ -964,9 +991,16 @@
     positionSprite(addText(frame, 'span', '', { className: `equipment-sprite${earned ? '' : ' locked'}` }), item);
   }
 
+  function clearStamp(container) {
+    const line = addText(container, 'div', '', { className: 'clear-stamp-line' });
+    const stamp = addText(line, 'span', 'クリア', { className: 'clear-stamp' });
+    stamp.setAttribute('aria-hidden', 'true');
+  }
+
   function equipmentProgress(container, { item, value, earned }) {
     const target = item.condition.target;
-    addText(container, 'p', earned ? `獲得済み · ${value} / ${target}` : `未獲得 · ${value} / ${target} · 残り ${Math.max(0, target - value)}`);
+    const label = achievementView ? (earned ? '解除済み' : '未解除') : (earned ? '獲得済み' : '未獲得');
+    addText(container, 'p', earned ? `${label} · ${value} / ${target}` : `${label} · ${value} / ${target} · 残り ${Math.max(0, target - value)}`, { className: 'equipment-status' });
     const meter = document.createElement('progress');
     meter.max = target;
     meter.value = Math.min(value, target);
@@ -980,11 +1014,14 @@
     const detail = byId('equipment-detail');
     detail.replaceChildren();
     dialog.dataset.rarity = item.rarity;
+    dialog.dataset.status = earned ? 'earned' : 'locked';
+    dialog.dataset.view = achievementView ? 'achievements' : 'catalog';
     equipmentSprite(detail, item, earned);
     const heading = addText(detail, 'h2', item.name);
     heading.id = 'equipment-detail-title';
     addText(detail, 'p', `${equipment.rarities[item.rarity]} / ${equipment.rarityNames?.[item.rarity] || equipment.rarities[item.rarity]}`, { className: 'rarity' });
     addText(detail, 'p', `No.${String(item.number).padStart(3, '0')} · ${item.series} · ${item.achievement}`);
+    if (achievementView && earned) clearStamp(detail);
     addText(detail, 'p', item.condition.description);
     equipmentProgress(detail, row);
     if (earned) addText(detail, 'p', progress.collection.earned[item.achievementId] || '旧記録から引き継ぎ（日付なし）');

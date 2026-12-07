@@ -3,7 +3,7 @@
 const Records = (() => {
   const KEY = 'eiken-quest:release:progress';
   const PREVIOUS_KEY = KEY + ':previous';
-  const VERSION = 7;
+  const VERSION = 8;
   const BACKUP_FORMAT = 'eiken-quest-release';
   let generation = 0;
   const HISTORY_LIMIT = 100;
@@ -18,7 +18,7 @@ const Records = (() => {
 
   function fresh() {
     return {
-      version: VERSION, updatedAt: 0, examHistory: [], checkpoint: null, xp: 0, stages: 0, bestCombo: 0,
+      version: VERSION, newEquipment: [], updatedAt: 0, examHistory: [], checkpoint: null, xp: 0, stages: 0, bestCombo: 0,
       answered: 0, correct: 0, review: [], audio: true,
       grammar: emptyField(), listening: emptyField(), reading: emptyField(),
       bossStages: 0, drafts: {}, contextual: emptyField(), conversation: emptyField(), collection: Collection.fresh(),
@@ -43,7 +43,7 @@ const Records = (() => {
       throw new Error('学習記録のファイルが大きすぎます。');
     }
     const data = JSON.parse(text);
-    if (!data || ![1, 2, 3, 4, 5, 6, VERSION].includes(data.version) ||
+    if (!data || ![1, 2, 3, 4, 5, 6, 7, VERSION].includes(data.version) ||
       !counter(data.xp) || !counter(data.stages) || !counter(data.bestCombo, Game.STAGE_SIZE) ||
       !counter(data.answered) || !counter(data.correct, data.answered) ||
       data.bestCombo > data.correct ||
@@ -72,6 +72,14 @@ const Records = (() => {
       result.drafts = parseDrafts(data.drafts, writingIds);
     }
     if (data.version >= 4) result.collection = Collection.validate(data.collection, validIds, writingIds, passageIds);
+    if (data.version >= 8) {
+      const pending = data.newEquipment;
+      if (!Array.isArray(pending) || pending.length > 101 || new Set(pending).size !== pending.length ||
+          !pending.every(id => typeof id === 'string' && Object.hasOwn(result.collection.earned, id))) {
+        throw new Error('新着装備の記録が不正です。');
+      }
+      result.newEquipment = pending.slice();
+    }
     if (data.version >= 5) {
       if (!counter(data.updatedAt, 8_640_000_000_000_000) || !Array.isArray(data.examHistory) ||
           data.examHistory.length > HISTORY_LIMIT || !data.examHistory.every(entry => entry &&

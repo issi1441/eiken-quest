@@ -25,3 +25,9 @@ User approved the two generated concept images (home and equipment catalog) in t
 - Add local visual assets to offline cache and bump cache version. Do not regenerate listening audio unnecessarily.
 - Run existing tests and browser regression in 320/375/390/402/414/440 widths plus iPad 820×1180 and 1180×820; WebKit if available. Check all actual screens, scrolling, safe area, keyboard, readability, audio, hidden secret trial visibility and persistence. Do not claim actual iPhone Safari tested if simulated.
 - Capture actual rendered screenshots at 402×874 CSS px for home, catalog, achievements, question variants, reading, writing, rewards, results, review, records and mock exam; keep secret trial screenshots separate to avoid spoilers. Save as test artifacts or documentation, and report their locations. Clearly distinguish screenshots from AI mockups. Update README/AGENTS as appropriate, commit to main, confirm Pages deployment if possible. Batch implement/test/fix/retest without intermediate confirmation. 
+
+## 獲得状態の視覚的区別（v17）
+- 未獲得は単色シルエット、灰色カード、彩度を抑えたレア度ラベル。名称・条件・進捗は読みやすく保つ。
+- 獲得済みは明るいフルカラー、レア度別の枠と光。実績画面のみ解除済み一覧・詳細に赤系の斜め「クリア」スタンプ。条件・進捗・操作に重ねず、状態の文字表示も維持する。最終試練の秘匿条件を変更しない。
+
+- 新しく獲得した装備はホームにNEW件数、初回図鑑閲覧時に金色のNEW ✦ と新着優先表示。閲覧中は維持し、次回閲覧時に解除する。実績一覧の閲覧では消費しない。旧セーブで既に取得済みの装備は新着にしない。
