@@ -9,16 +9,18 @@
 <body>
   <main class="wrap panel detail">
     <h1>EIKEN QUEST</h1>
-    <p id="status" role="status">最新版を読み込んでいます…</p>
-    <a class="button secondary" href="./">ゲームを開く</a>
+    <p id="status" role="status">最新版を確認しています…</p>
+    <p class="small">初回・音声の更新はWi-Fi接続をおすすめします。学習記録は消えません。</p>
+    <a class="button secondary" href="./" id="return-game">ゲームに戻る</a>
   </main>
   <script>
     (async () => {
       try {
         const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
         await registration.update();
-        const update = registration.waiting || registration.installing;
+        const update = registration.installing || registration.waiting;
         if (update) {
+          document.getElementById('status').textContent = '新しいバージョンを準備しています…';
           await new Promise((resolve, reject) => {
             function check() {
               if (update.state === 'installed') update.postMessage('ACTIVATE_FROM_UPDATE_PAGE');
@@ -29,9 +31,9 @@
             check();
           });
         }
-        location.replace('./');
+        document.getElementById('status').textContent = update ? 'アップデート完了！ ゲームに戻ってください。' : '最新版です。ゲームに戻ってください。';
       } catch {
-        document.getElementById('status').textContent = '更新できませんでした。オンラインでこのページを再読み込みしてください。';
+        document.getElementById('status').textContent = '更新を確認できませんでした。通信を確認して再試行してください。今のバージョンでも学習できます。';
       }
     })();
   </script>

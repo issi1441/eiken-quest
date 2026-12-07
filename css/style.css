@@ -502,3 +502,8 @@ body { min-height: 100vh; min-height: 100dvh; }
 .exam-scene { display: block; width: min(100%, 216px); height: auto; aspect-ratio: 100 / 65; image-rendering: pixelated; }
 #battle-mode .rpg-icon { font-size: .95em; margin-inline-end: .28rem; }
 #home-status[data-error] { color: var(--warn); }
+
+/* Update notices use the existing RPG panel palette. */
+.update-reminder { padding: .65rem .75rem; margin-block: .55rem; }
+.update-reminder p { margin: 0 0 .45rem; }
+.update-reminder .button, #records-update { width: 100%; }

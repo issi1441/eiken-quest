@@ -993,16 +993,31 @@
   }
 
   function setUpOffline() {
-    if (!('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.register('./sw.js').then(() => {
-      if (navigator.serviceWorker.controller) {
-        setText('offline-status', 'オフラインで学習できます');
-      } else {
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          setText('offline-status', 'オフラインで学習できます');
-        }, { once: true });
-      }
-    }).catch(() => setText('offline-status', 'オフラインの準備ができませんでした'));
+    const renderUpdate = state => {
+      const messages = {
+        idle: 'オンラインで最新版を確認できます。',
+        preparing: '新しいバージョンを準備しています。学習はそのまま続けられます。',
+        ready: '新しいバージョンがあります！ アップデートできます。',
+        reload: '新しいバージョンが適用されました。ゲームを開き直してください。',
+      };
+      setText('records-update-status', messages[state]);
+      setText('home-update-status', messages[state]);
+      byId('update-reminder').hidden = state === 'idle';
+      setText('home-update', state === 'reload' ? 'ゲームを開き直す' : 'アップデート');
+      if (navigator.serviceWorker?.controller) setText('offline-status', 'オフラインで学習できます');
+    };
+    for (const id of ['home-update', 'records-update']) byId(id).onclick = () => {
+      if (!progress || !['home', 'records'].includes(screen)) return;
+      location.assign('./update.html');
+    };
+    if (!('serviceWorker' in navigator)) {
+      setText('records-update-status', 'このブラウザは自動更新確認に対応していません。');
+      return;
+    }
+    const update = AppUpdate.watch(navigator.serviceWorker, renderUpdate);
+    update.ready.catch(() => setText('offline-status', 'オフラインの準備ができませんでした'));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) update.check(); });
+    window.addEventListener('online', () => update.check());
   }
 
   for (const id of ['sound', 'review-open', 'records-open']) byId(id).disabled = true;

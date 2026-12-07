@@ -2,14 +2,14 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'quest-v9';
+const CACHE_NAME = CACHE_PREFIX + 'quest-v10';
 const AUDIO_REVISION = '?voice=male-v1';
 const AUDIO_INDEXES = [
   './data/listening-audio.json', './data/final-audio.json', './data/mock01-audio.json', './data/mock02-audio.json', './data/mock03-audio.json', './data/mock04-audio.json', './data/mock05-audio.json',
 ];
 const APP_FILES = [
   './', './index.html', './css/style.css', './js/app.js', './js/game.js',
-  './js/collection.js', './js/exam.js', './js/storage.js', './js/backup.js', './js/audio.js', './data/vocabulary.json', './data/grammar.json',
+  './js/collection.js', './js/exam.js', './js/storage.js', './js/backup.js', './js/audio.js', './js/update.js', './data/vocabulary.json', './data/grammar.json',
   './data/listening.json', './data/reading.json', './data/writing.json',
   './data/contextual.json', './data/conversation.json', './data/equipment.json',
   './data/final-exam.json', './data/mock01.json', './data/mock02.json', './data/mock03.json', './data/mock04.json', './data/mock05.json', './icons/mock-scenes.svg', './icons/equipment-atlas.svg',

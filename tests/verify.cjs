@@ -37,7 +37,7 @@ const current = stage => stage.questions[stage.index];
 const wrong = question => question.choices.find(choice => choice !== question.correctAnswer);
 
 test('JavaScript syntax and JSON structure', () => {
-  for (const file of ['js/app.js', 'js/game.js', 'js/collection.js', 'js/exam.js', 'js/storage.js', 'js/audio.js', 'js/backup.js', 'sw.js']) {
+  for (const file of ['js/app.js', 'js/game.js', 'js/collection.js', 'js/exam.js', 'js/storage.js', 'js/audio.js', 'js/backup.js', 'js/update.js', 'sw.js']) {
     execFileSync(process.execPath, ['--check', path.join(root, file)]);
   }
   assert.equal(JSON.parse(read('manifest.webmanifest')).display, 'standalone');
@@ -892,4 +892,41 @@ test('Quest interruption buttons distinguish staying and leaving and reset label
   assert.equal(labels['confirmation-accept'], '続ける');
   dialog.returnValue = 'cancel'; dialog.closeHandler(); assert.equal(await action, false);
   assert.match(read('index.html'), /id="confirmation-cancel" value="cancel"/);
+});
+
+
+test('Update notices distinguish initial install, staged update, activation and offline failure', async () => {
+  const { watch } = vm.runInNewContext(read('js/update.js') + '\nAppUpdate', {});
+  const eventTarget = props => {
+    const handlers = {};
+    return Object.assign(props, {
+      addEventListener(name, cb) { (handlers[name] ||= []).push(cb); },
+      emit(name) { for (const cb of handlers[name] || []) cb(); }
+    });
+  };
+  let clock = 0, checks = 0, fail = false;
+  const states = [];
+  const reg = eventTarget({ active: null, waiting: null, installing: eventTarget({ state: 'installing' }),
+    async update() { checks++; if (fail) throw Error('offline'); } });
+  const sw = eventTarget({ controller: null, async register(path, opts) {
+    assert.equal(path, './sw.js'); assert.equal(opts.updateViaCache, 'none'); return reg;
+  } });
+  const api = watch(sw, state => states.push(state), () => clock);
+  await api.ready;
+  assert.equal(states.at(-1), 'idle'); // First install is not an available update.
+  reg.active = sw.controller = reg.installing; reg.installing = null;
+  sw.emit('controllerchange');
+  assert.equal(states.at(-1), 'idle');
+  await api.check(); await api.check(); assert.equal(checks, 1);
+  clock += 300000; fail = true;
+  await api.check(); assert.equal(checks, 2); assert.equal(states.at(-1), 'idle');
+  reg.installing = eventTarget({ state: 'installing' }); reg.emit('updatefound');
+  assert.equal(states.at(-1), 'preparing');
+  const next = reg.installing; reg.installing = null; reg.waiting = next; next.state = 'installed'; next.emit('statechange');
+  assert.equal(states.at(-1), 'ready');
+  reg.waiting = null; reg.active = sw.controller = next; sw.emit('controllerchange');
+  assert.equal(states.at(-1), 'reload');
+  assert.match(read('index.html'), /id="records-update"/);
+  assert.match(read('index.html'), /id="update-reminder" hidden/);
+  assert.match(read('js/app.js'), /location\.assign\('\.\/update\.html'\)/);
 });
