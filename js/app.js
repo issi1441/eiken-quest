@@ -39,6 +39,9 @@
   let lastExamFinal = false, lastExamMock = 0;
   let activeOrder, activeFocus;
   let audioContext;
+  let musicStorage;
+  try { musicStorage = window.localStorage; } catch { /* Optional device setting. */ }
+  const music = GameMusic.create(window.AudioContext || window.webkitAudioContext, musicStorage);
   let saveIds;
   let backupSettings = Backup.load();
   let exportBusy = false;
@@ -91,6 +94,17 @@
     return false;
   }
 
+  function syncMusic(gesture = false) {
+    music.sync(GameMusic.permitted(screen, document.hidden, byId('reward-dialog').open,
+      progress?.audio === true, AudioGuide.idle()), gesture);
+  }
+
+  function renderMusicSetting() {
+    const enabled = music.enabled();
+    byId('music-toggle').setAttribute('aria-pressed', String(enabled));
+    setText('music-toggle', enabled ? 'BGM ON' : 'BGM OFF');
+  }
+
   function updateSound() {
     const enabled = progress?.audio ?? true;
     byId('sound').setAttribute('aria-pressed', String(enabled));
@@ -98,6 +112,8 @@
     setText('sound-icon', enabled ? '♫' : '♪');
     byId('audio-word').disabled = !enabled;
     byId('audio-example').disabled = !enabled;
+    renderMusicSetting();
+    syncMusic();
   }
 
   function play(text, automatic = false) {
@@ -111,6 +127,7 @@
   function show(target) {
     AudioGuide.stop();
     screen = target;
+    syncMusic();
     document.body.dataset.screen = target;
     byId('top-back').hidden = target !== 'collection';
     if (target === 'home') updateBackupStatus();
@@ -795,6 +812,7 @@
     setText('reward-close', entries.length > 1 ? 'すべて閉じる（' + entries.length + '個）' : '閉じる');
     if (!alreadyOpen) {
       dialog.showModal();
+      syncMusic();
       list.scrollTop = 0;
       rewardSound(['legendary', 'mythic', 'ultimate'].includes(highest));
     }
@@ -1049,6 +1067,16 @@
     const dialog = byId('reward-dialog');
     if (dialog.open) dialog.close();
   });
+  byId('reward-dialog').addEventListener('close', () => syncMusic());
+  byId('music-toggle').addEventListener('click', () => {
+    music.setEnabled(!music.enabled());
+    renderMusicSetting();
+    syncMusic(true);
+  });
+  document.addEventListener('click', () => syncMusic(true));
+  document.addEventListener('visibilitychange', () => syncMusic());
+  window.addEventListener('pagehide', () => music.sync(false));
+  window.addEventListener('pageshow', () => syncMusic());
   byId('next').addEventListener('click', nextQuestion);
   byId('review-open').addEventListener('click', showReview);
   function showRecords() {

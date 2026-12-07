@@ -37,7 +37,7 @@ const current = stage => stage.questions[stage.index];
 const wrong = question => question.choices.find(choice => choice !== question.correctAnswer);
 
 test('JavaScript syntax and JSON structure', () => {
-  for (const file of ['js/app.js', 'js/game.js', 'js/collection.js', 'js/exam.js', 'js/storage.js', 'js/audio.js', 'js/backup.js', 'js/update.js', 'sw.js']) {
+  for (const file of ['js/app.js', 'js/game.js', 'js/collection.js', 'js/exam.js', 'js/storage.js', 'js/audio.js', 'js/music.js', 'js/backup.js', 'js/update.js', 'sw.js']) {
     execFileSync(process.execPath, ['--check', path.join(root, file)]);
   }
   assert.equal(JSON.parse(read('manifest.webmanifest')).display, 'standalone');
@@ -964,4 +964,54 @@ test('Approved title-art app icons have correct PNG dimensions and versioned ref
   assert.equal(manifest.id, './');
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
+});
+
+
+test('Original BGM is gesture-gated, quiet, persistent and restricted to non-study screens', async () => {
+  const Music = vm.runInNewContext(read('js/music.js') + '\nGameMusic', {});
+  for (const name of ['home','collection','quest','records','results','exam-results']) {
+    assert.ok(Music.permitted(name,false,false,true,true),name);
+  }
+  for (const name of ['battle','writing','review','exam','exam-entry']) {
+    assert.equal(Music.permitted(name,false,false,true,true),false,name);
+  }
+  for (const flags of [[true,false,true,true],[false,true,true,true],[false,false,false,true],[false,false,true,false]]) {
+    assert.equal(Music.permitted('home',...flags),false);
+  }
+  const store = new Map();
+  let created=0, started=0, stopped=0, lastGain, buffer;
+  class Context {
+    constructor() { created++; this.state='suspended'; this.currentTime=0; this.destination={}; }
+    resume() { this.state='running'; return Promise.resolve(); }
+    createBuffer(channels,n,rate) {
+      const samples = new Float32Array(n);
+      buffer={duration:n/rate,getChannelData:()=>samples};
+      return buffer;
+    }
+    createBufferSource() { return {connect(node){return node},disconnect(){},start(){started++},stop(){stopped++}}; }
+    createGain() { lastGain={gain:{value:0},connect(){},disconnect(){}};return lastGain; }
+  }
+  const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+  const music=Music.create(Context,storage);
+  music.sync(true);
+  assert.equal(created,0);
+  music.sync(true,true);
+  await Promise.resolve();
+  assert.equal(music.playing(),true);
+  assert.equal(started,1);
+  assert.equal(lastGain.gain.value,.18);
+  assert.ok(buffer.duration>38 && buffer.duration<39);
+  const samples=buffer.getChannelData(0);
+  let peak=0; for(const v of samples){assert.ok(Number.isFinite(v));peak=Math.max(peak,Math.abs(v));}
+  assert.ok(peak>.1 && peak<1);
+  assert.equal(samples[0],0);assert.equal(samples.at(-1),0);
+  music.sync(false);
+  assert.equal(stopped,1);assert.equal(music.playing(),false);
+  music.sync(true);assert.equal(started,2);
+  music.setEnabled(false);assert.equal(stopped,2);
+  assert.equal(Music.create(Context,storage).enabled(),false);
+  music.sync(true,true);assert.equal(started,2);
+  assert.match(read('index.html'), /id="start" class="button secondary"/);
+  assert.match(read('index.html'), /id="music-toggle"/);
+  assert.ok(workerSource.includes("'./js/music.js'"));
 });

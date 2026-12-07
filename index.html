@@ -15,6 +15,7 @@
   <script defer src="./js/storage.js"></script>
   <script defer src="./js/backup.js"></script>
   <script defer src="./js/audio.js"></script>
+  <script defer src="./js/music.js"></script>
   <script defer src="./js/update.js"></script>
   <script defer src="./js/app.js"></script>
 </head>
@@ -58,7 +59,7 @@
         </div>
         <div class="hero-art"><span class="equipment-sprite showcase" aria-hidden="true"></span></div>
       <nav class="quest-launchers hero-quests" aria-label="クエスト">
-            <button id="start" class="button primary" type="button" disabled>
+            <button id="start" class="button secondary" type="button" disabled>
               <span aria-hidden="true">▶</span> 単語クエスト
             </button>
             <button id="grammar-start" class="button secondary" type="button" disabled>
@@ -350,6 +351,11 @@
 
     <section id="records" class="panel detail" aria-labelledby="records-title" hidden>
       <h1 id="records-title" tabindex="-1">学習記録</h1>
+      <section class="save-panel" aria-labelledby="music-title">
+        <h2 id="music-title">ゲームBGM</h2>
+        <button type="button" class="button secondary" id="music-toggle" aria-pressed="true">BGM ON</button>
+        <p class="small">ホーム・図鑑・結果などで再生します。問題演習・試験中は自動で停止します。上部の音声OFFですべての音を停止します。</p>
+      </section>
       <section class="save-panel" aria-labelledby="update-title">
         <h2 id="update-title">アプリのアップデート</h2>
         <p id="records-update-status" role="status">オンラインで最新版を確認できます。</p>
