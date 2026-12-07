@@ -185,9 +185,6 @@
       setText('goal-progress-label', `${next.value} / ${next.item.condition.target} · 残り ${next.item.condition.target - next.value}`);
     }
     setText('review-count', progress.review.length);
-    const featured = [...equipment.items].reverse().find(item =>
-      Object.hasOwn(progress.collection.earned, item.achievementId)) || equipment.items.find(item => item.type === 'shield') || equipment.items[1];
-    positionSprite(document.querySelector('.showcase'), featured);
     updateBackupStatus();
   }
 

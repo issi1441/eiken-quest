@@ -1063,11 +1063,11 @@ test('All regular quests use an explicit synchronous start gesture and cancel pa
 });
 test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
   const storage=new Map();
-  const old=worker(workerSource.replace('quest-v17','quest-v16'),storage);
+  const old=worker(workerSource.replace('quest-v18','quest-v17'),storage);
   await old.run('install');
   const next=worker(workerSource,storage);
   await next.run('install');
-  const cached=storage.get(`eiken-quest:${scope}:quest-v17`);
+  const cached=storage.get(`eiken-quest:${scope}:quest-v18`);
   assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
   assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
   await next.run('activate');
@@ -1107,4 +1107,14 @@ test('New equipment is persisted, backup-compatible and never assigned to old ac
   assert.equal(migrated.collection.earned.ach001,'2026-12-07');
   assert.throws(()=>Records.parse(JSON.stringify({...state,newEquipment:['ach002']}),ids,writingIds,new Set()));
   assert.throws(()=>Records.parse(JSON.stringify({...state,newEquipment:['ach001','ach001']}),ids,writingIds,new Set()));
+});
+
+test('Quest home uses supplied local magic book and accessible pixel heading', () => {
+  const html=read('index.html'), app=read('js/app.js');
+  assert.match(html,/id="home-title"[^>]*><span class="quest-heading-text">QUEST SELECT<\/span>/);
+  assert.ok(html.includes('class="quest-pixel-heading"'));
+  assert.ok(html.includes('src="./icons/magic-book.webp"'));
+  assert.ok(!app.includes("querySelector('.showcase')"));
+  assert.ok(workerSource.includes("'./icons/magic-book.webp'"));
+  assert.ok(fs.statSync(path.join(root,'icons/magic-book.webp')).size < 10000);
 });

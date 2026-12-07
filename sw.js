@@ -2,7 +2,7 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'quest-v17';
+const CACHE_NAME = CACHE_PREFIX + 'quest-v18';
 const CONSENT_CACHE = CACHE_PREFIX + 'download-consent';
 const AUDIO_REVISION = '?voice=male-piper-v2';
 const AUDIO_INDEXES = [
@@ -16,7 +16,7 @@ const APP_FILES = [
   './data/final-exam.json', './data/mock01.json', './data/mock02.json', './data/mock03.json', './data/mock04.json', './data/mock05.json', './icons/mock-scenes.svg', './icons/equipment-atlas.svg',
   ...AUDIO_INDEXES, './manifest.webmanifest', './icons/monster.svg', './icons/quest-icon-180.png', './icons/quest-icon-192.png',
   './icons/quest-icon-512.png', './icons/moon-castle.svg', './icons/castle-hall.svg',
-  './icons/rpg-icons.svg', './icons/wizard.svg', './icons/chest.svg', './icons/chest-open.svg', './icons/shield.svg',
+  './icons/magic-book.webp', './icons/rpg-icons.svg', './icons/wizard.svg', './icons/chest.svg', './icons/chest-open.svg', './icons/shield.svg',
 ];
 const scoped = path => new URL(path, self.registration.scope).href;
 const urls = new Set(APP_FILES.map(scoped));

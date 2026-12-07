@@ -164,7 +164,7 @@ textarea {
 
 /* Collection Edition */
 :root { --panel: #1a2038; --border: #434863; --gold: #f4cf78; }
-.hero-art .showcase { width: clamp(48px, 16vw, 112px); height: auto; aspect-ratio: 1; background-position: 100% 90%; }
+
 .collection-goal { margin-top: 1rem; padding: .9rem 1.1rem; border: 1px solid #866f4b; border-radius: .8rem; background: #242638; color: var(--gold); }
 .collection-filters { margin-block: .85rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .collection-filters label { display: grid; align-content: start; gap: .2rem; font-size: .85rem; }
@@ -330,10 +330,11 @@ h1 .rpg-icon, h2 .rpg-icon { margin-inline-end: .42em; }
 }
 .hero-copy { padding-inline-start: .35rem; }
 .hero h1 {
-  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
-  font-size: clamp(1.45rem, 6.5vw, 3.3rem);
-  color: #fffaf0;
-  text-shadow: 2px 3px #080924;
+  position: relative;
+  font-family: inherit;
+  font-size: clamp(1.15rem, 4.6vw, 2.2rem);
+  color: #fff0c4;
+  line-height: 1.2;
 }
 .hero h1::after {
   content: '';
@@ -354,10 +355,7 @@ h1 .rpg-icon, h2 .rpg-icon { margin-inline-end: .42em; }
   letter-spacing: .045em;
 }
 .hero-art { background: radial-gradient(ellipse, #eeb65d44, transparent 69%); padding: .27rem; }
-.hero-art .showcase {
-  width: clamp(60px, 18vw, 112px);
-  filter: drop-shadow(0 0 8px #ecc06288) drop-shadow(2px 3px #100d2a);
-}
+
 .hero-quests { grid-column: 1 / -1; margin: .2rem 0 .3rem; }
 .hero-quests .button { justify-content: flex-start; padding-inline: .65rem; text-align: left; }
 .collection-links { padding-top: .1rem; }
@@ -618,4 +616,30 @@ body[data-screen="title"] main.wrap { padding-top: max(.75rem, env(safe-area-ins
 @media (prefers-reduced-motion: no-preference) {
   .new-equipment-badge { animation: new-equipment-shine 1.8s ease-in-out 2; }
   @keyframes new-equipment-shine { 50% { box-shadow: 0 0 8px #ffe08b; } }
+}
+
+/* Original supplied book and pixel lettering, only on the quest selection home. */
+#home .hero-copy { padding-inline-start: .25rem; min-width: 0; }
+#home .hero h1 { margin-top: .52rem; }
+#home .hero h1::after { height: 2px; margin-top: .42rem; }
+.quest-heading-text {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.quest-pixel-heading {
+  display: block; width: min(100%, 18rem); height: auto;
+  filter: drop-shadow(2px 2px #110e2d);
+}
+.quest-heading-sub {
+  font-family: inherit; font-weight: 700; color: #ded6f1;
+  font-size: clamp(.76rem, 3.2vw, 1rem); margin: .28rem 0 0;
+}
+#home .hero-art {
+  background: radial-gradient(ellipse, #b080ff38, transparent 72%);
+  padding: 0; width: clamp(66px, 22vw, 112px);
+}
+.home-magic-book {
+  display: block; width: 100%; height: auto; aspect-ratio: 1;
+  object-fit: contain; border-radius: 20%; image-rendering: pixelated;
+  filter: drop-shadow(1px 2px #100d2a);
 }
