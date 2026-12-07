@@ -72,8 +72,8 @@ const GameMusic = (() => {
     return buffer;
   }
 
-  function create(Context, storage) {
-    let enabled = true, context, buffer, source, gain, wanted = false, pending = false;
+  function create(Context, storage, changed = () => {}) {
+    let enabled = true, context, buffer, source, gain, wanted = false;
     let offset = 0, started = 0;
     try { enabled = storage?.getItem(KEY) !== 'false'; } catch { /* Optional preference. */ }
     function stop() {
@@ -81,6 +81,7 @@ const GameMusic = (() => {
       offset = (offset + Math.max(0, context.currentTime - started)) % buffer.duration;
       try { source.stop(); source.disconnect(); gain.disconnect(); } catch { /* Already stopped. */ }
       source = gain = undefined;
+      changed();
     }
     function begin() {
       if (!wanted || source || context?.state !== 'running') return;
@@ -94,25 +95,38 @@ const GameMusic = (() => {
         source.connect(gain).connect(context.destination);
         started = context.currentTime;
         source.start(0, offset);
+        changed();
       } catch { stop(); }
+    }
+    function unlock() {
+      if (!enabled || !Context) return;
+      try {
+        if (!context) {
+          context = new Context();
+          context.addEventListener?.('statechange', () => {
+            if (context.state === 'running') begin();
+            else stop();
+            changed();
+          });
+        }
+        if (context.state === 'running') begin();
+        else {
+          // Retry on every trusted gesture: Safari may leave earlier resume promises pending.
+          Promise.resolve(context.resume()).then(() => { begin(); changed(); }).catch(() => changed());
+        }
+      } catch { /* Music is optional. */ }
     }
     function sync(allowed, gesture = false) {
       wanted = Boolean(enabled && allowed);
-      if (!wanted) { stop(); return; }
-      if (!context && !gesture) return; // iOS requires a real user gesture.
-      try {
-        if (!Context) return;
-        context ||= new Context();
-        if (context.state === 'running') begin();
-        else if (gesture && !pending) {
-          pending = true;
-          Promise.resolve(context.resume()).then(begin).catch(() => {}).finally(() => { pending = false; });
-        }
-      } catch { /* Music is optional; learning always remains usable. */ }
+      if (!wanted) stop();
+      if (gesture && wanted) unlock();
+      else if (wanted && context?.state === 'running') begin();
+      changed();
     }
     return Object.freeze({
       enabled: () => enabled,
-      playing: () => Boolean(source),
+      playing: () => Boolean(source && context?.state === 'running'),
+      unlock,
       setEnabled(value) {
         enabled = Boolean(value);
         try { storage?.setItem(KEY, String(enabled)); } catch { /* Keep the session preference. */ }

@@ -511,3 +511,41 @@ body { min-height: 100vh; min-height: 100dvh; }
 .update-reminder { padding: .65rem .75rem; margin-block: .55rem; }
 .update-reminder p { margin: 0 0 .45rem; }
 .update-reminder .button, #records-update { width: 100%; }
+
+.music-start { width: 100%; margin-block: .35rem; min-height: 44px; }
+
+/* Retro title screen: a real Start gesture for iOS audio, not a loading modal. */
+body[data-screen="title"] .topbar { display: none; }
+body[data-screen="title"] main.wrap { padding-top: max(.75rem, env(safe-area-inset-top)); }
+.title-screen {
+  width: min(100%, 31rem);
+  margin: clamp(.5rem, 3vh, 2rem) auto 0;
+  padding: clamp(.85rem, 4vw, 1.5rem);
+  text-align: center;
+  border: 2px solid #d3ad69;
+  background: linear-gradient(#201944, #151733);
+  box-sizing: border-box;
+}
+.title-copy h1 {
+  margin: .45rem 0;
+  font: 900 clamp(2.45rem, 12vw, 5rem)/.96 Georgia, 'Yu Mincho', serif;
+  letter-spacing: .07em;
+  color: #fff4c6;
+  text-shadow: 3px 4px #090b24, 0 0 12px #b89a4c60;
+}
+.title-copy h1 span { display: block; }
+.title-copy h1 span:last-child { color: #efbd55; }
+.title-tagline { font-size: clamp(.75rem, 3.5vw, 1rem); color: #efdfb8; margin: .4rem 0; }
+.title-landscape {
+  position: relative;
+  height: clamp(128px, 32vh, 245px);
+  background: url('../icons/moon-castle.svg') center 56% / cover no-repeat;
+  border: 1px solid #8d7859;
+  margin: .7rem 0 1rem;
+  image-rendering: pixelated;
+  overflow: hidden;
+}
+.title-landscape img { position: absolute; bottom: 5%; left: 7%; width: clamp(55px, 20vw, 104px); height: auto; filter: drop-shadow(2px 3px #08091d); }
+#game-start { width: 100%; min-height: 52px; font-size: 1.05rem; border-color: #d6b575; color: #ffe5a5; background: linear-gradient(#54406f, #2d254e); }
+#title-status { margin: .55rem 0 0; }
+@media (max-height: 500px) { .title-landscape { height: 110px; } .title-copy h1 { font-size: 2.4rem; } }

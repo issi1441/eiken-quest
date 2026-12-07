@@ -4,8 +4,9 @@
   const byId = id => document.getElementById(id);
   const setText = (id, text) => { byId(id).textContent = text; };
   const headings = {
-    home: 'home-title', battle: 'question', results: 'results-title', review: 'review-title',
+    title: 'title-heading', home: 'home-title', battle: 'question', results: 'results-title', review: 'review-title',
     quest: 'quest-title', writing: 'writing-title', records: 'records-title',
+    'listening-entry': 'listening-entry-title',
     collection: 'collection-title', 'exam-entry': 'exam-entry-title', exam: 'exam-title', 'exam-results': 'exam-results-title',
   };
   const modes = {
@@ -31,18 +32,19 @@
   let activeWriting;
   let progress;
   let stage;
-  let screen = 'home';
+  let screen = 'title';
   let importCandidate;
   let equipment, catalog, finalData;
   const mockData = new Map();
   let achievementView = false;
   let lastExamFinal = false, lastExamMock = 0;
   let activeOrder, activeFocus;
+  let pendingListening;
   let audioContext;
   const rewardOscillators = new Set();
   let musicStorage;
   try { musicStorage = window.localStorage; } catch { /* Optional device setting. */ }
-  const music = GameMusic.create(window.AudioContext || window.webkitAudioContext, musicStorage);
+  const music = GameMusic.create(window.AudioContext || window.webkitAudioContext, musicStorage, renderMusicPrompt);
   let saveIds;
   let backupSettings = Backup.load();
   let exportBusy = false;
@@ -69,7 +71,7 @@
     'review-title': 'arrows', 'records-title': 'log', 'quest-title': 'book', 'results-title': 'trophy',
     'exam-entry-title': 'tower', 'exam-results-title': 'trophy', 'save-title': 'log', 'contextual-start': 'scroll',
     'conversation-start': 'scroll', 'quest-reading-title': 'book', 'quest-email-title': 'quill',
-    'quest-opinion-title': 'quill',
+    'quest-opinion-title': 'quill', 'listening-entry-title': 'crystal',
   };
   for (const [id, image] of Object.entries(actionIcons)) {
     const element = byId(id);
@@ -95,9 +97,16 @@
     return false;
   }
 
+  function renderMusicPrompt() {
+    const button = byId('music-start');
+    if (!button) return;
+    button.hidden = !(screen === 'home' && progress?.audio && music.enabled() && !music.playing() && !document.hidden);
+  }
+
   function syncMusic(gesture = false) {
     music.sync(GameMusic.permitted(screen, document.hidden, byId('reward-dialog').open,
       progress?.audio === true, AudioGuide.idle()), gesture);
+    renderMusicPrompt();
   }
 
   function renderMusicSetting() {
@@ -113,6 +122,7 @@
     setText('sound-icon', enabled ? '♫' : '♪');
     byId('audio-word').disabled = !enabled;
     byId('audio-example').disabled = !enabled;
+    setText('listening-entry-sound', enabled ? '音声 ON · 開始すると第1問の音声が流れます。' : '音声 OFF · 右上の音声ボタンでONにできます。');
     renderMusicSetting();
     syncMusic();
   }
@@ -185,11 +195,13 @@
   }
 
   async function goHome() {
+    if (screen === 'title') return;
     if (screen === 'exam') { byId('exam-leave').click(); return; }
     if (screen === 'battle' && !await confirmAction('クエストを中断しますか？ ここまでの回答と獲得経験値は保存されます。ホームへ戻ると、次回は新しいクエストになります。',
       { cancel: 'クエストを続ける', accept: 'クエストを中断する' })) {
       return;
     }
+    pendingListening = undefined;
     stage = undefined;
     renderHome();
     show('home');
@@ -284,6 +296,18 @@
   }
 
   function startStage(mode, passage, order = byId('study-order').value, focus) {
+    if (!progress) return;
+    if (mode === 'listening') {
+      pendingListening = { from: screen, passage, order, focus };
+      notify();
+      show('listening-entry');
+      updateSound();
+      return;
+    }
+    beginStage(mode, passage, order, focus);
+  }
+
+  function beginStage(mode, passage, order, focus) {
     if (!progress) return;
     notify();
     activeMode = mode;
@@ -745,7 +769,10 @@
       for (const id of [...gameButtons.map(([id]) => id), 'quest-open', 'sound', 'review-open', 'records-open', 'collection-open', 'achievements-open', 'exam-open']) byId(id).disabled = false;
       updateSound();
       renderHome();
+      setText('title-status', '冒険の準備ができました。');
+      byId('game-start').disabled = false;
     } catch {
+      setText('title-status', '教材を読み込めませんでした。通信を確認して開き直してください。');
       setText('home-status', '教材を読み込めませんでした。');
       notify('通信を確認してページを開き直してください。');
       byId('home-status').dataset.error = 'true';
@@ -1070,6 +1097,19 @@
     ['contextual-start', 'contextual'], ['conversation-start', 'conversation'],
   ]) byId(id).addEventListener('click', () => startStage(mode, undefined, id.startsWith('review-') ? 'review' : undefined));
   byId('restart').addEventListener('click', () => startStage(activeMode, activePassage, activeOrder, activeFocus));
+  byId('listening-begin').addEventListener('click', () => {
+    if (screen !== 'listening-entry' || !pendingListening) return;
+    const { passage, order, focus } = pendingListening;
+    pendingListening = undefined;
+    // Start the recording synchronously within the trusted start-button gesture.
+    beginStage('listening', passage, order, focus);
+  });
+  byId('listening-cancel').addEventListener('click', () => {
+    if (screen !== 'listening-entry' || !pendingListening) return;
+    const { from } = pendingListening;
+    pendingListening = undefined;
+    show(from);
+  });
   for (const element of document.querySelectorAll('[data-home], #brand, #leave')) {
     element.addEventListener('click', goHome);
   }
@@ -1084,7 +1124,27 @@
     renderMusicSetting();
     syncMusic(true);
   });
-  document.addEventListener('click', () => syncMusic(true));
+  // iOS's trusted touchend/pointerup/click can unlock the context even when the
+  // first interaction enters a silent study screen. Never start music there.
+  const unlockMusic = event => {
+    if (!event.isTrusted || !progress?.audio || !music.enabled()) return;
+    music.unlock();
+  };
+  for (const event of ['touchend', 'pointerup', 'keydown']) {
+    document.addEventListener(event, unlockMusic, { capture: true, passive: true });
+  }
+  document.addEventListener('click', event => {
+    if (event.isTrusted && progress?.audio && music.enabled()) music.unlock();
+    syncMusic(event.isTrusted);
+  });
+  byId('game-start').addEventListener('click', event => {
+    if (screen !== 'title' || !progress || byId('game-start').disabled) return;
+    // Start is a trusted gesture, not a navigation or reload.
+    renderHome();
+    show('home');
+    syncMusic(event.isTrusted);
+  });
+  byId('music-start').addEventListener('click', event => syncMusic(event.isTrusted));
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRewardSound(); syncMusic(); });
   window.addEventListener('pagehide', () => { stopRewardSound(); music.sync(false); });
   window.addEventListener('pageshow', () => syncMusic());
@@ -1171,6 +1231,7 @@
     fitVisualViewport();
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renderHome(); });
+  show('title');
   renderHome();
   loadContent();
   setUpOffline();
