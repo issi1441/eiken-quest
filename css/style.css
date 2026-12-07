@@ -511,3 +511,5 @@ body { min-height: 100vh; min-height: 100dvh; }
 .update-reminder { padding: .65rem .75rem; margin-block: .55rem; }
 .update-reminder p { margin: 0 0 .45rem; }
 .update-reminder .button, #records-update { width: 100%; }
+
+.music-start { width: 100%; margin-block: .35rem; min-height: 44px; }

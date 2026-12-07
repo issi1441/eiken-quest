@@ -1015,3 +1015,23 @@ test('Original BGM is gesture-gated, quiet, persistent and restricted to non-stu
   assert.match(read('index.html'), /id="music-toggle"/);
   assert.ok(workerSource.includes("'./js/music.js'"));
 });
+
+test('BGM can unlock on a study-screen gesture and resume on home without toggling sound', async () => {
+  const Music = vm.runInNewContext(read('js/music.js') + '\nGameMusic', {});
+  let starts=0, resumes=0, resolveResume;
+  class Context {
+    constructor(){this.state='suspended';this.currentTime=0;this.destination={}}
+    resume(){resumes++;if(resumes===1)return new Promise(r=>{resolveResume=r});this.state='running';return Promise.resolve()}
+    createBuffer(c,n,r){const a=new Float32Array(n);return {duration:n/r,getChannelData:()=>a}}
+    createBufferSource(){return {connect(n){return n},disconnect(){},start(){starts++},stop(){}}}
+    createGain(){return {gain:{value:0},connect(){},disconnect(){}}}
+  }
+  const m=Music.create(Context,null);
+  m.sync(false);m.unlock();m.unlock();
+  await new Promise(r=>setImmediate(r));
+  assert.equal(resumes,2);assert.equal(starts,0);
+  m.sync(true);assert.equal(starts,1);
+  m.sync(false);resolveResume();await new Promise(r=>setImmediate(r));
+  assert.equal(m.playing(),false);assert.equal(starts,1);
+  assert.match(read('index.html'),/id="music-start"/);
+});

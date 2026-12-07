@@ -1,0 +1,40 @@
+name: iPhone audio startup and recording audit
+on:
+  push:
+    branches: [audio-startup-fix-20261207]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: node --test tests/verify.cjs
+  audio-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 tests/qa-audio-levels.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: listening-level-audit
+          path: audio-level-audit.json
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          python3 -m venv /tmp/eiken-qa
+          /tmp/eiken-qa/bin/pip install playwright==1.51.0
+          /tmp/eiken-qa/bin/playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          mkdir -p /tmp/eiken-site
+          ln -s "$GITHUB_WORKSPACE" /tmp/eiken-site/eiken-quest
+          python3 -m http.server 8765 --directory /tmp/eiken-site >/tmp/eiken-http.log 2>&1 &
+          EIKEN_SERVER_PID=$! /tmp/eiken-qa/bin/python tests/qa-music.py ${{ matrix.engine }}

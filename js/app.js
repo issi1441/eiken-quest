@@ -42,7 +42,7 @@
   const rewardOscillators = new Set();
   let musicStorage;
   try { musicStorage = window.localStorage; } catch { /* Optional device setting. */ }
-  const music = GameMusic.create(window.AudioContext || window.webkitAudioContext, musicStorage);
+  const music = GameMusic.create(window.AudioContext || window.webkitAudioContext, musicStorage, renderMusicPrompt);
   let saveIds;
   let backupSettings = Backup.load();
   let exportBusy = false;
@@ -95,9 +95,16 @@
     return false;
   }
 
+  function renderMusicPrompt() {
+    const button = byId('music-start');
+    if (!button) return;
+    button.hidden = !(progress?.audio && music.enabled() && !music.playing() && !document.hidden);
+  }
+
   function syncMusic(gesture = false) {
     music.sync(GameMusic.permitted(screen, document.hidden, byId('reward-dialog').open,
       progress?.audio === true, AudioGuide.idle()), gesture);
+    renderMusicPrompt();
   }
 
   function renderMusicSetting() {
@@ -1084,7 +1091,20 @@
     renderMusicSetting();
     syncMusic(true);
   });
-  document.addEventListener('click', () => syncMusic(true));
+  // iOS's trusted touchend/pointerup/click can unlock the context even when the
+  // first interaction enters a silent study screen. Never start music there.
+  const unlockMusic = event => {
+    if (!event.isTrusted || !progress?.audio || !music.enabled()) return;
+    music.unlock();
+  };
+  for (const event of ['touchend', 'pointerup', 'keydown']) {
+    document.addEventListener(event, unlockMusic, { capture: true, passive: true });
+  }
+  document.addEventListener('click', event => {
+    if (event.isTrusted && progress?.audio && music.enabled()) music.unlock();
+    syncMusic(event.isTrusted);
+  });
+  byId('music-start').addEventListener('click', () => syncMusic(true));
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopRewardSound(); syncMusic(); });
   window.addEventListener('pagehide', () => { stopRewardSound(); music.sync(false); });
   window.addEventListener('pageshow', () => syncMusic());
