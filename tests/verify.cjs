@@ -866,3 +866,30 @@ test('Expanded audio IDs, all six permutations and five mock launch entries', ()
   }
   assert.deepEqual(equipment.rarities, { normal:'N', rare:'R', epic:'SR', legendary:'SSR', mythic:'UR', ultimate:'GR' });
 });
+
+
+test('Quest interruption buttons distinguish staying and leaving and reset labels', async () => {
+  const source = read('js/app.js');
+  const start = source.indexOf('  function confirmAction(');
+  const end = source.indexOf('  function renderBattleStats(', start);
+  assert.ok(start >= 0 && end > start);
+  const labels = {};
+  const dialog = { returnValue: 'cancel', showModal() {}, addEventListener(_, cb) { this.closeHandler = cb; } };
+  let homes = 0;
+  const api = Function('byId', 'setText', 'renderHome', 'show', 'let screen = "battle", stage = { index: 2 };\n' +
+    source.slice(start, end) + '\nreturn { confirmAction, goHome, currentStage: () => stage };')(
+    id => id === 'confirmation-dialog' ? dialog : {}, (id, text) => { labels[id] = text; }, () => homes++, () => {});
+  let action = api.goHome();
+  assert.equal(labels['confirmation-cancel'], 'クエストを続ける');
+  assert.equal(labels['confirmation-accept'], 'クエストを中断する');
+  dialog.returnValue = 'cancel'; dialog.closeHandler(); await action;
+  assert.equal(api.currentStage().index, 2); assert.equal(homes, 0);
+  action = api.goHome();
+  dialog.returnValue = 'accept'; dialog.closeHandler(); await action;
+  assert.equal(api.currentStage(), undefined); assert.equal(homes, 1);
+  action = api.confirmAction('別の確認');
+  assert.equal(labels['confirmation-cancel'], '戻る');
+  assert.equal(labels['confirmation-accept'], '続ける');
+  dialog.returnValue = 'cancel'; dialog.closeHandler(); assert.equal(await action, false);
+  assert.match(read('index.html'), /id="confirmation-cancel" value="cancel"/);
+});

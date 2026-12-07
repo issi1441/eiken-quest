@@ -301,13 +301,13 @@ const Exam = (() => {
     el('exam-next').onclick = () => move(session.index + 1);
     el('exam-audio').onclick = play;
     el('exam-action').onclick = async () => {
-      if (session.phase === 'written' && await confirmAction('筆記を確定しますか？ 未解答は不正解扱いになり、筆記には戻れません。') && session.phase === 'written') {
+      if (session.phase === 'written' && await confirmAction('筆記を確定しますか？ 未解答は不正解扱いになり、筆記には戻れません。', { cancel: '筆記を続ける', accept: '筆記を確定する' }) && session.phase === 'written') {
         if (Date.now() >= session.deadline) session.inTime = false;
         advanceToListening();
       }
       else if (session.phase === 'ready') nextListening(Date.now());
       else if (session.phase === 'listening' && session.index === 29 &&
-        await confirmAction('試験を提出しますか？ 未解答は不正解扱いです。')) {
+        await confirmAction('試験を提出しますか？ 未解答は不正解扱いです。', { cancel: '提出しない', accept: '試験を提出する' })) {
         if (Date.now() >= session.deadline) session.inTime = false;
         finish();
       }
@@ -315,7 +315,8 @@ const Exam = (() => {
     el('exam-leave').onclick = async () => {
       if (!await confirmAction(session.final
         ? 'ホームに戻りますか？ 続きから再開できます。試験時間は中断中も進みます。'
-        : '試験を中断しますか？ この回の解答は保存されません。') || session.phase === 'finished') return;
+        : '試験を中断しますか？ この回の解答は保存されません。',
+        { cancel: '試験を続ける', accept: session.final ? 'ホームへ戻る' : '試験を中断する' }) || session.phase === 'finished') return;
       checkpoint();
       clearInterval(ticker);
       clearAudio();

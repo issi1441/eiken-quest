@@ -152,10 +152,11 @@
     updateBackupStatus();
   }
 
-  function confirmAction(message, { backup = false, accept = '続ける' } = {}) {
+  function confirmAction(message, { backup = false, accept = '続ける', cancel = '戻る' } = {}) {
     const dialog = byId('confirmation-dialog');
     setText('confirmation-text', message);
     setText('confirmation-accept', accept);
+    setText('confirmation-cancel', cancel);
     byId('export-before-reset').hidden = !backup;
     dialog.returnValue = 'cancel';
     dialog.showModal();
@@ -165,7 +166,8 @@
 
   async function goHome() {
     if (screen === 'exam') { byId('exam-leave').click(); return; }
-    if (screen === 'battle' && !await confirmAction('ステージを終了してホームへ戻りますか？ ここまでの回答は保存されます。')) {
+    if (screen === 'battle' && !await confirmAction('クエストを中断しますか？ ここまでの回答と獲得経験値は保存されます。ホームへ戻ると、次回は新しいクエストになります。',
+      { cancel: 'クエストを続ける', accept: 'クエストを中断する' })) {
       return;
     }
     stage = undefined;
