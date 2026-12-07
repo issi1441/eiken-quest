@@ -39,6 +39,7 @@
   let lastExamFinal = false, lastExamMock = 0;
   let activeOrder, activeFocus;
   let audioContext;
+  const rewardOscillators = new Set();
   let musicStorage;
   try { musicStorage = window.localStorage; } catch { /* Optional device setting. */ }
   const music = GameMusic.create(window.AudioContext || window.webkitAudioContext, musicStorage);
@@ -758,6 +759,13 @@
     return added;
   }
 
+  function stopRewardSound() {
+    for (const oscillator of rewardOscillators) {
+      try { oscillator.stop(); oscillator.disconnect(); } catch { /* Already finished. */ }
+    }
+    rewardOscillators.clear();
+  }
+
   function rewardSound(rare) {
     if (!progress.audio || !AudioGuide.idle()) return;
     const Context = window.AudioContext || window.webkitAudioContext;
@@ -774,6 +782,8 @@
         gain.gain.setValueAtTime(0.045, start);
         gain.gain.exponentialRampToValueAtTime(0.001, start + 0.12);
         oscillator.connect(gain).connect(audioContext.destination);
+        rewardOscillators.add(oscillator);
+        oscillator.onended = () => { rewardOscillators.delete(oscillator); gain.disconnect(); };
         oscillator.start(start);
         oscillator.stop(start + 0.13);
       });
@@ -1065,17 +1075,18 @@
   }
   byId('reward-close').addEventListener('click', () => {
     const dialog = byId('reward-dialog');
+    stopRewardSound();
     if (dialog.open) dialog.close();
   });
-  byId('reward-dialog').addEventListener('close', () => syncMusic());
+  byId('reward-dialog').addEventListener('close', () => { stopRewardSound(); syncMusic(); });
   byId('music-toggle').addEventListener('click', () => {
     music.setEnabled(!music.enabled());
     renderMusicSetting();
     syncMusic(true);
   });
   document.addEventListener('click', () => syncMusic(true));
-  document.addEventListener('visibilitychange', () => syncMusic());
-  window.addEventListener('pagehide', () => music.sync(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopRewardSound(); syncMusic(); });
+  window.addEventListener('pagehide', () => { stopRewardSound(); music.sync(false); });
   window.addEventListener('pageshow', () => syncMusic());
   byId('next').addEventListener('click', nextQuestion);
   byId('review-open').addEventListener('click', showReview);
@@ -1104,6 +1115,7 @@
     if (!progress) return;
     AudioGuide.stop();
     progress.audio = !progress.audio;
+    if (!progress.audio) stopRewardSound();
     updateSound();
     if (screen === 'exam') exam.soundChanged();
     saveProgress();

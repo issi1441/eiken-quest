@@ -996,7 +996,7 @@ test('Original BGM is gesture-gated, quiet, persistent and restricted to non-stu
   music.sync(true);
   assert.equal(created,0);
   music.sync(true,true);
-  await Promise.resolve();
+  await new Promise(resolve => setImmediate(resolve));
   assert.equal(music.playing(),true);
   assert.equal(started,1);
   assert.equal(lastGain.gain.value,.18);
