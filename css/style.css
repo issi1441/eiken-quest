@@ -583,10 +583,10 @@ body[data-screen="title"] main.wrap { padding-top: max(.75rem, env(safe-area-ins
 .equipment-card[data-status="earned"] .equipment-status,
 #equipment-dialog[data-status="earned"] .equipment-status { color: #f5e5aa; font-weight: 700; }
 .clear-stamp-line {
-  position: relative; height: 27px; clear: both; pointer-events: none;
+  position: relative; height: 34px; clear: both; pointer-events: none;
 }
 .clear-stamp {
-  position: absolute; right: 5px; top: 2px;
+  position: absolute; right: 8px; top: 3px;
   transform: rotate(-12deg);
   border: 3px double #ff9b8e; border-radius: 3px;
   padding: 1px 5px 2px; background: #632c3add;
