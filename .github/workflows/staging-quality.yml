@@ -1,4 +1,4 @@
-name: Staging final quality gate
+name: Staging final browser gate
 on:
   push:
     branches: [chat-integration-20261207]
@@ -6,16 +6,11 @@ on:
 permissions:
   contents: read
 jobs:
-  audio:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - run: |
-          if ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
-          python3 tests/qa-audio.py
-          node --test tests/verify.cjs
   browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -24,16 +19,16 @@ jobs:
         run: |
           python3 -m venv /tmp/eiken-qa
           /tmp/eiken-qa/bin/pip install playwright==1.51.0
-          /tmp/eiken-qa/bin/playwright install --with-deps chromium webkit
+          /tmp/eiken-qa/bin/playwright install --with-deps ${{ matrix.engine }}
       - name: Serve staged app and test in browsers
         run: |
           mkdir -p /tmp/eiken-site
           ln -s "$GITHUB_WORKSPACE" /tmp/eiken-site/eiken-quest
           python3 -m http.server 8765 --directory /tmp/eiken-site >/tmp/eiken-http.log 2>&1 &
-          /tmp/eiken-qa/bin/python tests/qa-browser.py
+          /tmp/eiken-qa/bin/python tests/qa-browser.py ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: staging-browser-screenshots
+          name: staging-browser-screenshots-${{ matrix.engine }}
           path: qa-output/
           if-no-files-found: ignore

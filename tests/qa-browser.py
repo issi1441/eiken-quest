@@ -1,4 +1,5 @@
 import json
+import sys
 import pathlib
 import time
 from playwright.sync_api import sync_playwright, expect
@@ -124,7 +125,10 @@ def run(engine,name):
             expect(page.locator('#exam-question svg.exam-scene')).to_be_visible()
             page.locator('#exam-question .choice').nth(q['choices'].index(q['correctAnswer'])).click()
         else: select_answer(page,q)
-        if i<29: page.clock.fast_forward(50000)
+        if i<29:
+            # The interval ticks every 250 ms. Cross the deadline with a small
+            # margin and run scheduled callbacks rather than coalescing them.
+            page.clock.run_for(50250)
     click(page,'exam-action')
     confirm(page)
     visible(page,'exam-results')
@@ -152,5 +156,6 @@ def run(engine,name):
     ctx.close()
     browser.close()
 with sync_playwright() as p:
-    run(p.chromium,'chromium')
-    run(p.webkit,'webkit')
+    name=sys.argv[1]
+    assert name in ('chromium','webkit')
+    run(getattr(p,name),name)
