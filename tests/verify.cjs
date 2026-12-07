@@ -43,14 +43,14 @@ test('JavaScript syntax and JSON structure', () => {
   assert.equal(JSON.parse(read('manifest.webmanifest')).display, 'standalone');
   assert.equal(Game.validateQuestions(questions), questions);
   assert.equal(Game.validateQuestions(grammar, 'grammar'), grammar);
-  assert.equal(questions.length, 170);
+  assert.equal(questions.length, 1000);
   assert.equal(grammar.length, 73);
-  assert.equal(ids.size, 318);
+  assert.equal(ids.size, 1148);
   assert.deepEqual(questions.slice(0, 100).map(item => item.id),
     Array.from({ length: 100 }, (_, index) => `q${String(index + 1).padStart(2, '0')}`));
   assert.deepEqual(grammar.slice(0, 40).map(item => item.id),
     Array.from({ length: 40 }, (_, index) => `g${String(index + 1).padStart(3, '0')}`));
-  assert.equal(new Set(questions.map(item => item.question)).size, 170);
+  assert.equal(new Set(questions.map(item => item.question)).size, 1000);
   assert.equal(new Set(grammar.map(item => item.question)).size, 73);
   for (const item of grammar) {
     assert.equal(item.choices.filter(choice => choice === item.correctAnswer).length, 1);
@@ -85,7 +85,7 @@ test('STEP 07 materials preserve counts, unique IDs, structure and word ranges',
   assert.equal(writing.filter(item => item.type === 'email').length, 14);
   assert.equal(writing.filter(item => item.type === 'opinion').length, 14);
   const all = [...ids, ...writingIds, ...passages.map(passage => passage.id)];
-  assert.equal(new Set(all).size, 357);
+  assert.equal(new Set(all).size, 1187);
   assert.ok(all.every(id => /^[a-z0-9-]{1,64}$/.test(id)));
   for (const question of [...listening, ...readingQuestions]) {
     assert.equal(question.choices.filter(choice => choice === question.correctAnswer).length, 1);
@@ -566,7 +566,7 @@ test('Exam uses whole passages, distinct final materials and grades blanks and s
   assert.equal(Game.validateQuestions(conversation, 'conversation').length, 40);
   assert.equal(Exam.validateFinal(finalExam), finalExam);
   const standard = { contextual, conversation, reading: passages, writing, listening };
-  assert.equal(new Set([...collectionQuestions.keys()]).size, 373);
+  assert.equal(new Set([...collectionQuestions.keys()]).size, 1203);
   for (let i = 0; i < 10; i++) {
     const practice = Exam.create(standard, false, 0);
     const long = practice.written.filter(item => item.passage);
@@ -618,7 +618,7 @@ test('Expanded banks and independent mocks have unique content and stable IDs', 
     const result = Exam.grade(exam);
     assert.deepEqual([result.reading, result.listening, result.writing], [30, 30, true]);
   }
-  assert.equal(questions.filter(q => q.category === '熟語').length, 40);
+  assert.equal(questions.filter(q => q.category === '熟語').length, 200);
 });
 
 test('Version 4 recovery, backup round-trip, invalid checkpoint and storage failure', () => {
@@ -757,4 +757,41 @@ test('Formal reset clears active and recovery progress and blocks a stale tab', 
   assert.equal(Records.save(progress, [ids]), true);
   assert.equal(store.get(legacyKey), 'trial');
   assert.equal(store.get('unrelated'), 'keep');
+});
+
+
+test('Complete vocabulary has 800 words and 200 idioms with complete question fields and stable candidate IDs', () => {
+  const expansion = JSON.parse(read('drafts/vocabulary-expansion.json')).items;
+  const added = questions.slice(170);
+  const normalized = text => text.normalize('NFKC').trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+  assert.deepEqual(added.map(q => q.id), expansion.map(q => q.id));
+  assert.equal(added.filter(q => q.category === '熟語').length, 160);
+  assert.equal(questions.filter(q => q.category !== '熟語').length, 800);
+  assert.equal(new Set(questions.map(q => normalized(q.question))).size, 1000);
+  assert.equal(new Set(added.map(q => normalized(q.example))).size, 830);
+  for (const [index, q] of added.entries()) {
+    assert.equal(q.category === '熟語', expansion[index].category === '熟語', q.id);
+    assert.ok(['基礎', '標準', '発展'].includes(q.difficulty), q.id);
+    assert.equal(new Set(q.choices.map(normalized)).size, 4, q.id);
+    assert.equal(q.audioText, q.question, q.id);
+    assert.match(q.example, /^“?[A-Z].*[.!?]”?$/, q.id);
+    assert.match(q.exampleTranslation, /[ぁ-んァ-ヶ一-龯]/, q.id);
+    assert.match(q.explanation, /[ぁ-んァ-ヶ一-龯]/, q.id);
+    assert.doesNotMatch(JSON.stringify(q), /要校閲|TODO|未設定/, q.id);
+  }
+});
+
+test('Vocabulary practice and formal save restoration work with old and new IDs together', () => {
+  const previouslyPublished = questions[0];
+  const newWord = questions.find(q => q.id === 'vx0001');
+  const newIdiom = questions.find(q => q.id === 'vx0830');
+  const review = [previouslyPublished.id, newWord.id, newIdiom.id];
+  const stage = Game.createStage(questions, review, () => 0.5);
+  assert.deepEqual(new Set(Array.from(stage.questions.slice(0, 3), q => q.id)), new Set(review));
+  const record = Records.load(ids).data;
+  record.review = review;
+  for (const item of review) Collection.answer(record.collection, item, true, true, '2026-12-06');
+  const restored = Records.readBackup(Records.exportText(record, 100), ids).data;
+  assert.deepEqual(Array.from(restored.review), review);
+  for (const item of review) assert.equal(restored.collection.questions[item].c, 1);
 });
