@@ -378,6 +378,7 @@ function worker(source, cacheStore, failInstall = false) {
               cache.set(request.url, 'cached');
             }
           },
+          put: async (request, value) => cache.set(request.url, value),
           match: async url => {
             if (!cache.has(url)) return undefined;
             if (/\/data\/(listening|final|mock0[1-5])-audio\.json$/.test(url)) {
@@ -1048,13 +1049,36 @@ test('Title screen requires an explicit start without altering saved progress', 
 });
 
 
-test('Listening quest uses an explicit synchronous start gesture and a cancel path', () => {
+test('All regular quests use an explicit synchronous start gesture and cancel path', () => {
   const html=read('index.html'), app=read('js/app.js');
-  assert.match(html,/id="listening-entry"[^>]*hidden/);
-  assert.match(html,/id="listening-begin">クエスト開始/);
-  assert.match(app,/if \(mode === 'listening'\) \{\s*pendingListening = [\s\S]*?show\('listening-entry'\);\s*updateSound\(\);\s*return;/);
-  assert.match(app,/byId\('listening-begin'\)\.addEventListener\('click', \(\) => \{[\s\S]*?beginStage\('listening', passage, order, focus\);/);
-  assert.match(app,/byId\('listening-cancel'\)\.addEventListener\('click',[\s\S]*?show\(from\);/);
+  assert.match(html,/id="quest-entry"[^>]*hidden/);
+  assert.match(html,/id="quest-begin">クエスト開始/);
+  assert.match(html,/id="quest-entry-toggle"/);
+  assert.ok(app.includes("prepareQuest({ mode, passage, order, focus }"));
+  assert.ok(app.includes("prepareQuest({ mode: 'writing', item }"));
+  assert.ok(app.includes("else beginStage(mode, passage, order, focus);"));
+  assert.ok(app.includes("show(from);"));
   const Music=vm.runInNewContext(read('js/music.js')+'\nGameMusic',{});
-  assert.equal(Music.permitted('listening-entry',false,false,true,true),false);
+  assert.equal(Music.permitted('quest-entry',false,false,true,true),false);
+});
+test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
+  const storage=new Map();
+  const old=worker(workerSource.replace('quest-v16','quest-v15'),storage);
+  await old.run('install');
+  const next=worker(workerSource,storage);
+  await next.run('install');
+  const cached=storage.get(`eiken-quest:${scope}:quest-v16`);
+  assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
+  assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
+  await next.run('activate');
+  assert.equal(storage.size,1);
+});
+test('Background lifecycle stops recordings, speech, BGM and exam repeats', () => {
+  const app=read('js/app.js'), exam=read('js/exam.js');
+  assert.ok(app.includes('AudioGuide.silence();'));
+  assert.ok(app.includes('music.silence();'));
+  assert.ok(app.includes('exam.setBackground(true)'));
+  assert.ok(exam.includes('clearAudio();'));
+  assert.ok(read('js/audio.js').includes('window.speechSynthesis?.cancel()'));
+  assert.ok(read('update.html').includes('Wi-Fi接続済み・更新する'));
 });

@@ -9,15 +9,27 @@
 <body>
   <main class="wrap panel detail">
     <h1>EIKEN QUEST</h1>
-    <p id="status" role="status">最新版を確認しています…</p>
-    <p class="small">初回・音声の更新はWi-Fi接続をおすすめします。学習記録は消えません。</p>
+    <p id="status" role="status">Wi-Fiに接続してから更新してください。</p>
+    <p class="small">現在の音声全体は約139MBです。取得済みの同じ音声は再利用します。更新中はこの画面を開いたままにしてください。失敗しても従来版と学習記録は保持されます。</p>
+    <button id="begin-update" type="button" class="button primary">Wi-Fi接続済み・更新する</button>
     <a class="button secondary" href="./" id="return-game">ゲームに戻る</a>
   </main>
   <script>
-    (async () => {
+    const button = document.getElementById('begin-update');
+    const status = document.getElementById('status');
+    button.addEventListener('click', async () => {
+      if (button.disabled) return;
+      if (!navigator.onLine || navigator.connection?.type === 'cellular' || navigator.connection?.saveData) {
+        status.textContent = '通信を確認し、Wi-Fiに接続してから再試行してください。'; return;
+      }
+      button.disabled = true;
+      status.textContent = '最新版を確認しています…';
       try {
+        const scope = new URL('./', location.href).href;
+        const consent = await caches.open('eiken-quest:' + scope + ':download-consent');
+        await consent.put(new URL('./download-consent', scope).href, new Response(String(Date.now() + 30 * 60 * 1000)));
         const registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
-        await registration.update();
+        if (!registration.installing && !registration.waiting) await registration.update();
         const update = registration.installing || registration.waiting;
         if (update) {
           document.getElementById('status').textContent = '新しいバージョンを準備しています…';
@@ -33,9 +45,9 @@
         }
         document.getElementById('status').textContent = update ? 'アップデート完了！ ゲームに戻ってください。' : '最新版です。ゲームに戻ってください。';
       } catch {
-        document.getElementById('status').textContent = '更新を確認できませんでした。通信を確認して再試行してください。今のバージョンでも学習できます。';
-      }
-    })();
+        status.textContent = '更新できませんでした。Wi-Fiと空き容量を確認して再試行してください。取得済みの音声は再利用できます。従来版で学習できます。';
+      } finally { button.disabled = false; }
+    });
   </script>
 </body>
 </html>

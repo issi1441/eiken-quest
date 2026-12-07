@@ -61,6 +61,11 @@ const AudioGuide = (() => {
     }
   }
 
+  function silence() {
+    stop();
+    try { window.speechSynthesis?.cancel(); } catch { /* Optional speech. */ }
+  }
+
   function englishVoices() {
     return window.speechSynthesis?.getVoices()
       .filter(voice => voice.localService && /^en(-|_|$)/i.test(voice.lang))
@@ -104,5 +109,5 @@ const AudioGuide = (() => {
     return speakSequence([{ text }], onError);
   }
 
-  return Object.freeze({ idle: () => !active, playRecording, speak, speakSequence, stop });
+  return Object.freeze({ idle: () => !active, playRecording, speak, speakSequence, stop, silence });
 })();
