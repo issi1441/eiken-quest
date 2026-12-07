@@ -944,3 +944,24 @@ test('Pixel icons are embedded with the original path art and reward close is an
   assert.match(html, /id="reward-close" type="button"/);
   assert.match(read('js/app.js'), /if \(dialog\.open\) dialog\.close\(\)/);
 });
+
+
+test('Approved title-art app icons have correct PNG dimensions and versioned references', () => {
+  const expected = [180, 192, 512];
+  for (const size of expected) {
+    const file = './icons/quest-icon-' + size + '.png';
+    const bytes = fs.readFileSync(path.join(root, file));
+    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.equal(bytes.readUInt32BE(16), size);
+    assert.equal(bytes.readUInt32BE(20), size);
+    assert.ok(workerSource.includes("'" + file + "'"));
+  }
+  assert.match(read('index.html'), /rel="apple-touch-icon" sizes="180x180" href="\.\/icons\/quest-icon-180\.png"/);
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.deepEqual(manifest.icons.map(i => [i.src, i.sizes]), [
+    ['./icons/quest-icon-192.png', '192x192'], ['./icons/quest-icon-512.png', '512x512']
+  ]);
+  assert.equal(manifest.id, './');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+});
