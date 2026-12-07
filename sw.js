@@ -2,7 +2,8 @@
 
 // アプリ本体または教材を更新するたびに変更する。
 const CACHE_PREFIX = 'eiken-quest:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'quest-v15';
+const CACHE_NAME = CACHE_PREFIX + 'quest-v16';
+const CONSENT_CACHE = CACHE_PREFIX + 'download-consent';
 const AUDIO_REVISION = '?voice=male-piper-v2';
 const AUDIO_INDEXES = [
   './data/listening-audio.json', './data/final-audio.json', './data/mock01-audio.json', './data/mock02-audio.json', './data/mock03-audio.json', './data/mock04-audio.json', './data/mock05-audio.json',
@@ -34,11 +35,33 @@ self.addEventListener('install', event => {
       const index = await cache.match(scoped(path));
       return index.json();
     }));
-    for (const files of groups) {
-      // Keep Safari's install request concurrency bounded as audio banks grow.
-      for (let offset = 0; offset < files.length; offset += 24) {
-        await cache.addAll(files.slice(offset, offset + 24).map(path => reloadRequest(path + AUDIO_REVISION)));
+    const sources = await Promise.all((await caches.keys())
+      .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== CONSENT_CACHE)
+      .map(key => caches.open(key)));
+    const requests = groups.flat().map(path => reloadRequest(path + AUDIO_REVISION));
+    const missing = [];
+    // Reuse only matching audio revisions, including partially downloaded updates.
+    for (let offset = 0; offset < requests.length; offset += 24) {
+      await Promise.all(requests.slice(offset, offset + 24).map(async request => {
+        if (await cache.match(request.url)) return;
+        for (const source of sources) {
+          const cached = await source.match(request.url);
+          if (cached?.status === 200) { await cache.put(request, cached); return; }
+        }
+        missing.push(request);
+      }));
+    }
+    if (self.registration.active && missing.length >= 100) {
+      const consent = await (await caches.open(CONSENT_CACHE)).match(scoped('./download-consent'));
+      const expires = consent ? Number(await consent.text()) : 0;
+      const connection = self.navigator?.connection;
+      if (expires <= Date.now() || connection?.type === 'cellular' || connection?.saveData) {
+        throw new Error('Large update requires Wi-Fi confirmation');
       }
+    }
+    // Successful batches remain available after interrupted installation.
+    for (let offset = 0; offset < missing.length; offset += 12) {
+      await cache.addAll(missing.slice(offset, offset + 12));
     }
   })());
 });

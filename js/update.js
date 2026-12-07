@@ -4,20 +4,25 @@
 const AppUpdate = (() => {
   const CHECK_INTERVAL = 5 * 60 * 1000;
   function watch(serviceWorker, render, now = Date.now) {
-    let registration, checking = false, lastCheck = -Infinity;
+    let registration, checking = false, lastCheck = -Infinity, failed = false;
     let controller = serviceWorker.controller, reloadNeeded = false;
     const watched = new WeakSet();
     function refresh() {
       if (reloadNeeded) render('reload');
       else if (registration?.waiting) render('ready');
       else if (registration?.installing && (registration.active || controller)) render('preparing');
+      else if (failed && (registration?.active || controller)) render('retry');
       else render('idle');
     }
     function observe() {
       const installing = registration?.installing;
       if (installing && !watched.has(installing)) {
         watched.add(installing);
-        installing.addEventListener('statechange', refresh);
+        failed = false;
+        installing.addEventListener('statechange', () => {
+          if (installing.state === 'redundant') failed = true;
+          refresh();
+        });
       }
       refresh();
     }
