@@ -1,0 +1,62 @@
+name: Staging audio build and verification
+on:
+  push:
+    branches: [chat-integration-20261207]
+    paths: ['.github/workflows/staging-audio.yml']
+permissions:
+  contents: write
+concurrency:
+  group: staging-audio-20261207
+  cancel-in-progress: false
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: chat-integration-20261207
+      - name: Check branch and local tools
+        run: |
+          test "$(git branch --show-current)" = chat-integration-20261207
+          if ! command -v ffmpeg >/dev/null || ! ffmpeg -hide_banner -filters 2>/dev/null | grep -w flite; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -hide_banner -filters 2>/dev/null | grep -w flite
+          node --version
+          python3 --version
+      - name: Generate missing audio with the existing synthesis settings
+        run: |
+          set -euo pipefail
+          python3 scripts/build-listening-audio.py --only-missing & a=$!
+          python3 scripts/build-listening-audio.py --mock mock03 --only-missing & b=$!
+          python3 scripts/build-listening-audio.py --mock mock04 --only-missing & c=$!
+          python3 scripts/build-listening-audio.py --mock mock05 --only-missing & d=$!
+          wait "$a"
+          wait "$b"
+          wait "$c"
+          wait "$d"
+      - name: Verify 980 indexed files and preserve all existing audio
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          files = []
+          for f in sorted(pathlib.Path('data').glob('*-audio.json')):
+              files += json.loads(f.read_text())
+          assert len(files) == 980 == len(set(files)), len(files)
+          assert all(pathlib.Path(f).is_file() and pathlib.Path(f).stat().st_size > 1000 for f in files)
+          assert not subprocess.check_output(['git','diff','--name-only','--','audio/']).strip(), 'Existing audio modified'
+          print('Indexed MP3:', len(files), 'bytes:',sum(pathlib.Path(f).stat().st_size for f in files))
+          PY
+      - name: Commit generated files to staging branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio data/*-audio.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate missing listening audio for staging release"
+            git push origin HEAD:refs/heads/chat-integration-20261207
+          fi
+      - name: Run full existing regression tests
+        run: node --test tests/verify.cjs
