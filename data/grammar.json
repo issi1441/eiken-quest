@@ -1239,5 +1239,3864 @@
     "grammar": "前置詞・時間",
     "translation": "図書館は平日の9時に開館します。",
     "difficulty": "基礎"
+  },
+  {
+    "id": "gx0001",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在形",
+    "question": "My father (　) the news every morning.",
+    "choices": [
+      "reads",
+      "read",
+      "reading",
+      "is read"
+    ],
+    "correctAnswer": "reads",
+    "translation": "父は毎朝ニュースを読みます。",
+    "explanation": "every morning が示す日課を現在形で表します。My father は三人称単数なので reads を使います。"
+  },
+  {
+    "id": "gx0002",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在形・疑問文",
+    "question": "A: What time (　) every morning? B: At eight.",
+    "choices": [
+      "does leave the school bus",
+      "the school bus does leave",
+      "does the school bus leave",
+      "do the school bus leave"
+    ],
+    "correctAnswer": "does the school bus leave",
+    "translation": "A：スクールバスは毎朝何時に出発しますか。 B：8時です。",
+    "explanation": "出発時刻をたずねています。What time に続けて、単数の the school bus に対応する does、主語、動詞の原形 leave の順に置きます。"
+  },
+  {
+    "id": "gx0003",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在形・頻度の副詞",
+    "question": "My little sister (　) pictures of cats.",
+    "choices": [
+      "often draw",
+      "often draws",
+      "is often draws",
+      "do often draw"
+    ],
+    "correctAnswer": "often draws",
+    "translation": "妹はよく猫の絵を描きます。",
+    "explanation": "妹の習慣を表す文です。頻度を表す often は一般動詞の前に置けます。My little sister は三人称単数なので draws を使います。"
+  },
+  {
+    "id": "gx0004",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在形",
+    "question": "These birds (　) south every autumn.",
+    "choices": [
+      "flies",
+      "is flying",
+      "fly",
+      "has flown"
+    ],
+    "correctAnswer": "fly",
+    "translation": "この鳥たちは毎年秋に南へ飛んでいきます。",
+    "explanation": "every autumn は毎年繰り返す行動の手がかりです。These birds は複数なので現在形は fly です。"
+  },
+  {
+    "id": "gx0005",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在形・否定文",
+    "question": "Ken and Mei usually eat lunch together at noon, but Mei has a music lesson at that time on Wednesdays. On Wednesdays, (　) at noon.",
+    "choices": [
+      "she don't eat with Ken",
+      "she isn't eat with Ken",
+      "she not eats with Ken",
+      "she doesn't eat with Ken"
+    ],
+    "correctAnswer": "she doesn't eat with Ken",
+    "translation": "ケンとメイはたいてい正午に一緒に昼食をとりますが、水曜日のその時間にはメイの音楽のレッスンがあります。水曜日の正午に、メイはケンと一緒に昼食をとりません。",
+    "explanation": "水曜日の正午の行動を否定します。単数の主語 she には doesn't を使い、その後に動詞の原形 eat を置きます。"
+  },
+  {
+    "id": "gx0006",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在形",
+    "question": "At sea level, water (　) at 100 degrees Celsius.",
+    "choices": [
+      "boils",
+      "boil",
+      "is boil",
+      "boiling"
+    ],
+    "correctAnswer": "boils",
+    "translation": "海面の高さでは、水はセ氏100度で沸騰します。",
+    "explanation": "水の沸点という一般的な事実には現在形を使います。Water は数えられない名詞なので、動詞は単数に対応する boils です。"
+  },
+  {
+    "id": "gx0007",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在形・短い応答",
+    "question": "A: Does your uncle live near the station? B: Yes, (　). He can walk there in five minutes.",
+    "choices": [
+      "he is",
+      "he does",
+      "he has",
+      "he was"
+    ],
+    "correctAnswer": "he does",
+    "translation": "A：おじさんは駅の近くに住んでいますか。 B：はい。駅までは歩いて5分で行けます。",
+    "explanation": "Does で始まる現在形の質問です。答えでは your uncle を he に置き換えて Yes, he does. と言います。"
+  },
+  {
+    "id": "gx0008",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在形・否定文",
+    "question": "My dog doesn't (　) strangers.",
+    "choices": [
+      "likes",
+      "liked",
+      "like",
+      "liking"
+    ],
+    "correctAnswer": "like",
+    "translation": "うちの犬は知らない人が苦手です。",
+    "explanation": "doesn't が否定と三人称単数を表すので、その後には原形 like を置きます。"
+  },
+  {
+    "id": "gx0009",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在形・疑問文",
+    "question": "A: (　) does your mother cook dinner? B: Four times a week.",
+    "choices": [
+      "How long",
+      "How many people",
+      "How much",
+      "How often"
+    ],
+    "correctAnswer": "How often",
+    "translation": "A：お母さんはどのくらいの頻度で夕食を作りますか。 B：週に4回です。",
+    "explanation": "答えの Four times a week は頻度です。How often で「どのくらいの頻度で」とたずねます。"
+  },
+  {
+    "id": "gx0010",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在形・疑問文",
+    "question": "A: Where (　)? B: They come from Australia.",
+    "choices": [
+      "do these students come from",
+      "does these students come from",
+      "these students are come from",
+      "come these students from"
+    ],
+    "correctAnswer": "do these students come from",
+    "translation": "A：この生徒たちはどこの出身ですか。 B：オーストラリアの出身です。",
+    "explanation": "答えに出身地の Australia があるので、come from を使います。Where の後は do、複数の主語 these students、come from の順です。"
+  },
+  {
+    "id": "gx0011",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在形・語順",
+    "question": "Our teacher (　) on Mondays. We practice speaking the language in pairs.",
+    "choices": [
+      "teaches us English",
+      "teaches English us",
+      "teaches us to English",
+      "teach us English"
+    ],
+    "correctAnswer": "teaches us English",
+    "translation": "先生は月曜日に私たちに英語を教えます。私たちは2人組で英語を話す練習をします。",
+    "explanation": "teach に「教わる人」と「教える内容」を続けるときは teach + 人 + 内容の順に置けます。先生は一人なので動詞は teaches です。"
+  },
+  {
+    "id": "gx0012",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在形",
+    "question": "The shops in this town (　) at six on Sundays.",
+    "choices": [
+      "closes",
+      "is closing",
+      "has closed",
+      "close"
+    ],
+    "correctAnswer": "close",
+    "translation": "この町の店は日曜日は6時に閉まります。",
+    "explanation": "on Sundays は日曜日ごとの営業時間を示しています。主語の中心は複数形の shops なので現在形は close です。"
+  },
+  {
+    "id": "gx0013",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "過去形",
+    "question": "We (　) a rainbow after the rain yesterday.",
+    "choices": [
+      "saw",
+      "see",
+      "seen",
+      "seeing"
+    ],
+    "correctAnswer": "saw",
+    "translation": "昨日、雨がやんだあとに私たちは虹を見ました。",
+    "explanation": "yesterday が示す過去の出来事なので、see の過去形 saw を使います。"
+  },
+  {
+    "id": "gx0014",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "過去形",
+    "question": "Yuki (　) her umbrella on the bus last Friday.",
+    "choices": [
+      "leaves",
+      "left",
+      "leaving",
+      "has left"
+    ],
+    "correctAnswer": "left",
+    "translation": "ユキは先週の金曜日にバスに傘を置き忘れました。",
+    "explanation": "last Friday はすでに終わった時点を示します。leave の過去形 left は、ここでは「置き忘れた」の意味です。"
+  },
+  {
+    "id": "gx0015",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "過去形・語順",
+    "question": "A: How old is this house? B: My grandfather (　) in 1985.",
+    "choices": [
+      "built its",
+      "did built it",
+      "built it",
+      "was built it"
+    ],
+    "correctAnswer": "built it",
+    "translation": "A：この家は建てられてから何年になりますか。 B：祖父が1985年に建てました。",
+    "explanation": "this house を受ける目的格は it です。1985年に起きたことなので、build の過去形 built をその前に置きます。"
+  },
+  {
+    "id": "gx0016",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "過去形・短い応答",
+    "question": "A: Did you find your keys yesterday? B: No, I (　). They were still missing this morning.",
+    "choices": [
+      "don't",
+      "wasn't",
+      "am not",
+      "didn't"
+    ],
+    "correctAnswer": "didn't",
+    "translation": "A：昨日、鍵は見つかりましたか。 B：いいえ。今朝も見つかっていませんでした。",
+    "explanation": "質問は Did で昨日のことをたずねています。否定の短い返事では No, I didn't. と答えます。"
+  },
+  {
+    "id": "gx0017",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "過去形・否定文",
+    "question": "I didn't (　) any milk this morning.",
+    "choices": [
+      "drink",
+      "drank",
+      "drinks",
+      "drunk"
+    ],
+    "correctAnswer": "drink",
+    "translation": "今朝は牛乳をまったく飲みませんでした。",
+    "explanation": "didn't が過去と否定を表すので、any milk の前には原形 drink を置きます。"
+  },
+  {
+    "id": "gx0018",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "過去形",
+    "question": "The children (　) a snowman last weekend.",
+    "choices": [
+      "make",
+      "made",
+      "making",
+      "makes"
+    ],
+    "correctAnswer": "made",
+    "translation": "子どもたちは先週末に雪だるまを作りました。",
+    "explanation": "last weekend は過去の時を示します。make a snowman の make を過去形にすると made です。"
+  },
+  {
+    "id": "gx0019",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "過去形・語順",
+    "question": "I got a postcard from my aunt last month. She (　) from Kyoto.",
+    "choices": [
+      "sent to me it",
+      "sent it me to",
+      "sent it to me",
+      "sent to it me"
+    ],
+    "correctAnswer": "sent it to me",
+    "translation": "先月、おばからはがきが届きました。おばは京都から私にはがきを送ってくれました。",
+    "explanation": "送った物を it で受け、相手を to me で表すと、sent it to me という語順になります。"
+  },
+  {
+    "id": "gx0020",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "過去形・語順",
+    "question": "A: What time did you get home last night? B: It was ten when (　).",
+    "choices": [
+      "we getting home",
+      "did we get home",
+      "we go home",
+      "we got home"
+    ],
+    "correctAnswer": "we got home",
+    "translation": "A：昨夜は何時に家に帰りましたか。 B：家に着いたときは10時でした。",
+    "explanation": "答えの when は「〜したとき」の意味です。when に続けて主語 we を置き、昨夜の出来事を動詞の過去形 got で表します。"
+  },
+  {
+    "id": "gx0021",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "過去形",
+    "question": "Tom (　) his leg during the game yesterday.",
+    "choices": [
+      "hurt",
+      "hurts",
+      "will hurt",
+      "is hurting"
+    ],
+    "correctAnswer": "hurt",
+    "translation": "トムは昨日の試合中に脚をけがしました。",
+    "explanation": "yesterday から過去の出来事だとわかります。hurt は原形と過去形が同じ形です。"
+  },
+  {
+    "id": "gx0022",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "過去形・疑問文",
+    "question": "A: When (　) to this town? B: Last April.",
+    "choices": [
+      "did your family moved",
+      "did your family move",
+      "does your family moved",
+      "your family did moved"
+    ],
+    "correctAnswer": "did your family move",
+    "translation": "A：ご家族はいつこの町に引っ越してきましたか。 B：去年の4月です。",
+    "explanation": "Last April と過去の時を答えています。When の後は did、主語 your family、動詞の原形 move の順です。"
+  },
+  {
+    "id": "gx0023",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "過去形・文脈",
+    "question": "Our team scored three goals last Saturday, and the other team scored only one. We (　).",
+    "choices": [
+      "lost the game",
+      "didn't play",
+      "won the game",
+      "didn't score a goal"
+    ],
+    "correctAnswer": "won the game",
+    "translation": "先週の土曜日、私たちのチームは3点を取り、相手チームは1点だけ取りました。私たちは試合に勝ちました。",
+    "explanation": "得点は3対1なので、自分たちのチームが勝ちました。先週の試合の結果を win の過去形 won で表します。"
+  },
+  {
+    "id": "gx0024",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "過去形",
+    "question": "I (　) very nervous before yesterday's speech.",
+    "choices": [
+      "were",
+      "am",
+      "has been",
+      "was"
+    ],
+    "correctAnswer": "was",
+    "translation": "昨日のスピーチの前、私はとても緊張していました。",
+    "explanation": "yesterday's speech の前の状態を表します。主語 I に対応する be 動詞の過去形は was です。"
+  },
+  {
+    "id": "gx0025",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在進行形",
+    "question": "Listen! Someone is (　) the piano next door.",
+    "choices": [
+      "playing",
+      "play",
+      "plays",
+      "played"
+    ],
+    "correctAnswer": "playing",
+    "translation": "聞いてください。隣で誰かがピアノを弾いています。",
+    "explanation": "Listen! が示すように、いま聞こえている音です。is に play の ing 形 playing を続けて進行中の動作を表します。"
+  },
+  {
+    "id": "gx0026",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在進行形",
+    "question": "Look! The children (　) running toward us.",
+    "choices": [
+      "is",
+      "are",
+      "do",
+      "have"
+    ],
+    "correctAnswer": "are",
+    "translation": "見てください。子どもたちがこちらに向かって走ってきています。",
+    "explanation": "子どもたちがいま走っているところです。主語 The children は複数なので are running になります。"
+  },
+  {
+    "id": "gx0027",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在進行形・疑問文",
+    "question": "A: What (　)? B: My notebook. I can't find it.",
+    "choices": [
+      "are you looking",
+      "you are looking for",
+      "are you looking for",
+      "do you looking for"
+    ],
+    "correctAnswer": "are you looking for",
+    "translation": "A：何を探しているのですか。 B：ノートです。見つからないんです。",
+    "explanation": "「〜を探す」は look for です。いま探しているものをたずねるので、What の後に are、you、looking for を置きます。"
+  },
+  {
+    "id": "gx0028",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "過去進行形",
+    "question": "At seven last night, we (　) dinner. We finished at seven thirty.",
+    "choices": [
+      "are having",
+      "have",
+      "will have",
+      "were having"
+    ],
+    "correctAnswer": "were having",
+    "translation": "昨夜7時、私たちは夕食を食べていました。7時半に食べ終わりました。",
+    "explanation": "7時半に食べ終わったので、昨夜7時には食事の途中でした。we に対応する were と having を組み合わせます。"
+  },
+  {
+    "id": "gx0029",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "過去進行形",
+    "question": "When I entered the room, my sister (　) sleeping.",
+    "choices": [
+      "was",
+      "is",
+      "were",
+      "did"
+    ],
+    "correctAnswer": "was",
+    "translation": "私が部屋に入ったとき、姉は眠っていました。",
+    "explanation": "entered が示す過去の時点で姉は眠っていました。My sister は単数なので was sleeping になります。"
+  },
+  {
+    "id": "gx0030",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "過去進行形・疑問文",
+    "question": "A: What (　) when the lights went out? B: I was reading a book.",
+    "choices": [
+      "you were doing",
+      "were you doing",
+      "did you doing",
+      "you did doing"
+    ],
+    "correctAnswer": "were you doing",
+    "translation": "A：明かりが消えたとき、何をしていましたか。 B：本を読んでいました。",
+    "explanation": "明かりが消えた時点で何をしていたかを聞いています。What の後に were、主語 you、doing を置きます。"
+  },
+  {
+    "id": "gx0031",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "未来・will",
+    "question": "The train will (　) at platform 3.",
+    "choices": [
+      "stops",
+      "stopped",
+      "stop",
+      "stopping"
+    ],
+    "correctAnswer": "stop",
+    "translation": "電車は3番ホームに停車します。",
+    "explanation": "will でこの先の運行を表します。will の後の動詞は原形なので stop を使います。"
+  },
+  {
+    "id": "gx0032",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "未来・予定",
+    "question": "A: What are you going to do tomorrow? B: (　) a cake for my sister.",
+    "choices": [
+      "I going to make",
+      "I'm going to making",
+      "I'm go to make",
+      "I'm going to make"
+    ],
+    "correctAnswer": "I'm going to make",
+    "translation": "A：明日は何をする予定ですか。 B：姉のためにケーキを作る予定です。",
+    "explanation": "明日の予定を be going to で答えます。I に対応する am を短縮して I'm とし、to の後は原形 make です。"
+  },
+  {
+    "id": "gx0033",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "依頼・will",
+    "question": "A: (　) with this box, please? B: Sure. Where do you want me to put it?",
+    "choices": [
+      "Will you help me",
+      "Will you to help me",
+      "Will you helping me",
+      "Will you helped me"
+    ],
+    "correctAnswer": "Will you help me",
+    "translation": "A：この箱を運ぶのを手伝ってくれますか。 B：もちろん。どこに置けばいいですか。",
+    "explanation": "相手への依頼は Will you + 動詞の原形 ...? で表せます。help me with this box で「この箱のことで私を手伝う」の意味です。"
+  },
+  {
+    "id": "gx0034",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "未来・予定と代名詞",
+    "question": "They don't have an art club at school now, but they are going to (　) next month.",
+    "choices": [
+      "start ones",
+      "start one",
+      "start them",
+      "start its"
+    ],
+    "correctAnswer": "start one",
+    "translation": "彼らの学校には今、美術部がありませんが、来月は美術部を作る予定です。",
+    "explanation": "今は美術部がなく、新しく一つ作る予定です。an art club を指す one を、be going to に続く動詞 start の後に置きます。"
+  },
+  {
+    "id": "gx0035",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在進行形",
+    "question": "It (　) heavily outside right now.",
+    "choices": [
+      "was raining",
+      "will rain",
+      "is raining",
+      "have rained"
+    ],
+    "correctAnswer": "is raining",
+    "translation": "今、外では激しく雨が降っています。",
+    "explanation": "right now は今この瞬間を表します。雨を表す主語 it には is raining を使います。"
+  },
+  {
+    "id": "gx0036",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "過去進行形",
+    "question": "My brothers (　) a game when I called them. They stopped playing to talk to me.",
+    "choices": [
+      "are playing",
+      "will play",
+      "have played",
+      "were playing"
+    ],
+    "correctAnswer": "were playing",
+    "translation": "私が電話をかけたとき、兄たちはゲームをしていました。私と話すためにゲームを中断しました。",
+    "explanation": "電話がかかってきてゲームを中断したので、その時点ではゲームをしていました。複数の My brothers に合わせて were playing を使います。"
+  },
+  {
+    "id": "gx0037",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在完了・経験",
+    "question": "Have you ever (　) a dolphin?",
+    "choices": [
+      "seen",
+      "see",
+      "saw",
+      "seeing"
+    ],
+    "correctAnswer": "seen",
+    "translation": "イルカを見たことがありますか。",
+    "explanation": "Have you ever ...? は今までの経験をたずねる形です。see の過去分詞 seen を ever の後に置きます。"
+  },
+  {
+    "id": "gx0038",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・経験",
+    "question": "My sister has never (　) in her life. She always goes by train or bus.",
+    "choices": [
+      "took a plane",
+      "taken a plane",
+      "taking a plane",
+      "takes a plane"
+    ],
+    "correctAnswer": "taken a plane",
+    "translation": "姉はこれまで一度も飛行機に乗ったことがありません。いつも電車かバスで行きます。",
+    "explanation": "has never + 過去分詞で今までに一度も経験していないことを表します。take a plane の take は過去分詞 taken になります。"
+  },
+  {
+    "id": "gx0039",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・経験",
+    "question": "A: (　) have you watched this movie? B: Three times.",
+    "choices": [
+      "How soon",
+      "How long",
+      "How many times",
+      "How far"
+    ],
+    "correctAnswer": "How many times",
+    "translation": "A：この映画を何回見たことがありますか。 B：3回です。",
+    "explanation": "Three times は見た回数を答えています。現在完了の質問の先頭に How many times を置くと、今までの回数をたずねられます。"
+  },
+  {
+    "id": "gx0040",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・短い応答",
+    "question": "A: Has your father ever eaten sushi in another country? B: Yes, (　). He tried some in Brazil.",
+    "choices": [
+      "he does",
+      "he is",
+      "he was",
+      "he has"
+    ],
+    "correctAnswer": "he has",
+    "translation": "A：お父さんは外国でおすしを食べたことがありますか。 B：はい。ブラジルで食べたことがあります。",
+    "explanation": "Has で始まる現在完了の質問です。your father を he に置き換え、Yes, he has. と答えます。"
+  },
+  {
+    "id": "gx0041",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・経験",
+    "question": "We (　) such a big tree before. It's bigger than any of the trees near our school.",
+    "choices": [
+      "have never seen",
+      "has never seen",
+      "have never saw",
+      "never have see"
+    ],
+    "correctAnswer": "have never seen",
+    "translation": "私たちはこれほど大きな木を見たことがありません。学校の近くにあるどの木よりも大きいです。",
+    "explanation": "今まで見たことがないという経験を表します。主語 We に have を使い、never と see の過去分詞 seen を続けます。"
+  },
+  {
+    "id": "gx0042",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在完了・経験",
+    "question": "Have you ever (　) a letter in English?",
+    "choices": [
+      "write",
+      "written",
+      "wrote",
+      "writing"
+    ],
+    "correctAnswer": "written",
+    "translation": "英語で手紙を書いたことがありますか。",
+    "explanation": "Have you ever ...? で「今までに〜したことがありますか」とたずねます。write の過去分詞は written です。"
+  },
+  {
+    "id": "gx0043",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在完了・経験",
+    "question": "Mika has (　) Canada once.",
+    "choices": [
+      "been for",
+      "went to",
+      "been to",
+      "been from"
+    ],
+    "correctAnswer": "been to",
+    "translation": "ミカはカナダに1回行ったことがあります。",
+    "explanation": "has been to + 場所で「〜へ行ったことがある」という経験を表します。once は「1回」の意味です。"
+  },
+  {
+    "id": "gx0044",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・経験",
+    "question": "I've been camping before, but (　) in a tent. I always sleep in the car.",
+    "choices": [
+      "I'm never sleep",
+      "I've never sleep",
+      "I never have sleep",
+      "I've never slept"
+    ],
+    "correctAnswer": "I've never slept",
+    "translation": "キャンプをしたことはありますが、テントで寝たことはありません。いつも車の中で寝ます。",
+    "explanation": "but の後で、テントで寝た経験が一度もないことを表します。I have の短縮形 I've に never と sleep の過去分詞 slept を続けます。"
+  },
+  {
+    "id": "gx0045",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・短い応答",
+    "question": "A: Have you ever met a famous singer? B: No, (　).",
+    "choices": [
+      "I haven't",
+      "I don't",
+      "I wasn't",
+      "I'm not"
+    ],
+    "correctAnswer": "I haven't",
+    "translation": "A：有名な歌手に会ったことがありますか。 B：いいえ、ありません。",
+    "explanation": "Have you ...? という経験の質問に否定で答えるので、No, I haven't. を使います。"
+  },
+  {
+    "id": "gx0046",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "現在完了・経験の文脈",
+    "question": "He rides his bike in the park every Sunday, but he always walks to school. He has never ridden his bike (　).",
+    "choices": [
+      "on Sundays",
+      "to school",
+      "in the park",
+      "anywhere"
+    ],
+    "correctAnswer": "to school",
+    "translation": "彼は毎週日曜日に公園で自転車に乗りますが、学校にはいつも歩いて行きます。自転車で学校に行ったことはありません。",
+    "explanation": "自転車には公園で乗っていますが、通学はいつも徒歩です。has never ridden his bike に to school を続けると、自転車で通学した経験がないことを表せます。"
+  },
+  {
+    "id": "gx0047",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・経験の回数",
+    "question": "My parents first came to this museum in May, and today's visit is their second. They have visited this museum (　).",
+    "choices": [
+      "once",
+      "three times",
+      "twice",
+      "four times"
+    ],
+    "correctAnswer": "twice",
+    "translation": "両親がこの博物館に初めて来たのは5月で、今日は2回目です。両親はこの博物館に2回来たことがあります。",
+    "explanation": "最初の来館と今日の来館を合わせると2回です。経験の回数を表す twice を文末に置きます。"
+  },
+  {
+    "id": "gx0048",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在完了・経験",
+    "question": "She has never (　) a meal for ten people.",
+    "choices": [
+      "cook",
+      "cooks",
+      "cooking",
+      "cooked"
+    ],
+    "correctAnswer": "cooked",
+    "translation": "彼女は10人分の食事を作ったことがありません。",
+    "explanation": "これまでに一度もしたことがないという経験です。has never に cook の過去分詞 cooked を続けます。"
+  },
+  {
+    "id": "gx0049",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・継続",
+    "question": "We moved to Osaka three years ago and still live here. We have lived in Osaka (　).",
+    "choices": [
+      "for three years",
+      "for less than a year",
+      "since we moved away",
+      "for more than five years"
+    ],
+    "correctAnswer": "for three years",
+    "translation": "私たちは3年前に大阪に引っ越して、今もここに住んでいます。大阪に住んで3年になります。",
+    "explanation": "引っ越しから今までの期間は3年間です。継続を表す have lived に for three years を続けます。"
+  },
+  {
+    "id": "gx0050",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在完了・継続",
+    "question": "He has studied French (　) last April.",
+    "choices": [
+      "for",
+      "since",
+      "during",
+      "within"
+    ],
+    "correctAnswer": "since",
+    "translation": "彼は去年の4月からフランス語を勉強しています。",
+    "explanation": "last April は勉強を始めた時点です。その時点から今までの継続を表すには since を使います。"
+  },
+  {
+    "id": "gx0051",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・継続",
+    "question": "A: How long have you had this camera? B: (　). I got it six months ago as a birthday gift.",
+    "choices": [
+      "Since six months",
+      "At six months",
+      "For six months",
+      "On six months"
+    ],
+    "correctAnswer": "For six months",
+    "translation": "A：このカメラを手に入れてどのくらいになりますか。 B：半年です。半年前に誕生日のプレゼントとしてもらいました。",
+    "explanation": "How long は今までの長さを聞いています。six months は「6か月間」という期間なので For six months と答えます。"
+  },
+  {
+    "id": "gx0052",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "現在完了・継続",
+    "question": "My aunt started working here in 2018. She still works here. She (　).",
+    "choices": [
+      "worked here until 2018",
+      "hasn't worked here since 2018",
+      "started working here after 2018",
+      "has worked here since 2018"
+    ],
+    "correctAnswer": "has worked here since 2018",
+    "translation": "おばは2018年にここで働き始めました。今もここで働いています。おばは2018年からずっとここで働いています。",
+    "explanation": "2018年に始めた仕事を今も続けています。has worked で継続、since 2018 でその開始時点を表せます。"
+  },
+  {
+    "id": "gx0053",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・継続",
+    "question": "They (　) friends for a long time and still see each other every week.",
+    "choices": [
+      "have been",
+      "has been",
+      "are been",
+      "have had"
+    ],
+    "correctAnswer": "have been",
+    "translation": "彼らは長い間ずっと友達で、今も毎週会っています。",
+    "explanation": "for a long time と still から、長く続いている関係だとわかります。主語 They に対応する have と be の過去分詞 been を使います。"
+  },
+  {
+    "id": "gx0054",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・継続",
+    "question": "I have known her (　) I was in elementary school.",
+    "choices": [
+      "during",
+      "since",
+      "within",
+      "throughout"
+    ],
+    "correctAnswer": "since",
+    "translation": "私は小学生のころから彼女を知っています。",
+    "explanation": "I was in elementary school は、知り合った時期を示す節です。since は節も取ることができ、その時期から今への継続を示します。"
+  },
+  {
+    "id": "gx0055",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・継続の疑問文",
+    "question": "A: How long (　) in this city? B: Since 2020.",
+    "choices": [
+      "have lived you",
+      "do you lived",
+      "have you lived",
+      "have you live"
+    ],
+    "correctAnswer": "have you lived",
+    "translation": "A：この市にはどのくらい住んでいますか。 B：2020年からです。",
+    "explanation": "Since 2020 は住み始めた時点を答えています。今までどのくらい住んでいるかを聞くため、How long の後は have、you、lived の順です。"
+  },
+  {
+    "id": "gx0056",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在完了・継続",
+    "question": "My brother has (　) this watch since his birthday.",
+    "choices": [
+      "have",
+      "has",
+      "having",
+      "had"
+    ],
+    "correctAnswer": "had",
+    "translation": "弟は誕生日からずっとこの腕時計を持っています。",
+    "explanation": "since his birthday は、腕時計を持つようになった時点です。has の後に have の過去分詞 had を置くと、今も持っていることを表せます。"
+  },
+  {
+    "id": "gx0057",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "現在完了・過去形の対比",
+    "question": "We have used this room for two weeks. We (　) it two weeks ago.",
+    "choices": [
+      "started using",
+      "have started using",
+      "start using",
+      "did started using"
+    ],
+    "correctAnswer": "started using",
+    "translation": "私たちはこの部屋を2週間使っています。使い始めたのは2週間前です。",
+    "explanation": "for two weeks は現在までの期間を示します。two weeks ago は使い始めた過去の時点を指すので、2文目は過去形 started を使います。"
+  },
+  {
+    "id": "gx0058",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・継続",
+    "question": "Aya got sick on Monday, and she is still sick today. She has been sick (　).",
+    "choices": [
+      "for Monday",
+      "since Monday",
+      "until Monday",
+      "next Monday"
+    ],
+    "correctAnswer": "since Monday",
+    "translation": "アヤは月曜日に体調を崩し、今日もまだ具合が悪いです。彼女は月曜日からずっと具合が悪いです。",
+    "explanation": "今も続く状態の始まりを示すので、since Monday（月曜日から）を使う。期間の長さには for を使う。"
+  },
+  {
+    "id": "gx0059",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・継続",
+    "question": "Mr. Green started teaching music ten years ago. He still teaches it. He (　) music for ten years.",
+    "choices": [
+      "has taught",
+      "has just started teaching",
+      "has teach",
+      "will teach"
+    ],
+    "correctAnswer": "has taught",
+    "translation": "グリーン先生は10年前に音楽を教え始めました。今も教えています。彼は10年間ずっと音楽を教えています。",
+    "explanation": "10年前から今まで続くことは has taught で表せる。for ten years は続いた期間の長さを示す。"
+  },
+  {
+    "id": "gx0060",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "現在完了・継続",
+    "question": "I first heard this song at the school festival. It is still my favorite song. I have liked it (　).",
+    "choices": [
+      "before I first heard it",
+      "for the first time",
+      "since I first heard it",
+      "until I first heard it"
+    ],
+    "correctAnswer": "since I first heard it",
+    "translation": "この曲を初めて聞いたのは学校祭でした。今でもいちばん好きな曲です。私は初めて聞いたときからずっとこの曲が好きです。",
+    "explanation": "since の後ろには文も置ける。ここでは I first heard it が、その曲を好きになった時点を示す。"
+  },
+  {
+    "id": "gx0061",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "My younger brother can come out and play now. He (　) his homework.",
+    "choices": [
+      "hasn't finished",
+      "will finish soon",
+      "has just started",
+      "has just finished"
+    ],
+    "correctAnswer": "has just finished",
+    "translation": "弟はもう外に出て遊べます。ちょうど宿題を終えたところです。",
+    "explanation": "今は遊べるという状況から、宿題が終わったと分かる。has just finished は「ちょうど終えたところ」を表す。"
+  },
+  {
+    "id": "gx0062",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在完了・完了",
+    "question": "We need to lock the door before we leave. Have you locked it (　)?",
+    "choices": [
+      "yet",
+      "tomorrow",
+      "ago",
+      "last night"
+    ],
+    "correctAnswer": "yet",
+    "translation": "出かける前にドアに鍵をかける必要があります。もう鍵をかけましたか。",
+    "explanation": "「もう済んだか」を尋ねる現在完了の疑問文では、文末に yet を置ける。"
+  },
+  {
+    "id": "gx0063",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "I can't find my wallet anywhere. I (　) it.",
+    "choices": [
+      "won't lose",
+      "have lost",
+      "haven't lost",
+      "have just found"
+    ],
+    "correctAnswer": "have lost",
+    "translation": "財布がどこにも見当たりません。なくしてしまいました。",
+    "explanation": "have lost は「なくした結果、今も手元にない」ことを表す。have just found だと「今見つけたところ」という意味になる。"
+  },
+  {
+    "id": "gx0064",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "A: Please wash the dishes before dinner. B: (　) They're all clean now.",
+    "choices": [
+      "I haven't washed them yet.",
+      "I've already put the dirty dishes in the sink.",
+      "I'll wash them after dinner.",
+      "I've already washed them."
+    ],
+    "correctAnswer": "I've already washed them.",
+    "translation": "A：夕食の前にお皿を洗ってね。B：もう洗ったよ。今は全部きれいだよ。",
+    "explanation": "洗い終わっていて今は全部きれいなので、I've already washed them. が合う。already は「もう、すでに」を表す。"
+  },
+  {
+    "id": "gx0065",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "A: Can we still catch the train? B: No. (　) It left while we were buying our tickets.",
+    "choices": [
+      "It has just arrived.",
+      "It hasn't come yet.",
+      "It has just left.",
+      "It will leave in ten minutes."
+    ],
+    "correctAnswer": "It has just left.",
+    "translation": "A：まだ電車に間に合う？ B：ううん。たった今、出たところだよ。切符を買っている間に出発したよ。",
+    "explanation": "has just left は「たった今出発したところ」を表す。切符を買っている間に出発したので、もうその電車には乗れない。"
+  },
+  {
+    "id": "gx0066",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "Our new teacher starts next week. We don't know what she looks like because we (　).",
+    "choices": [
+      "have just met her",
+      "haven't met her yet",
+      "met her yesterday",
+      "have already met her"
+    ],
+    "correctAnswer": "haven't met her yet",
+    "translation": "新しい先生は来週から着任します。私たちはまだ会っていないので、どんな顔をしているか分かりません。",
+    "explanation": "今までに会っていないので、haven't met her yet が合う。否定文の文末の yet は「まだ」を表す。"
+  },
+  {
+    "id": "gx0067",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "A: (　) B: Yes, he has. I looked in his room, and it's clean now.",
+    "choices": [
+      "Is Ken cleaning his room now?",
+      "Will Ken clean his room today?",
+      "Has Ken cleaned his room yet?",
+      "Did Ken clean his room last night?"
+    ],
+    "correctAnswer": "Has Ken cleaned his room yet?",
+    "translation": "A：ケンはもう部屋を掃除した？ B：うん、したよ。部屋をのぞいたけど、今はきれいだよ。",
+    "explanation": "Yes, he has. は Has Ken ...? への応答。今の部屋の状態とつながる「掃除を済ませたか」を現在完了で尋ねている。"
+  },
+  {
+    "id": "gx0068",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "Dad is taking off his shoes at the door. He has (　) come home.",
+    "choices": [
+      "yet",
+      "ago",
+      "tomorrow",
+      "just"
+    ],
+    "correctAnswer": "just",
+    "translation": "お父さんは玄関で靴を脱いでいます。たった今、帰宅したところです。",
+    "explanation": "直前の出来事には has と過去分詞 come の間に just を置き、has just come home とする。"
+  },
+  {
+    "id": "gx0069",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "現在完了・完了",
+    "question": "A: Please send the email to our coach now. B: (　) I sent it at three.",
+    "choices": [
+      "I've already sent it.",
+      "I haven't sent it yet.",
+      "I've already deleted it without sending it.",
+      "I'll send it later."
+    ],
+    "correctAnswer": "I've already sent it.",
+    "translation": "A：今、コーチにメールを送ってくれる？ B：もう送ったよ。3時に送ったよ。",
+    "explanation": "I've already sent it. は送信が済んでいる今の状況を伝える。具体的に送った時刻を述べる次の文では過去形 sent を使う。"
+  },
+  {
+    "id": "gx0070",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "We can go outside without our umbrellas now because the rain (　).",
+    "choices": [
+      "has stopped",
+      "hasn't stopped yet",
+      "will stop soon",
+      "has just started"
+    ],
+    "correctAnswer": "has stopped",
+    "translation": "もう傘を持たずに外に出られます。雨がやんだからです。",
+    "explanation": "今は傘がいらないので、雨はすでにやんでいる。has stopped は現在につながる結果を表す。"
+  },
+  {
+    "id": "gx0071",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "現在完了・完了",
+    "question": "Mina's lunch is still in her bag. She hasn't eaten it (　).",
+    "choices": [
+      "already",
+      "yet",
+      "tomorrow",
+      "ago"
+    ],
+    "correctAnswer": "yet",
+    "translation": "ミナのお昼ごはんはまだかばんの中にあります。彼女はまだ食べていません。",
+    "explanation": "haven't や hasn't を使う否定文の文末の yet は「まだ」を表す。"
+  },
+  {
+    "id": "gx0072",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "現在完了・完了",
+    "question": "Someone is at the door. It's our guests! They (　).",
+    "choices": [
+      "will arrive next week",
+      "haven't arrived yet",
+      "have just arrived",
+      "have just gone home"
+    ],
+    "correctAnswer": "have just arrived",
+    "translation": "玄関に誰かがいます。お客さんです。たった今着いたところです。",
+    "explanation": "玄関にいる客は今着いたばかりなので、They have just arrived. が合う。主語 They に合わせて have を使う。"
+  },
+  {
+    "id": "gx0073",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "受動態",
+    "question": "Grandma made these cakes this morning. The cakes (　) this morning.",
+    "choices": [
+      "will be made by Grandma",
+      "made Grandma",
+      "are made by Grandma every day",
+      "were made by Grandma"
+    ],
+    "correctAnswer": "were made by Grandma",
+    "translation": "おばあちゃんが今朝、これらのケーキを作りました。ケーキは今朝、おばあちゃんによって作られました。",
+    "explanation": "同じ出来事をケーキを主語にして表すと、過去の受動態 were made になる。by Grandma が作った人を示す。"
+  },
+  {
+    "id": "gx0074",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "受動態",
+    "question": "At the end of each school day, the students clean this room. This room (　) by the students every day.",
+    "choices": [
+      "is cleaning",
+      "is cleaned",
+      "are cleaned",
+      "cleans"
+    ],
+    "correctAnswer": "is cleaned",
+    "translation": "毎日、学校が終わると生徒たちはこの教室を掃除します。この教室は毎日、生徒たちが掃除しています。",
+    "explanation": "習慣を表すので現在形にする。掃除される教室が主語で単数のため、受動態は is cleaned になる。"
+  },
+  {
+    "id": "gx0075",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "受動態",
+    "question": "A: Did someone send the letters yesterday? B: Yes, (　).",
+    "choices": [
+      "they were sent in the morning",
+      "they were sent last week",
+      "they'll be sent tomorrow",
+      "they weren't sent yesterday"
+    ],
+    "correctAnswer": "they were sent in the morning",
+    "translation": "A：昨日、誰かが手紙を送ったの？ B：うん、朝に送ったよ。",
+    "explanation": "手紙は送る側ではなく送られる側なので、they were sent とする。昨日の出来事を受け、be 動詞は過去形の were。"
+  },
+  {
+    "id": "gx0076",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "受動態",
+    "question": "People in many countries sing that song. That song (　) in many countries.",
+    "choices": [
+      "will be sung for the first time",
+      "isn't sung",
+      "is sung",
+      "sings"
+    ],
+    "correctAnswer": "is sung",
+    "translation": "多くの国の人々があの歌を歌います。あの歌は多くの国で歌われています。",
+    "explanation": "歌われるものを主語にし、現在の受動態 is sung を使う。sung は sing の過去分詞。"
+  },
+  {
+    "id": "gx0077",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "受動態",
+    "question": "Before 2005, people couldn't visit the museum. In 2005, it (　), and everyone could go inside.",
+    "choices": [
+      "was turned into a private home",
+      "will be open to the public",
+      "was closed to the public",
+      "was opened to the public"
+    ],
+    "correctAnswer": "was opened to the public",
+    "translation": "2005年より前は、その博物館を見学できませんでした。2005年に一般公開され、誰でも入れるようになりました。",
+    "explanation": "一般の人が初めて入れるようになったことを was opened to the public で表す。特定の過去の年なので was を使う。"
+  },
+  {
+    "id": "gx0078",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "受動態",
+    "question": "A young writer wrote the story. The story was written (　) a young writer.",
+    "choices": [
+      "from",
+      "during",
+      "into",
+      "by"
+    ],
+    "correctAnswer": "by",
+    "translation": "若い作家がその物語を書きました。その物語は若い作家が書いたものです。",
+    "explanation": "受動態で「誰がしたか」を伝える場合は、by の後ろに人を置く。ここでは a young writer が書いた人。"
+  },
+  {
+    "id": "gx0079",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "受動態",
+    "question": "Every night, a worker turns off the lights at ten. The lights (　) at ten every night.",
+    "choices": [
+      "were first turned off yesterday",
+      "are turned on",
+      "are turned off",
+      "turn the worker off"
+    ],
+    "correctAnswer": "are turned off",
+    "translation": "毎晩10時に係員が照明を消します。照明は毎晩10時に消されます。",
+    "explanation": "turn off は「消す」。照明が消されることを表す現在の受動態は are turned off。"
+  },
+  {
+    "id": "gx0080",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "受動態",
+    "question": "When we make these bags, we cut up old clothes and sew the pieces together. The bags are made (　).",
+    "choices": [
+      "from old clothes",
+      "into old clothes",
+      "by old clothes",
+      "from new paper"
+    ],
+    "correctAnswer": "from old clothes",
+    "translation": "このかばんを作るときは、古着を裁断し、生地を縫い合わせます。このかばんは古着でできています。",
+    "explanation": "古着は作り手ではなく、加工して使う材料なので from old clothes が合う。"
+  },
+  {
+    "id": "gx0081",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "受動態",
+    "question": "A ball hit the window, and the glass fell to the floor. The window (　).",
+    "choices": [
+      "was cleaned with the ball",
+      "was broken by the ball",
+      "broke the ball",
+      "was opened before the ball hit it"
+    ],
+    "correctAnswer": "was broken by the ball",
+    "translation": "ボールが窓に当たり、ガラスが床に落ちました。窓はボールで割れました。",
+    "explanation": "割れたのは窓なので、窓を主語にして was broken を使う。by the ball は窓が割れた原因を示す。"
+  },
+  {
+    "id": "gx0082",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "受動態",
+    "question": "Teachers give Japanese lessons at this school. Students can learn Japanese there because it (　) at the school.",
+    "choices": [
+      "is taught",
+      "isn't taught",
+      "can only be learned at another school",
+      "teaches Japanese teachers"
+    ],
+    "correctAnswer": "is taught",
+    "translation": "この学校の先生たちは日本語を教えています。この学校では日本語の授業があるので、生徒たちは日本語を学べます。",
+    "explanation": "it は Japanese を指す。日本語は教えられる内容なので、受動態の is taught が合う。"
+  },
+  {
+    "id": "gx0083",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "受動態",
+    "question": "A: Did you take these photos after you came home? B: No, (　). We took them on the trip.",
+    "choices": [
+      "they will be taken during our next trip",
+      "they were taken before the trip",
+      "they were taken during the trip",
+      "they were taken at home after the trip"
+    ],
+    "correctAnswer": "they were taken during the trip",
+    "translation": "A：この写真は帰ってきてから撮ったの？ B：ううん、旅行中に撮ったんだよ。旅先で撮った写真だよ。",
+    "explanation": "写真は撮られるものなので they were taken とする。on the trip と同じ時期を示すのは during the trip。"
+  },
+  {
+    "id": "gx0084",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "受動態",
+    "question": "The book was first written in Japanese. A translator made a French version last year. It was translated (　) French last year.",
+    "choices": [
+      "by",
+      "at",
+      "from",
+      "into"
+    ],
+    "correctAnswer": "into",
+    "translation": "その本はもともと日本語で書かれました。昨年、翻訳者がフランス語版を作りました。その本は昨年フランス語に翻訳されました。",
+    "explanation": "翻訳先の言語は into で示す。フランス語は翻訳先なので translated into French が合う。"
+  },
+  {
+    "id": "gx0085",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "助動詞",
+    "question": "The rule says everyone in the car needs a seat belt. You (　) wear yours, too.",
+    "choices": [
+      "must not",
+      "must",
+      "don't have to",
+      "aren't allowed to"
+    ],
+    "correctAnswer": "must",
+    "translation": "車に乗る人は全員、シートベルトを着ける決まりです。あなたも自分のシートベルトを着けなくてはいけません。",
+    "explanation": "全員が着ける決まりなので、必要なことを表す must が合う。must not は禁止を表す。"
+  },
+  {
+    "id": "gx0086",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "助動詞",
+    "question": "My older brother (　) very fast. He always wins his swimming races.",
+    "choices": [
+      "can swim",
+      "can't swim",
+      "can run but can't swim",
+      "couldn't swim and still can't"
+    ],
+    "correctAnswer": "can swim",
+    "translation": "兄はとても速く泳げます。水泳のレースではいつも勝ちます。",
+    "explanation": "いつも水泳のレースで勝つことから、泳ぐ力を表す can swim が合う。can の後ろは動詞の原形。"
+  },
+  {
+    "id": "gx0087",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "助動詞",
+    "question": "A: I don't eat many vegetables. What can I do to eat better? B: (　) Try adding some to your lunch.",
+    "choices": [
+      "You can't have vegetables for lunch.",
+      "You should eat fewer vegetables.",
+      "You should eat more vegetables.",
+      "You must stop eating vegetables."
+    ],
+    "correctAnswer": "You should eat more vegetables.",
+    "translation": "A：野菜をあまり食べないんだ。食生活を良くするにはどうすればいい？ B：もっと野菜を食べるといいよ。お昼ごはんに野菜を足してみて。",
+    "explanation": "相談に対し、野菜を増やすことを勧めている。should eat more vegetables は「もっと野菜を食べるとよい」という助言。"
+  },
+  {
+    "id": "gx0088",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "助動詞",
+    "question": "The sign next to the painting says, “No touching.” You (　).",
+    "choices": [
+      "have to touch the painting",
+      "should touch the painting",
+      "can touch the painting if nobody is watching",
+      "must not touch the painting"
+    ],
+    "correctAnswer": "must not touch the painting",
+    "translation": "絵の横の札に「手を触れないでください」と書いてあります。その絵に触ってはいけません。",
+    "explanation": "札は絵に触れることを禁止している。must not touch は「触ってはいけない」を表す。"
+  },
+  {
+    "id": "gx0089",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "助動詞",
+    "question": "A: My hands are full. (　) B: Sure. I'll open it for you.",
+    "choices": [
+      "Do I have to open the door myself?",
+      "Could you open the door for me?",
+      "Would you like me to carry that for you?",
+      "Could I close the door now?"
+    ],
+    "correctAnswer": "Could you open the door for me?",
+    "translation": "A：両手がふさがっています。ドアを開けてもらえますか。B：もちろん。開けますよ。",
+    "explanation": "両手がふさがっている人が相手にドアを開けてほしい場面。Could you ...? で相手に丁寧に頼める。"
+  },
+  {
+    "id": "gx0090",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "助動詞",
+    "question": "The first bus leaves at six tomorrow. I need to catch it, so (　).",
+    "choices": [
+      "I have to get up early",
+      "I don't have to get up early",
+      "I can sleep until eight",
+      "I must stay in bed until noon"
+    ],
+    "correctAnswer": "I have to get up early",
+    "translation": "明日の始発バスは6時に出ます。そのバスに乗る必要があるので、早起きしなくてはいけません。",
+    "explanation": "6時のバスに乗るには早起きが必要なので、have to get up early が合う。"
+  },
+  {
+    "id": "gx0091",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "助動詞",
+    "question": "A: Emily is free today. Does that mean she isn't allowed to work? B: No. It just means she (　).",
+    "choices": [
+      "must not work today",
+      "has to work today",
+      "will never work again",
+      "doesn't have to work today"
+    ],
+    "correctAnswer": "doesn't have to work today",
+    "translation": "A：エミリーは今日休みなんだね。今日は働いてはいけないってこと？ B：ううん。今日は働く必要がないってだけだよ。",
+    "explanation": "doesn't have to は「〜する必要がない」を表す。禁止を表す must not とは意味が異なる。"
+  },
+  {
+    "id": "gx0092",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "助動詞",
+    "question": "A: I don't know this word. (　) B: Yes, of course. My dictionary is on the desk.",
+    "choices": [
+      "Do you have to use my dictionary?",
+      "May I use your dictionary?",
+      "Must I buy you a dictionary?",
+      "Can you write the word in your dictionary?"
+    ],
+    "correctAnswer": "May I use your dictionary?",
+    "translation": "A：この単語が分かりません。あなたの辞書を使ってもいいですか。B：もちろん。私の辞書は机の上にあります。",
+    "explanation": "May I ...? は自分が何かをしてよいか、相手に許可を求める表現。ここでは辞書を使う許可を求めている。"
+  },
+  {
+    "id": "gx0093",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "助動詞",
+    "question": "A: Can I go out in just a T-shirt? B: It's below zero outside. You (　).",
+    "choices": [
+      "had better leave your coat at home",
+      "must take off your coat before you go out",
+      "had better wear a coat",
+      "aren't allowed to wear a coat"
+    ],
+    "correctAnswer": "had better wear a coat",
+    "translation": "A：Tシャツ1枚で出かけてもいい？ B：外は氷点下だよ。コートを着たほうがいいよ。",
+    "explanation": "氷点下なのでコートを着るよう強く勧めている。had better の後ろには wear のような動詞の原形を置く。"
+  },
+  {
+    "id": "gx0094",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "助動詞",
+    "question": "A: What would you like to drink? B: (　) A: Of course. One cup of tea coming up.",
+    "choices": [
+      "I'd like some tea, please.",
+      "I'd like you to drink the tea for me.",
+      "I wouldn't like any tea, thank you.",
+      "I'd like something to eat."
+    ],
+    "correctAnswer": "I'd like some tea, please.",
+    "translation": "A：お飲み物は何にしますか。B：紅茶をお願いします。A：かしこまりました。紅茶を1杯お持ちします。",
+    "explanation": "I'd like は I would like の短縮形で、希望を丁寧に伝える。店員が紅茶を出すと答えているので、紅茶を頼む文が合う。"
+  },
+  {
+    "id": "gx0095",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "助動詞",
+    "question": "The game isn't online now, but it will be online tomorrow. We (　) tomorrow.",
+    "choices": [
+      "will have to go to the stadium to see it",
+      "could watch it online yesterday",
+      "won't be able to watch it online",
+      "will be able to watch it online"
+    ],
+    "correctAnswer": "will be able to watch it online",
+    "translation": "試合は今はインターネットで見られませんが、明日は配信されます。私たちは明日、インターネットでその試合を見られます。",
+    "explanation": "明日になれば見られるので、未来に可能になることを表す will be able to watch が合う。"
+  },
+  {
+    "id": "gx0096",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "助動詞",
+    "question": "A: We need a place to meet before our trip. (　) B: Good idea. Let's meet at the station at nine.",
+    "choices": [
+      "Did we meet at the station yesterday?",
+      "Can you tell me where the station is?",
+      "Shall we meet at the station?",
+      "Should I wait for you at home?"
+    ],
+    "correctAnswer": "Shall we meet at the station?",
+    "translation": "A：旅行に出る前の待ち合わせ場所を決めよう。駅で待ち合わせない？ B：いいね。9時に駅で会おう。",
+    "explanation": "Shall we ...? は一緒に何かをしようと提案するときに使う。相手も駅で会うことに賛成している。"
+  },
+  {
+    "id": "gx0097",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "My room is a mess. I'll have time to put everything away this afternoon, so I've decided (　).",
+    "choices": [
+      "not to clean it until next week",
+      "to clean it this afternoon",
+      "to clean it yesterday",
+      "that it's already clean"
+    ],
+    "correctAnswer": "to clean it this afternoon",
+    "translation": "部屋が散らかっています。今日の午後なら物を片づける時間があるので、そのときに部屋を片づけることにしました。",
+    "explanation": "decide to には決めた行動が続く。部屋が散らかっていて今日の午後に時間があるので、その時間に片づける文が合う。"
+  },
+  {
+    "id": "gx0098",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "She wants to work with sick people in a hospital. She hopes (　) a nurse someday.",
+    "choices": [
+      "will become",
+      "to become",
+      "becoming",
+      "become"
+    ],
+    "correctAnswer": "to become",
+    "translation": "彼女は病院で患者さんに関わる仕事をしたいと思っています。いつか看護師になりたいと思っています。",
+    "explanation": "hope の後ろに自分がしたいことを続けるなら、hope to ＋動詞の原形を使う。"
+  },
+  {
+    "id": "gx0099",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "A: When are you going to visit your cousins? B: (　) We have tickets for the first Sunday of next month.",
+    "choices": [
+      "We visited them last month.",
+      "We plan to visit them next year.",
+      "We plan to visit them next month.",
+      "They plan to visit us next month."
+    ],
+    "correctAnswer": "We plan to visit them next month.",
+    "translation": "A：いついとこたちに会いに行くの？ B：来月、会いに行く予定だよ。来月の第1日曜日の切符を持っているよ。",
+    "explanation": "plan to visit は「会いに行く予定だ」を表す。切符の日付から next month が合い、訪ねるのは We の側。"
+  },
+  {
+    "id": "gx0100",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "A: Why did he go to the store? B: (　) We didn't have any eggs at home.",
+    "choices": [
+      "To buy some eggs.",
+      "Before we ran out of eggs.",
+      "After he ate lunch.",
+      "To sell our eggs."
+    ],
+    "correctAnswer": "To buy some eggs.",
+    "translation": "A：なぜ彼はお店に行ったの？ B：卵を買うためだよ。家に卵がなかったんだ。",
+    "explanation": "Why ...? で尋ねた目的に、不定詞の To buy ... で答えている。家に卵がなかったので、買うことが目的。"
+  },
+  {
+    "id": "gx0101",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "The first train leaves at six. I got up at five (　).",
+    "choices": [
+      "because the first train leaves at noon",
+      "after the first train left",
+      "to miss the first train",
+      "to catch the first train"
+    ],
+    "correctAnswer": "to catch the first train",
+    "translation": "始発電車は6時に出ます。その電車に乗るために、私は5時に起きました。",
+    "explanation": "早起きの目的は始発電車に間に合うこと。to catch the first train は「始発電車に乗るために」を表す。"
+  },
+  {
+    "id": "gx0102",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "My younger brother wants (　) the guitar in our school band.",
+    "choices": [
+      "play",
+      "played",
+      "to play",
+      "playing"
+    ],
+    "correctAnswer": "to play",
+    "translation": "弟は学校のバンドでギターを弾きたいと思っています。",
+    "explanation": "want の後ろに本人がしたいことを続けるときは、want to ＋動詞の原形を使う。"
+  },
+  {
+    "id": "gx0103",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "Our school festival was on Saturday. The visitors wanted to see our students sing and dance, so they came (　).",
+    "choices": [
+      "because our school festival was canceled",
+      "to see our school festival",
+      "to see a film at another school",
+      "to join a soccer game at another school"
+    ],
+    "correctAnswer": "to see our school festival",
+    "translation": "私たちの学校祭は土曜日にありました。お客さんは生徒たちが歌ったり踊ったりするのを見たくて、学校祭を見に来ました。",
+    "explanation": "come の後ろの to see は「見るために」と、来た目的を示す。見たかったのは our school festival。"
+  },
+  {
+    "id": "gx0104",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "Our teacher wants the work by Friday. We need (　) it by then.",
+    "choices": [
+      "to finish",
+      "finish",
+      "to finishing",
+      "finished"
+    ],
+    "correctAnswer": "to finish",
+    "translation": "先生は金曜日までに課題を出してほしいと言っています。私たちはそれまでに終える必要があります。",
+    "explanation": "自分たちがする必要のある行動は、need to ＋動詞の原形で表す。"
+  },
+  {
+    "id": "gx0105",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "Grandma said, “Please call me tomorrow.” I said, “I will.” I (　).",
+    "choices": [
+      "asked her to call me tomorrow",
+      "promised never to call her again",
+      "said I called her yesterday",
+      "promised to call her tomorrow"
+    ],
+    "correctAnswer": "promised to call her tomorrow",
+    "translation": "おばあちゃんは「明日、電話してね」と言いました。私は「するよ」と答えました。明日、私から電話すると約束しました。",
+    "explanation": "電話するのは I なので、promised to call her が合う。promise to ＋動詞の原形で「〜すると約束する」を表す。"
+  },
+  {
+    "id": "gx0106",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "Before the age of seven, she couldn't play the piano. At seven, she (　). Now she can play many songs.",
+    "choices": [
+      "sold her piano and stopped taking lessons",
+      "learned to play the guitar instead",
+      "learned to play it",
+      "stopped playing it"
+    ],
+    "correctAnswer": "learned to play it",
+    "translation": "7歳になるまでは、彼女はピアノを弾けませんでした。7歳で弾けるようになりました。今はたくさんの曲を弾けます。",
+    "explanation": "learned to play は「練習や学習をして弾けるようになった」という意味。it は前の文の the piano を指す。"
+  },
+  {
+    "id": "gx0107",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "A: Why did he save his money? B: (　) His old computer didn't work anymore.",
+    "choices": [
+      "To buy his first computer.",
+      "To find his old computer.",
+      "Because he had already bought a new computer.",
+      "To buy a new computer."
+    ],
+    "correctAnswer": "To buy a new computer.",
+    "translation": "A：なぜ彼はお金を貯めたの？ B：新しいパソコンを買うためだよ。古いパソコンはもう動かなかったんだ。",
+    "explanation": "目的を尋ねる Why ...? には To buy ... と答えられる。古いパソコンが壊れたので、買うのは買い替えのための新しいパソコン。"
+  },
+  {
+    "id": "gx0108",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・目的と名詞的用法",
+    "question": "A: Why did Mom go outside with a watering can? B: (　) The flowers needed water.",
+    "choices": [
+      "To pick the flowers.",
+      "To water the flowers.",
+      "Because she had already watered the flowers.",
+      "Because it was raining hard."
+    ],
+    "correctAnswer": "To water the flowers.",
+    "translation": "A：どうしてお母さんはじょうろを持って外に出たの？ B：花に水をやるためだよ。花に水をやる必要があったんだ。",
+    "explanation": "じょうろを持って出た目的を不定詞で答えている。ここで water は動詞で「水をやる」という意味。"
+  },
+  {
+    "id": "gx0109",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・応用",
+    "question": "A: This door is hard to open. Can you show me (　) it? B: Sure. Turn the key to the left, then pull.",
+    "choices": [
+      "how to open",
+      "which door to open",
+      "where to leave",
+      "when to lock"
+    ],
+    "correctAnswer": "how to open",
+    "translation": "A：このドア、開けにくいですね。開け方を教えてもらえますか。B：いいですよ。鍵を左に回してから、引いてください。",
+    "explanation": "相手はドアを開ける方法を説明している。how to ＋動詞の原形で「〜する方法」を表す。"
+  },
+  {
+    "id": "gx0110",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・応用",
+    "question": "A: I don't know (　) for lunch. Any ideas? B: How about making some vegetable soup?",
+    "choices": [
+      "how much to pay",
+      "when to cook",
+      "what to cook",
+      "where to eat"
+    ],
+    "correctAnswer": "what to cook",
+    "translation": "A：お昼ごはんに何を作ろうか決まらないんだ。何かいい案はある？ B：野菜スープを作ったらどう？",
+    "explanation": "相手は作る料理を提案しているので、尋ねているのは「何を作るか」。what to cook が合う。"
+  },
+  {
+    "id": "gx0111",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・応用",
+    "question": "A: Please tell me (　) my bike. B: Next to the library door is fine.",
+    "choices": [
+      "when to wash",
+      "where to park",
+      "whether to sell",
+      "how to fix"
+    ],
+    "correctAnswer": "where to park",
+    "translation": "A：自転車をどこに止めればいいか教えてください。B：図書館のドアの横で大丈夫ですよ。",
+    "explanation": "答えが置き場所なので、「どこに止めればよいか」を表す where to park が合う。"
+  },
+  {
+    "id": "gx0112",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "不定詞・応用",
+    "question": "Our coach said to us, “Practice harder.” The coach (　).",
+    "choices": [
+      "told us to practice harder",
+      "asked us if we practiced hard",
+      "said that we practiced hard",
+      "told us not to practice as hard"
+    ],
+    "correctAnswer": "told us to practice harder",
+    "translation": "コーチは私たちに「もっと一生懸命練習しなさい」と言いました。コーチは私たちにもっと一生懸命練習するように言いました。",
+    "explanation": "指示を伝えるときは tell ＋人＋ to ＋動詞の原形を使う。us はその指示を受けた選手たち。"
+  },
+  {
+    "id": "gx0113",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "不定詞・応用",
+    "question": "Dad said to me, “Could you close the window?” Dad (　).",
+    "choices": [
+      "asked me to open the window",
+      "said he had closed the window",
+      "asked me if I had closed the window",
+      "asked me to close the window"
+    ],
+    "correctAnswer": "asked me to close the window",
+    "translation": "父は私に「窓を閉めてくれる？」と言いました。父は私に窓を閉めるよう頼みました。",
+    "explanation": "相手への頼みを伝えるときは ask ＋人＋ to ＋動詞の原形を使う。頼まれたのは me で、内容は close the window。"
+  },
+  {
+    "id": "gx0114",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・応用",
+    "question": "This letter is for you. It's important, and I want (　) it now.",
+    "choices": [
+      "that you read",
+      "to you read",
+      "you read to",
+      "you to read"
+    ],
+    "correctAnswer": "you to read",
+    "translation": "この手紙はあなた宛てです。大切な手紙なので、今読んでほしいです。",
+    "explanation": "相手にしてほしいことは want ＋人＋ to ＋動詞の原形で表す。読む人は手紙を受け取った you。"
+  },
+  {
+    "id": "gx0115",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "不定詞・応用",
+    "question": "It is important (　) breakfast every day.",
+    "choices": [
+      "eat",
+      "eaten",
+      "to eat",
+      "ate"
+    ],
+    "correctAnswer": "to eat",
+    "translation": "毎日朝食を取ることは大切です。",
+    "explanation": "It is important to＋動詞の原形で「〜することが大切だ」を表します。何が大切かを to eat breakfast every day が示します。"
+  },
+  {
+    "id": "gx0116",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・応用",
+    "question": "The map was old, so it was difficult (　) to find the station.",
+    "choices": [
+      "we",
+      "to us",
+      "our",
+      "for us"
+    ],
+    "correctAnswer": "for us",
+    "translation": "地図が古かったので、私たちが駅を見つけるのは難しかったです。",
+    "explanation": "It is difficult for＋人＋to＋動詞の原形の形です。for us が、駅を見つけようとしたのは誰かを示します。"
+  },
+  {
+    "id": "gx0117",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・応用",
+    "question": "She has a lot of work (　) before the shop opens today.",
+    "choices": [
+      "did",
+      "to do",
+      "has done",
+      "does"
+    ],
+    "correctAnswer": "to do",
+    "translation": "今日、彼女には店が開くまでにやる仕事がたくさんあります。",
+    "explanation": "名詞の work の後ろに to do を置くと「やるべき仕事」という意味になります。"
+  },
+  {
+    "id": "gx0118",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "不定詞・応用",
+    "question": "I'm tired. I need a chair (　).",
+    "choices": [
+      "sit on",
+      "to sit on",
+      "sat on it",
+      "to sitting on"
+    ],
+    "correctAnswer": "to sit on",
+    "translation": "疲れました。座るための椅子が必要です。",
+    "explanation": "「椅子に座る」は sit on a chair です。「座るための椅子」と言うときは a chair to sit on となり、on が最後に残ります。"
+  },
+  {
+    "id": "gx0119",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "不定詞・応用",
+    "question": "The teacher asked us (　) our names at the top of the page.",
+    "choices": [
+      "to writing",
+      "wrote",
+      "write",
+      "to write"
+    ],
+    "correctAnswer": "to write",
+    "translation": "先生は私たちに、ページの一番上に名前を書くように頼みました。",
+    "explanation": "ask＋人＋to＋動詞の原形で「人に〜するよう頼む」を表します。us が頼まれた相手です。"
+  },
+  {
+    "id": "gx0120",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "不定詞・応用",
+    "question": "He knows how many pills to take, but he doesn't know (　) to take them. He'll ask if he should take them before or after dinner.",
+    "choices": [
+      "how many",
+      "who",
+      "when",
+      "where"
+    ],
+    "correctAnswer": "when",
+    "translation": "彼は薬を何錠飲めばよいかは知っていますが、いつ飲めばよいかは知りません。夕食の前と後のどちらに飲むべきか尋ねるつもりです。",
+    "explanation": "when to take them は「それらをいつ飲めばよいか」です。before or after dinner から、知りたいのは飲む時刻だと分かります。"
+  },
+  {
+    "id": "gx0121",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "動名詞",
+    "question": "My father enjoys (　) in the garden on Sundays.",
+    "choices": [
+      "to work",
+      "work",
+      "working",
+      "worked"
+    ],
+    "correctAnswer": "working",
+    "translation": "父は日曜日に庭で作業をするのを楽しんでいます。",
+    "explanation": "enjoy の後ろに動作を置く場合は動名詞を使います。enjoy working で「作業することを楽しむ」です。"
+  },
+  {
+    "id": "gx0122",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "動名詞",
+    "question": "We didn't leave the table until we finished (　) lunch.",
+    "choices": [
+      "eating",
+      "eat",
+      "to eat",
+      "eats"
+    ],
+    "correctAnswer": "eating",
+    "translation": "私たちは昼食を食べ終わるまで席を立ちませんでした。",
+    "explanation": "finish の後ろに動作を置く場合は動名詞を使います。finish eating lunch で「昼食を食べ終える」です。"
+  },
+  {
+    "id": "gx0123",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "動名詞",
+    "question": "Thank you (　) helping me with my homework.",
+    "choices": [
+      "for",
+      "of",
+      "at",
+      "to"
+    ],
+    "correctAnswer": "for",
+    "translation": "宿題を手伝ってくれてありがとう。",
+    "explanation": "Thank you for＋動名詞で「〜してくれてありがとう」と伝えます。for の後ろに感謝する理由の helping me が続きます。"
+  },
+  {
+    "id": "gx0124",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "動名詞",
+    "question": "After visiting the museum, she became interested (　) studying Japanese history.",
+    "choices": [
+      "at",
+      "in",
+      "from",
+      "with"
+    ],
+    "correctAnswer": "in",
+    "translation": "博物館を訪れた後、彼女は日本の歴史を学ぶことに興味を持つようになりました。",
+    "explanation": "become interested in＋名詞・動名詞で「〜に興味を持つようになる」を表します。studying Japanese history が興味の対象です。"
+  },
+  {
+    "id": "gx0125",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "動名詞",
+    "question": "My cousin is good (　) making bread.",
+    "choices": [
+      "at",
+      "from",
+      "on",
+      "of"
+    ],
+    "correctAnswer": "at",
+    "translation": "いとこはパン作りが得意です。",
+    "explanation": "be good at＋名詞・動名詞で「〜が得意だ」を表します。ここでは making bread が得意なことです。"
+  },
+  {
+    "id": "gx0126",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "動名詞",
+    "question": "How (　) watching a movie together tonight?",
+    "choices": [
+      "does",
+      "do",
+      "about",
+      "to"
+    ],
+    "correctAnswer": "about",
+    "translation": "今夜、一緒に映画を見ませんか。",
+    "explanation": "How about＋動名詞は「〜しませんか」と提案する表現です。about の後ろに watching が続きます。"
+  },
+  {
+    "id": "gx0127",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "動名詞",
+    "question": "Before the concert, he practiced (　) the same song many times.",
+    "choices": [
+      "sang",
+      "to sing",
+      "singing",
+      "sing"
+    ],
+    "correctAnswer": "singing",
+    "translation": "コンサートの前に、彼は同じ曲を歌う練習を何度もしました。",
+    "explanation": "practice の後ろに動作を置く場合は動名詞の形にします。practice singing で「歌う練習をする」です。"
+  },
+  {
+    "id": "gx0128",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "動名詞",
+    "question": "I'm looking forward to (　) you again at the summer festival.",
+    "choices": [
+      "saw",
+      "see",
+      "seen",
+      "seeing"
+    ],
+    "correctAnswer": "seeing",
+    "translation": "夏祭りでまたあなたに会えるのを楽しみにしています。",
+    "explanation": "look forward to の to は前置詞です。その後ろに動作を置くときは、動名詞の seeing を使います。"
+  },
+  {
+    "id": "gx0129",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "動名詞",
+    "question": "(　) leaving the room, please turn off the lights.",
+    "choices": [
+      "Before",
+      "Because",
+      "That",
+      "So"
+    ],
+    "correctAnswer": "Before",
+    "translation": "部屋を出る前に、電気を消してください。",
+    "explanation": "Before＋動名詞で「〜する前に」と表します。Before leaving the room は、電気を消すタイミングを示します。"
+  },
+  {
+    "id": "gx0130",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "動名詞",
+    "question": "My brother had a test the next day, so he stopped (　) video games, turned off the console, and went back to studying.",
+    "choices": [
+      "play",
+      "to play",
+      "played",
+      "playing"
+    ],
+    "correctAnswer": "playing",
+    "translation": "弟は翌日にテストがあったので、テレビゲームをやめて、ゲーム機の電源を切り、勉強に戻りました。",
+    "explanation": "stop playing は「ゲームをするのをやめる」です。stop to play は「ゲームをするために、それまでしていたことを中断する」で、勉強に戻ったという流れと合いません。"
+  },
+  {
+    "id": "gx0131",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "動名詞",
+    "question": "Would you mind (　) the window? It's warm in here.",
+    "choices": [
+      "opening",
+      "open",
+      "opened",
+      "opens"
+    ],
+    "correctAnswer": "opening",
+    "translation": "窓を開けていただけますか。ここは暖かいです。",
+    "explanation": "Would you mind＋動名詞? は相手に丁寧に頼む表現です。窓を開ける動作は opening the window で表します。"
+  },
+  {
+    "id": "gx0132",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "動名詞",
+    "question": "She always takes the bus after dark because she's afraid (　) walking home alone.",
+    "choices": [
+      "with",
+      "for",
+      "at",
+      "of"
+    ],
+    "correctAnswer": "of",
+    "translation": "彼女は一人で歩いて帰るのが怖いので、暗くなってからはいつもバスに乗ります。",
+    "explanation": "be afraid of＋名詞・動名詞で「〜を怖がる」を表します。walking home alone が怖いと感じていることです。"
+  },
+  {
+    "id": "gx0133",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "比較級",
+    "question": "This river is 40 kilometers long, and that one is only 25 kilometers long. This river is (　) than that one.",
+    "choices": [
+      "longer",
+      "shorter",
+      "long",
+      "longest"
+    ],
+    "correctAnswer": "longer",
+    "translation": "この川の長さは40キロメートルで、あの川の長さは25キロメートルしかありません。この川はあの川より長いです。",
+    "explanation": "40キロメートルの川を25キロメートルの川と比べるので、long の比較級 longer を使います。longer than は「〜より長い」です。"
+  },
+  {
+    "id": "gx0134",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "比較級",
+    "question": "My sister is fifteen, and I'm thirteen. She's two years older (　) I am.",
+    "choices": [
+      "that",
+      "as",
+      "from",
+      "than"
+    ],
+    "correctAnswer": "than",
+    "translation": "姉は15歳で、私は13歳です。姉は私より2歳年上です。",
+    "explanation": "比較級 older の後ろの than が比較相手を示します。two years older than I am で「私より2歳年上」です。"
+  },
+  {
+    "id": "gx0135",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "比較級",
+    "question": "The red coat is 8,000 yen, and the blue one is 5,000 yen. The red coat is (　) expensive than the blue one.",
+    "choices": [
+      "less",
+      "more",
+      "most",
+      "least"
+    ],
+    "correctAnswer": "more",
+    "translation": "赤いコートは8,000円で、青いコートは5,000円です。赤いコートは青いコートより値段が高いです。",
+    "explanation": "8,000円は5,000円より高いので、more expensive than「〜より値段が高い」を使います。less expensive than は「〜より安い」です。"
+  },
+  {
+    "id": "gx0136",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "比較級",
+    "question": "It was 18 degrees yesterday, but it's only 10 degrees today. It's (　) today than it was yesterday.",
+    "choices": [
+      "coldest",
+      "colder",
+      "cold",
+      "warmer"
+    ],
+    "correctAnswer": "colder",
+    "translation": "昨日は18度でしたが、今日は10度しかありません。今日は昨日より寒いです。",
+    "explanation": "今日は昨日より気温が低いので、cold の比較級 colder「より寒い」が合います。"
+  },
+  {
+    "id": "gx0137",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "比較級",
+    "question": "This video took six minutes to download on my old computer. It took only three minutes on my new one, so it downloaded (　) faster.",
+    "choices": [
+      "much",
+      "very",
+      "many",
+      "most"
+    ],
+    "correctAnswer": "much",
+    "translation": "この動画をダウンロードするのに、古いパソコンでは6分かかりました。新しいパソコンでは3分しかかからなかったので、ずっと速くダウンロードできました。",
+    "explanation": "比較級 faster を much で強めると「ずっと速く」になります。very は fast のような原級を強めます。"
+  },
+  {
+    "id": "gx0138",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "比較級",
+    "question": "I got 98 points on this test and 60 on the last one. I thought this test was (　) than the last one.",
+    "choices": [
+      "easiest",
+      "easier",
+      "easily",
+      "easy"
+    ],
+    "correctAnswer": "easier",
+    "translation": "今回のテストでは98点、前回は60点を取りました。私は今回のテストの方が前回より簡単だと思いました。",
+    "explanation": "easy は語尾の y を i に変えて er を付けると比較級 easier になります。easier than で「〜より簡単」です。"
+  },
+  {
+    "id": "gx0139",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "比較級",
+    "question": "This morning it was just cloudy, but now there's heavy rain and strong wind. The weather is getting (　) than it was this morning.",
+    "choices": [
+      "worse",
+      "better",
+      "bad",
+      "worst"
+    ],
+    "correctAnswer": "worse",
+    "translation": "今朝は曇っていただけですが、今は激しい雨が降り、強い風が吹いています。天気は今朝より悪くなっています。",
+    "explanation": "bad の比較級は worse です。激しい雨と強い風が加わったので、getting worse「悪くなっている」が合います。"
+  },
+  {
+    "id": "gx0140",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "比較級",
+    "question": "Our garden has space for five trees, but our neighbors' garden has space for only two. Our garden is larger than (　).",
+    "choices": [
+      "theirs",
+      "they",
+      "them",
+      "their"
+    ],
+    "correctAnswer": "theirs",
+    "translation": "私たちの庭には木を5本植える場所がありますが、お隣の庭には2本分しかありません。私たちの庭はお隣の庭より広いです。",
+    "explanation": "比べているのは二つの庭です。theirs はここで their garden「お隣の庭」の代わりになります。"
+  },
+  {
+    "id": "gx0141",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "比較級",
+    "question": "I can sit in this chair for hours, but that chair hurts my back after five minutes. This chair is (　) than that one.",
+    "choices": [
+      "as comfortable",
+      "most comfortable",
+      "less comfortable",
+      "more comfortable"
+    ],
+    "correctAnswer": "more comfortable",
+    "translation": "この椅子なら何時間も座っていられますが、あの椅子は5分で背中が痛くなります。この椅子はあの椅子より座り心地がいいです。",
+    "explanation": "長く座れるこちらの椅子の方が快適なので、more comfortable than が合います。less comfortable than では座り心地のよい椅子が逆になります。"
+  },
+  {
+    "id": "gx0142",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "比較級",
+    "question": "My brother runs 100 meters in 13 seconds, and I do it in 16 seconds. He can run faster than I (　).",
+    "choices": [
+      "does",
+      "can",
+      "can to",
+      "am run"
+    ],
+    "correctAnswer": "can",
+    "translation": "兄は100メートルを13秒で走り、私は16秒で走ります。兄は私より速く走れます。",
+    "explanation": "than I can の後ろでは、前に出てきた run が省略されています。He can run faster than I can は「兄は私より速く走れる」という意味です。"
+  },
+  {
+    "id": "gx0143",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "比較級",
+    "question": "I wanted to know what would happen next in the second story, but the first story bored me. I found the second story (　) than the first.",
+    "choices": [
+      "less interesting",
+      "more interesting",
+      "most interesting",
+      "as interesting"
+    ],
+    "correctAnswer": "more interesting",
+    "translation": "2番目の話では次に何が起きるのか気になりましたが、1番目の話には退屈しました。私は2番目の話の方がおもしろいと思いました。",
+    "explanation": "続きを知りたくなったのは2番目の話なので、more interesting than「〜よりおもしろい」が合います。"
+  },
+  {
+    "id": "gx0144",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "比較級",
+    "question": "I have 30 books, but my brother has only 12. I have more books than he (　).",
+    "choices": [
+      "have them",
+      "do",
+      "does",
+      "are"
+    ],
+    "correctAnswer": "does",
+    "translation": "私は本を30冊持っていますが、弟は12冊しか持っていません。私は弟より多くの本を持っています。",
+    "explanation": "than he does の does は、前に出てきた have books に当たります。主語の he に合わせて現在形の does を使います。"
+  },
+  {
+    "id": "gx0145",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "最上級・同等比較",
+    "question": "All the other trees in the park are shorter than this one. This is the (　) tree in the park.",
+    "choices": [
+      "most tallest",
+      "shortest",
+      "taller",
+      "tallest"
+    ],
+    "correctAnswer": "tallest",
+    "translation": "公園にあるほかの木は、どれもこの木より低いです。この木は公園で一番高い木です。",
+    "explanation": "ほかの木がすべてこの木より低いので、tall の最上級 tallest「一番高い」が合います。"
+  },
+  {
+    "id": "gx0146",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "最上級・同等比較",
+    "question": "Nobody else on our team can swim as fast as Mia. She's the (　) swimmer on the team.",
+    "choices": [
+      "good",
+      "better",
+      "worst",
+      "best"
+    ],
+    "correctAnswer": "best",
+    "translation": "私たちのチームでミアと同じくらい速く泳げる人はほかにいません。彼女はチームで一番泳ぎが上手です。",
+    "explanation": "good の最上級は best です。チームでミアが最も速く泳げるので、the best swimmer が合います。"
+  },
+  {
+    "id": "gx0147",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "最上級・同等比較",
+    "question": "The book about space made me want to learn more, but the other two bored me. To me, it was (　) interesting book of the three.",
+    "choices": [
+      "the most",
+      "as",
+      "more",
+      "the least"
+    ],
+    "correctAnswer": "the most",
+    "translation": "宇宙についての本を読んで、もっと知りたいと思いましたが、ほかの2冊は退屈でした。私には、3冊のうちその本が一番おもしろかったです。",
+    "explanation": "3冊の中で一番おもしろい本を表すには、the most interesting book を使います。the least interesting book は「一番おもしろくない本」です。"
+  },
+  {
+    "id": "gx0148",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "最上級・同等比較",
+    "question": "Mt. Fuji is higher than any other mountain in Japan. It's the highest mountain (　) Japan.",
+    "choices": [
+      "than",
+      "to",
+      "in",
+      "at"
+    ],
+    "correctAnswer": "in",
+    "translation": "富士山は日本のほかのどの山よりも高いです。日本で一番高い山です。",
+    "explanation": "the highest mountain に in Japan を続けると、最上級で比べる範囲が「日本国内」だと分かります。"
+  },
+  {
+    "id": "gx0149",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "最上級・同等比較",
+    "question": "More people come to our shop on Saturday than on any other day of the week. Saturday is our (　) day of the week.",
+    "choices": [
+      "quietest",
+      "busier",
+      "busiest",
+      "more busiest"
+    ],
+    "correctAnswer": "busiest",
+    "translation": "土曜日は、週のほかのどの曜日よりも多くの人が私たちの店に来ます。土曜日は私たちの店が一週間で一番忙しい日です。",
+    "explanation": "一週間の中で最も来店客が多いので、busy の最上級 busiest が入ります。busy の y を i に変えて est を付けます。"
+  },
+  {
+    "id": "gx0150",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "最上級・同等比較",
+    "question": "Both bags weigh three kilos. My bag is as heavy (　) yours.",
+    "choices": [
+      "as",
+      "to",
+      "than",
+      "that"
+    ],
+    "correctAnswer": "as",
+    "translation": "どちらのかばんも重さは3キロです。私のかばんはあなたのかばんと同じ重さです。",
+    "explanation": "as＋形容詞の原級＋as で「〜と同じくらい…」を表します。2つ目の as の後ろに比較相手の yours が続きます。"
+  },
+  {
+    "id": "gx0151",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "最上級・同等比較",
+    "question": "Both rooms are twenty square meters. The first room is (　) the second one.",
+    "choices": [
+      "as large as",
+      "larger than",
+      "the largest of",
+      "smaller than"
+    ],
+    "correctAnswer": "as large as",
+    "translation": "どちらの部屋も20平方メートルです。最初の部屋は2番目の部屋と同じ広さです。",
+    "explanation": "二つの部屋の面積が同じなので、as large as「〜と同じ広さの」を使います。"
+  },
+  {
+    "id": "gx0152",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "最上級・同等比較",
+    "question": "Ken and his brother both swam 50 meters in 40 seconds. Ken can swim as (　) as his brother.",
+    "choices": [
+      "fastest",
+      "more fast",
+      "fast",
+      "faster"
+    ],
+    "correctAnswer": "fast",
+    "translation": "ケンと兄は二人とも50メートルを40秒で泳ぎました。ケンは兄と同じくらい速く泳げます。",
+    "explanation": "as と as の間には原級を入れます。as fast as で「〜と同じくらい速く」です。"
+  },
+  {
+    "id": "gx0153",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "最上級・同等比較",
+    "question": "There are three very large parks in this city, and this is one of (　).",
+    "choices": [
+      "the largest parks",
+      "the largest park",
+      "as large parks",
+      "larger park"
+    ],
+    "correctAnswer": "the largest parks",
+    "translation": "この市にはとても広い公園が3つあり、ここは市内で最も広い公園の一つです。",
+    "explanation": "one of the＋最上級＋複数名詞で「最も〜なものの一つ」を表します。グループの中から一つを指すので、parks は複数形です。"
+  },
+  {
+    "id": "gx0154",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "最上級・同等比較",
+    "question": "I answered all the other questions easily, but I couldn't answer this one. It was the (　) difficult question on the test for me.",
+    "choices": [
+      "more",
+      "most",
+      "much",
+      "least"
+    ],
+    "correctAnswer": "most",
+    "translation": "ほかの問題にはすべて簡単に答えられましたが、この問題には答えられませんでした。私にとって、このテストで一番難しい問題でした。",
+    "explanation": "自分にとって最も難しかった問題なので、the most difficult question が合います。the least difficult は「一番難しくない」という意味です。"
+  },
+  {
+    "id": "gx0155",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "最上級・同等比較",
+    "question": "My desk is 80 centimeters wide, and yours is 100 centimeters wide. My desk isn't (　).",
+    "choices": [
+      "the same width as mine",
+      "as wide than yours",
+      "as wide as yours",
+      "narrower than yours"
+    ],
+    "correctAnswer": "as wide as yours",
+    "translation": "私の机は幅80センチで、あなたの机は幅100センチです。私の机はあなたの机ほど幅が広くありません。",
+    "explanation": "not as wide as ... で「〜ほど幅が広くない」を表します。私の机の方が20センチ狭いので、この表現が合います。"
+  },
+  {
+    "id": "gx0156",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "最上級・同等比較",
+    "question": "In this town, August is usually hotter than any other month. It's usually the (　) month of the year here.",
+    "choices": [
+      "hotest",
+      "hottest",
+      "coldest",
+      "hotter"
+    ],
+    "correctAnswer": "hottest",
+    "translation": "この町では、たいてい8月がほかのどの月よりも暑いです。ここではたいてい、8月が一年で一番暑い月です。",
+    "explanation": "一年の中で最も暑い月には hot の最上級 hottest を使います。hot は最後の t を重ねて est を付けます。"
+  },
+  {
+    "id": "gx0157",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "関係代名詞",
+    "question": "The woman (　) us art is from Canada.",
+    "choices": [
+      "who teaching",
+      "who to teach",
+      "who teach",
+      "who teaches"
+    ],
+    "correctAnswer": "who teaches",
+    "translation": "私たちに美術を教えている女性はカナダ出身です。",
+    "explanation": "who はここで teaches の主語になり、一人の女性を指します。現在の授業について述べるので teaches を使います。"
+  },
+  {
+    "id": "gx0158",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "関係代名詞",
+    "question": "I have a watch which (　) the date as well as the time.",
+    "choices": [
+      "to show",
+      "showing",
+      "show",
+      "shows"
+    ],
+    "correctAnswer": "shows",
+    "translation": "私は時刻に加えて日付も表示する腕時計を持っています。",
+    "explanation": "which は a watch を指し、関係代名詞の節の主語になります。単数の腕時計の機能を表すので shows を使います。"
+  },
+  {
+    "id": "gx0159",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "関係代名詞",
+    "question": "The man (　) lives next door is a doctor.",
+    "choices": [
+      "where",
+      "who",
+      "what",
+      "when"
+    ],
+    "correctAnswer": "who",
+    "translation": "隣に住んでいる男性は医者です。",
+    "explanation": "who lives next door が the man を説明します。人を指す who が lives の主語になります。"
+  },
+  {
+    "id": "gx0160",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "関係代名詞",
+    "question": "This is the cake (　) for my birthday.",
+    "choices": [
+      "which my father making",
+      "what my father made",
+      "which my father made",
+      "which my father make"
+    ],
+    "correctAnswer": "which my father made",
+    "translation": "これは父が私の誕生日のために作ってくれたケーキです。",
+    "explanation": "which は the cake を指し、後ろの my father made の目的語になります。父が作ったものがケーキだと分かります。"
+  },
+  {
+    "id": "gx0161",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "関係代名詞",
+    "question": "The children who (　) on the stage now are my friends.",
+    "choices": [
+      "is singing",
+      "are singing",
+      "sings",
+      "to sing"
+    ],
+    "correctAnswer": "are singing",
+    "translation": "今ステージの上で歌っている子どもたちは、私の友達です。",
+    "explanation": "who は複数の the children を指して主語になります。今している動作を表すので are singing を使います。"
+  },
+  {
+    "id": "gx0162",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "関係代名詞",
+    "question": "I like stories (　) have happy endings.",
+    "choices": [
+      "who",
+      "when",
+      "which",
+      "where"
+    ],
+    "correctAnswer": "which",
+    "translation": "私は、幸せな結末を迎える物語が好きです。",
+    "explanation": "which は stories を指し、have の主語になります。which have happy endings がどんな物語かを説明します。"
+  },
+  {
+    "id": "gx0163",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "関係代名詞",
+    "question": "The dog that (　) in the garden right now is mine.",
+    "choices": [
+      "is running",
+      "run",
+      "to run",
+      "are running"
+    ],
+    "correctAnswer": "is running",
+    "translation": "今庭を走っている犬は私の犬です。",
+    "explanation": "that は一匹の犬を受ける主語です。目の前で走っているので、is running で今の動作を表します。"
+  },
+  {
+    "id": "gx0164",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "関係代名詞",
+    "question": "The book (　) was so interesting that I read it twice.",
+    "choices": [
+      "that gave me",
+      "you gave me it",
+      "what you gave me",
+      "that you gave me"
+    ],
+    "correctAnswer": "that you gave me",
+    "translation": "あなたがくれた本はとてもおもしろかったので、私は2回読みました。",
+    "explanation": "that は the book を受け、you gave me の中で「あなたが私にくれた物」に当たります。同じ役割の it を加える必要はありません。"
+  },
+  {
+    "id": "gx0165",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "関係代名詞",
+    "question": "The girl (　) is wearing a red hat is my sister.",
+    "choices": [
+      "who",
+      "where",
+      "when",
+      "which"
+    ],
+    "correctAnswer": "who",
+    "translation": "赤い帽子をかぶっている女の子は私の妹です。",
+    "explanation": "who は人を指し、is wearing の主語になります。who is wearing a red hat はどの女の子かを説明しています。"
+  },
+  {
+    "id": "gx0166",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "関係代名詞",
+    "question": "This is a machine (　) makes ice cream.",
+    "choices": [
+      "who",
+      "that",
+      "when",
+      "where"
+    ],
+    "correctAnswer": "that",
+    "translation": "これはアイスクリームを作る機械です。",
+    "explanation": "that はここで a machine を指し、makes の主語になります。that makes ice cream で機械の用途が分かります。"
+  },
+  {
+    "id": "gx0167",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "関係代名詞",
+    "question": "The teacher (　) with my English was very kind.",
+    "choices": [
+      "who was helped me",
+      "where helped me",
+      "who helped me",
+      "who I helped me"
+    ],
+    "correctAnswer": "who helped me",
+    "translation": "私の英語の勉強を手伝ってくれた先生は、とても親切でした。",
+    "explanation": "who helped me では who が主語で、先生が私を手伝ったことになります。me は helped の目的語で、手伝ってもらった人を指します。"
+  },
+  {
+    "id": "gx0168",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "関係代名詞",
+    "question": "The photos (　) in Nara are beautiful.",
+    "choices": [
+      "which we taking",
+      "which our took",
+      "what we took",
+      "which we took"
+    ],
+    "correctAnswer": "which we took",
+    "translation": "私たちが奈良で撮った写真はきれいです。",
+    "explanation": "which は the photos を指し、we took の目的語になります。which we took in Nara がどの写真かを説明します。"
+  },
+  {
+    "id": "gx0169",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・分詞",
+    "question": "The boy (　) by the window is my cousin.",
+    "choices": [
+      "stands",
+      "is standing",
+      "standing",
+      "stand"
+    ],
+    "correctAnswer": "standing",
+    "translation": "窓のそばに立っている男の子は、私のいとこです。",
+    "explanation": "standing by the window が the boy を後ろから説明します。文の中心の動詞は後ろの is です。"
+  },
+  {
+    "id": "gx0170",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "後置修飾・分詞",
+    "question": "The pictures (　) by my sister are on the wall.",
+    "choices": [
+      "drew",
+      "drawn",
+      "were drawn",
+      "drawing"
+    ],
+    "correctAnswer": "drawn",
+    "translation": "姉が描いた絵は壁に掛けてあります。",
+    "explanation": "絵は姉に描かれたものなので、過去分詞 drawn を使います。drawn by my sister が the pictures を後ろから説明します。"
+  },
+  {
+    "id": "gx0171",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・分詞",
+    "question": "Look at the birds (　) over the lake.",
+    "choices": [
+      "they fly",
+      "fly them",
+      "are flying",
+      "flying"
+    ],
+    "correctAnswer": "flying",
+    "translation": "湖の上を飛んでいる鳥たちを見てください。",
+    "explanation": "flying over the lake が the birds を後ろから説明し、「湖の上を飛んでいる鳥」を表します。"
+  },
+  {
+    "id": "gx0172",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・過去分詞",
+    "question": "I bought a bag (　) in Italy.",
+    "choices": [
+      "makes",
+      "making",
+      "made",
+      "was made"
+    ],
+    "correctAnswer": "made",
+    "translation": "私はイタリア製のかばんを買いました。",
+    "explanation": "made in Italy は a bag を後ろから説明し、「イタリアで作られたかばん」という意味になります。"
+  },
+  {
+    "id": "gx0173",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・現在分詞",
+    "question": "The woman (　) to our teacher is my mother.",
+    "choices": [
+      "talking",
+      "is talking",
+      "talked",
+      "talks"
+    ],
+    "correctAnswer": "talking",
+    "translation": "私たちの先生と話している女性は私の母です。",
+    "explanation": "女性自身が話しているので talking を使います。talking to our teacher が The woman を後ろから説明します。"
+  },
+  {
+    "id": "gx0174",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・過去分詞",
+    "question": "The letters (　) in English are on the desk.",
+    "choices": [
+      "written",
+      "were written",
+      "writing",
+      "wrote"
+    ],
+    "correctAnswer": "written",
+    "translation": "英語で書かれた手紙は机の上にあります。",
+    "explanation": "手紙は書かれる側なので過去分詞 written を使います。文の動詞は後ろの are です。"
+  },
+  {
+    "id": "gx0175",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・現在分詞",
+    "question": "The students (　) soccer are in my class.",
+    "choices": [
+      "are playing",
+      "played",
+      "play",
+      "playing"
+    ],
+    "correctAnswer": "playing",
+    "translation": "サッカーをしている生徒たちは私と同じクラスです。",
+    "explanation": "playing soccer が The students を後ろから説明します。文の動詞は are in my class の are です。"
+  },
+  {
+    "id": "gx0176",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・過去分詞",
+    "question": "The cake (　) by Ken was delicious.",
+    "choices": [
+      "baked",
+      "baking",
+      "bakes",
+      "was baking"
+    ],
+    "correctAnswer": "baked",
+    "translation": "ケンが焼いたケーキはおいしかったです。",
+    "explanation": "ケーキは焼かれる側なので過去分詞 baked を使います。by Ken は焼いた人を示します。"
+  },
+  {
+    "id": "gx0177",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・現在分詞",
+    "question": "Look at the man (　) the guitar. He's my uncle.",
+    "choices": [
+      "is played",
+      "playing",
+      "has played",
+      "played"
+    ],
+    "correctAnswer": "playing",
+    "translation": "ギターを弾いている男性を見てください。私のおじです。",
+    "explanation": "playing the guitar が the man を後ろから説明します。男性自身がギターを弾いているので playing を使います。"
+  },
+  {
+    "id": "gx0178",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・過去分詞",
+    "question": "The books (　) from the library are in my bag.",
+    "choices": [
+      "borrowed",
+      "borrowing",
+      "borrow",
+      "were borrowed"
+    ],
+    "correctAnswer": "borrowed",
+    "translation": "図書館から借りた本は私のかばんの中にあります。",
+    "explanation": "borrowed from the library は The books を説明します。本は借りられる側なので過去分詞 borrowed を使います。"
+  },
+  {
+    "id": "gx0179",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "後置修飾・現在分詞",
+    "question": "The cat (　) on the sofa is very cute.",
+    "choices": [
+      "is sleeping",
+      "sleeps",
+      "slept",
+      "sleeping"
+    ],
+    "correctAnswer": "sleeping",
+    "translation": "ソファで寝ている猫はとてもかわいいです。",
+    "explanation": "sleeping on the sofa が The cat を後ろから説明します。猫自身が寝ているので sleeping を使います。"
+  },
+  {
+    "id": "gx0180",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "後置修飾・過去分詞",
+    "question": "The vegetables (　) in our garden last year tasted great.",
+    "choices": [
+      "grew",
+      "has grown",
+      "were grown",
+      "grown"
+    ],
+    "correctAnswer": "grown",
+    "translation": "去年うちの庭で育てた野菜はとてもおいしかったです。",
+    "explanation": "grown in our garden last year が The vegetables を説明します。野菜は育てられる側で、文の動詞は tasted です。"
+  },
+  {
+    "id": "gx0181",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "接続詞・条件",
+    "question": "If it (　) sunny tomorrow, we will go hiking.",
+    "choices": [
+      "is",
+      "has",
+      "will be",
+      "being"
+    ],
+    "correctAnswer": "is",
+    "translation": "明日晴れたら、ハイキングに行きます。",
+    "explanation": "If が「もし～なら」という条件を表すとき、明日のことでも if の節では現在形 is を使います。"
+  },
+  {
+    "id": "gx0182",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "接続詞・時",
+    "question": "Please call me when you (　) home tomorrow.",
+    "choices": [
+      "will get",
+      "get",
+      "getting",
+      "got"
+    ],
+    "correctAnswer": "get",
+    "translation": "明日、家に着いたら電話してください。",
+    "explanation": "when が「～したとき」という時を表す節では、明日のことでも現在形 get を使います。"
+  },
+  {
+    "id": "gx0183",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "接続詞・理由",
+    "question": "We went home early (　) the weather was bad.",
+    "choices": [
+      "because of",
+      "than",
+      "despite",
+      "because"
+    ],
+    "correctAnswer": "because",
+    "translation": "天気が悪かったので、私たちは早めに帰宅しました。",
+    "explanation": "理由の部分 the weather was bad には主語と動詞があるので、接続詞 because を使います。because of の直後には名詞などが来ます。"
+  },
+  {
+    "id": "gx0184",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "接続詞・時",
+    "question": "I will wait here (　) you come back.",
+    "choices": [
+      "for",
+      "until",
+      "during",
+      "by"
+    ],
+    "correctAnswer": "until",
+    "translation": "あなたが戻るまで、ここで待っています。",
+    "explanation": "until は動作が続く期限を表します。ここでは you come back が待つのをやめる時点です。"
+  },
+  {
+    "id": "gx0185",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "接続詞・時",
+    "question": "These apples are still dirty. Wash them (　) you eat them. Don't eat any until they're clean.",
+    "choices": [
+      "while",
+      "before",
+      "after",
+      "during"
+    ],
+    "correctAnswer": "before",
+    "translation": "このリンゴはまだ汚れています。食べる前に洗ってください。きれいになるまでは食べないでください。",
+    "explanation": "先にリンゴを洗い、そのあとで食べる順序なので before を使います。during の後ろには名詞などが来ます。"
+  },
+  {
+    "id": "gx0186",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "接続詞・時",
+    "question": "I was reading (　) my older brother was cooking.",
+    "choices": [
+      "because of",
+      "while",
+      "until then",
+      "during"
+    ],
+    "correctAnswer": "while",
+    "translation": "兄が料理をしている間、私は読書をしていました。",
+    "explanation": "while は二つの動作が同じ時間に起きたことを表します。後ろの my older brother was cooking が「兄が料理をしている」という節です。"
+  },
+  {
+    "id": "gx0187",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "接続詞・理由",
+    "question": "(　) it was raining hard, we had our picnic indoors.",
+    "choices": [
+      "Because of",
+      "Despite",
+      "During",
+      "Because"
+    ],
+    "correctAnswer": "Because",
+    "translation": "雨が激しく降っていたので、私たちは屋内でピクニックをしました。",
+    "explanation": "it was raining hard がピクニックを屋内でした理由です。主語と動詞を含む理由の節は、文頭でも Because で始められます。"
+  },
+  {
+    "id": "gx0188",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "接続詞・条件",
+    "question": "(　) you need help with your homework, just ask me.",
+    "choices": [
+      "Because of",
+      "In case of",
+      "During",
+      "If"
+    ],
+    "correctAnswer": "If",
+    "translation": "宿題で助けが必要なら、遠慮なく私に聞いてください。",
+    "explanation": "If you need help は「助けが必要なら」という条件を表します。If の後ろには you need help のように主語と動詞が来ます。"
+  },
+  {
+    "id": "gx0189",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "接続詞・時",
+    "question": "I went to bed at ten last night (　) I finished my homework at eight.",
+    "choices": [
+      "before",
+      "while",
+      "after",
+      "as soon as"
+    ],
+    "correctAnswer": "after",
+    "translation": "昨夜は8時に宿題を終え、夜10時に寝ました。",
+    "explanation": "宿題を終えた8時よりも、寝た10時のほうが後なので after を使います。as soon as は「～するとすぐに」です。"
+  },
+  {
+    "id": "gx0190",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "接続詞・時",
+    "question": "I will tell you (　) I get the result. I'll send you a message right away.",
+    "choices": [
+      "until",
+      "during",
+      "as soon as",
+      "long before"
+    ],
+    "correctAnswer": "as soon as",
+    "translation": "結果が分かったらすぐに伝えます。すぐにメッセージを送ります。",
+    "explanation": "right away が「すぐに」という手がかりです。as soon as I get the result は「結果が分かるとすぐに」を表します。"
+  },
+  {
+    "id": "gx0191",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "接続詞・時",
+    "question": "She was happy (　) she heard the good news.",
+    "choices": [
+      "because of",
+      "than",
+      "during",
+      "when"
+    ],
+    "correctAnswer": "when",
+    "translation": "いい知らせを聞いたとき、彼女はうれしくなりました。",
+    "explanation": "when she heard the good news は「いい知らせを聞いたとき」という時を表します。when の後ろに主語 she と動詞 heard が続きます。"
+  },
+  {
+    "id": "gx0192",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "接続詞・時",
+    "question": "We won't leave until the rain (　).",
+    "choices": [
+      "stops",
+      "will stop",
+      "stopping",
+      "stopped"
+    ],
+    "correctAnswer": "stops",
+    "translation": "雨がやむまで、私たちは出発しません。",
+    "explanation": "until the rain stops は出発を待つ期限を表します。未来のことでも、このような until の節では現在形を使います。"
+  },
+  {
+    "id": "gx0193",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・語順",
+    "question": "Do you know where (　) after school?",
+    "choices": [
+      "goes Ken",
+      "Ken goes",
+      "does Ken go",
+      "Ken go"
+    ],
+    "correctAnswer": "Ken goes",
+    "translation": "ケンが放課後どこへ行くか知っていますか。",
+    "explanation": "Do you know の後ろに疑問を組み込むと、where の後ろは主語 Ken、動詞 goes の順になります。"
+  },
+  {
+    "id": "gx0194",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・語順",
+    "question": "Can you tell me what (　)?",
+    "choices": [
+      "does this mean",
+      "this mean",
+      "means this",
+      "this means"
+    ],
+    "correctAnswer": "this means",
+    "translation": "これが何を意味するのか教えてくれますか。",
+    "explanation": "what の後ろに主語 this、動詞 means を置きます。What does this mean? と直接聞くときは does が主語の前に来ます。"
+  },
+  {
+    "id": "gx0195",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・疑問詞",
+    "question": "The train is ready, but I don't know (　) it leaves. Could you check the departure time?",
+    "choices": [
+      "which",
+      "what",
+      "when",
+      "who"
+    ],
+    "correctAnswer": "when",
+    "translation": "列車は出発の準備ができていますが、いつ出るのか分かりません。出発時刻を確認してくれますか。",
+    "explanation": "departure time は「出発時刻」です。出発する時を知りたいので、when it leaves を使います。"
+  },
+  {
+    "id": "gx0196",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・語順",
+    "question": "Do you know how old (　)?",
+    "choices": [
+      "is she",
+      "she has",
+      "she is",
+      "does she"
+    ],
+    "correctAnswer": "she is",
+    "translation": "彼女が何歳か知っていますか。",
+    "explanation": "年齢をたずねる how old に、主語 she、be動詞 is の順で続けます。Do you know に続く間接疑問では、この語順になります。"
+  },
+  {
+    "id": "gx0197",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・語順",
+    "question": "I like your hat. Please tell me where (　).",
+    "choices": [
+      "bought you it",
+      "you bought it",
+      "did you buy it",
+      "you it bought"
+    ],
+    "correctAnswer": "you bought it",
+    "translation": "すてきな帽子ですね。どこで買ったのか教えてください。",
+    "explanation": "買った場所を聞く where の後ろを、主語 you、動詞 bought、目的語 it の順にします。"
+  },
+  {
+    "id": "gx0198",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・疑問詞",
+    "question": "I wonder (　) he's late. Did he miss his bus?",
+    "choices": [
+      "which",
+      "why",
+      "where",
+      "what"
+    ],
+    "correctAnswer": "why",
+    "translation": "なぜ彼は遅れているのでしょう。バスに乗り遅れたのでしょうか。",
+    "explanation": "バスに乗り遅れたのかと推測しているので、遅れの理由を表す why を使います。I wonder why ... は「なぜ～なのだろう」です。"
+  },
+  {
+    "id": "gx0199",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "間接疑問文・語順",
+    "question": "Do you remember what (　) yesterday?",
+    "choices": [
+      "ate we",
+      "did we eat",
+      "we were eat",
+      "we ate"
+    ],
+    "correctAnswer": "we ate",
+    "translation": "昨日何を食べたか覚えていますか。",
+    "explanation": "what は食べた物を表し、その後ろに主語 we、過去形 ate を置きます。Do you remember に続く間接疑問では did we eat の語順は使いません。"
+  },
+  {
+    "id": "gx0200",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "間接疑問文・語順",
+    "question": "Can you tell me how much (　)? I can't find the price.",
+    "choices": [
+      "this costing",
+      "this costs",
+      "costs this",
+      "does this cost"
+    ],
+    "correctAnswer": "this costs",
+    "translation": "これがいくらか教えてくれますか。値段が見当たりません。",
+    "explanation": "値段を聞く how much の後ろは主語 this、動詞 costs の順です。how much this costs が tell me の後ろに入ります。"
+  },
+  {
+    "id": "gx0201",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・語順",
+    "question": "I don't know where (　). I need them to open the door.",
+    "choices": [
+      "my keys is",
+      "my keys do",
+      "are my keys",
+      "my keys are"
+    ],
+    "correctAnswer": "my keys are",
+    "translation": "鍵がどこにあるか分かりません。ドアを開けるのに必要です。",
+    "explanation": "where の後ろは主語 my keys、be動詞の順です。keys は複数なので are を使います。"
+  },
+  {
+    "id": "gx0202",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "発展",
+    "grammar": "間接疑問文・疑問詞が主語",
+    "question": "Do you know who (　) yesterday? I want to call that person back.",
+    "choices": [
+      "called I",
+      "did he call",
+      "me called",
+      "called me"
+    ],
+    "correctAnswer": "called me",
+    "translation": "昨日、誰が私に電話をくれたか知っていますか。その人に折り返したいです。",
+    "explanation": "who が「電話をかけた人」を表す主語です。who のすぐ後ろに動詞 called を置き、その後ろに「私に」を表す me を続けます。"
+  },
+  {
+    "id": "gx0203",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・語順",
+    "question": "My watch has stopped. Can you tell me what time (　) now?",
+    "choices": [
+      "it is",
+      "does it",
+      "it does",
+      "is it"
+    ],
+    "correctAnswer": "it is",
+    "translation": "腕時計が止まってしまいました。今何時か教えてくれますか。",
+    "explanation": "what time が Can you tell me の後ろに入ると、その後ろは主語 it、be動詞 is の順になります。"
+  },
+  {
+    "id": "gx0204",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "間接疑問文・疑問詞",
+    "question": "I know when she gets to school, but I wonder (　) she gets there. Does she walk or take the bus?",
+    "choices": [
+      "when",
+      "who",
+      "how",
+      "where"
+    ],
+    "correctAnswer": "how",
+    "translation": "彼女が学校に着く時刻は知っていますが、どうやって通っているのでしょう。歩きでしょうか、それともバスでしょうか。",
+    "explanation": "歩きかバスかという通学の方法を聞いているので、「どうやって」を表す how を使います。"
+  },
+  {
+    "id": "gx0205",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "代名詞・所有代名詞",
+    "question": "This is my pen. That one is (　).",
+    "choices": [
+      "yourself",
+      "you",
+      "yours",
+      "your"
+    ],
+    "correctAnswer": "yours",
+    "translation": "これは私のペンです。そちらはあなたのです。",
+    "explanation": "yours は「あなたのもの」で、ここでは your pen の代わりをします。your を使うときは後ろに pen などの名詞が必要です。"
+  },
+  {
+    "id": "gx0206",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "代名詞・目的格",
+    "question": "My parents took (　) to the zoo.",
+    "choices": [
+      "I",
+      "me",
+      "my",
+      "mine"
+    ],
+    "correctAnswer": "me",
+    "translation": "両親は私を動物園に連れていってくれました。",
+    "explanation": "took A to B は「AをBへ連れていった」です。動詞 took の目的語には I の目的格 me を使います。"
+  },
+  {
+    "id": "gx0207",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "代名詞・所有代名詞",
+    "question": "Emi pointed to the shoes by the door. She said they were (　).",
+    "choices": [
+      "herself",
+      "her",
+      "she",
+      "hers"
+    ],
+    "correctAnswer": "hers",
+    "translation": "エミはドアのそばの靴を指さし、自分の靴だと言いました。",
+    "explanation": "hers は「彼女のもの」という所有代名詞で、ここでは her shoes を指します。"
+  },
+  {
+    "id": "gx0208",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "代名詞・再帰代名詞",
+    "question": "We enjoyed (　) at the party.",
+    "choices": [
+      "ourselves",
+      "we",
+      "us",
+      "our"
+    ],
+    "correctAnswer": "ourselves",
+    "translation": "私たちはパーティーで楽しく過ごしました。",
+    "explanation": "enjoy oneself は「楽しく過ごす」という表現です。主語が We なので ourselves を使います。"
+  },
+  {
+    "id": "gx0209",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "代名詞・再帰代名詞",
+    "question": "Ken made the chair by (　). No one helped him.",
+    "choices": [
+      "him",
+      "his",
+      "himself",
+      "themselves"
+    ],
+    "correctAnswer": "himself",
+    "translation": "ケンはそのいすを一人で作りました。誰にも手伝ってもらいませんでした。",
+    "explanation": "by oneself は「一人で」という意味です。作ったのはケン一人なので himself を使います。"
+  },
+  {
+    "id": "gx0210",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "代名詞・目的格",
+    "question": "The teacher gave (　) a new textbook at the start of class.",
+    "choices": [
+      "us",
+      "we",
+      "our",
+      "ours"
+    ],
+    "correctAnswer": "us",
+    "translation": "授業のはじめに、先生は私たちに新しい教科書をくれました。",
+    "explanation": "give A B は「AにBをあげる」です。受け取った人を示す A に We の目的格 us を使います。"
+  },
+  {
+    "id": "gx0211",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "代名詞・再帰代名詞",
+    "question": "The cat washed (　) after eating.",
+    "choices": [
+      "itself",
+      "it is",
+      "its",
+      "they"
+    ],
+    "correctAnswer": "itself",
+    "translation": "その猫は食べたあとに毛づくろいをしました。",
+    "explanation": "洗う猫と洗われる対象が同じなので、it の再帰代名詞 itself を使います。"
+  },
+  {
+    "id": "gx0212",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "代名詞・所有代名詞",
+    "question": "Those books are (　). We bought them yesterday.",
+    "choices": [
+      "ours",
+      "us",
+      "we",
+      "our"
+    ],
+    "correctAnswer": "ours",
+    "translation": "あの本は私たちのです。昨日買いました。",
+    "explanation": "名詞を添えずに「私たちのもの」と言うときは ours を使います。ここでは our books と同じものを指します。"
+  },
+  {
+    "id": "gx0213",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "代名詞・所有格",
+    "question": "My older sister and I helped (　) mother.",
+    "choices": [
+      "ours",
+      "our",
+      "us",
+      "we"
+    ],
+    "correctAnswer": "our",
+    "translation": "姉と私は母を手伝いました。",
+    "explanation": "名詞 mother の前に置く「私たちの」は所有格 our です。our mother は姉と私の母を指します。"
+  },
+  {
+    "id": "gx0214",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "代名詞・再帰代名詞",
+    "question": "Mika was alone. She looked at (　) in the mirror.",
+    "choices": [
+      "himself",
+      "herself",
+      "she",
+      "her"
+    ],
+    "correctAnswer": "herself",
+    "translation": "ミカは一人でした。彼女は鏡で自分の姿を見ました。",
+    "explanation": "何かを見るのは look at です。今回は主語 She が自分を見るので、at の後ろに herself を使います。"
+  },
+  {
+    "id": "gx0215",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "代名詞・目的格",
+    "question": "Two visitors are lost. Can you show (　) the way to the station?",
+    "choices": [
+      "their",
+      "theirs",
+      "them",
+      "they"
+    ],
+    "correctAnswer": "them",
+    "translation": "来訪者が二人、道に迷っています。その人たちに駅への道を教えてくれますか。",
+    "explanation": "show A the way は「Aに道を教える」です。A が来訪者二人を指すので they の目的格 them を使います。"
+  },
+  {
+    "id": "gx0216",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "代名詞・所有代名詞",
+    "question": "This isn't his bag. (　) is the blue bag on the shelf.",
+    "choices": [
+      "He",
+      "Himself",
+      "His",
+      "Him"
+    ],
+    "correctAnswer": "His",
+    "translation": "これは彼のかばんではありません。棚の上にある青いかばんが彼のものです。",
+    "explanation": "ここでの His は his bag の意味です。his は名詞の前にも、「彼のもの」を表して単独でも使えます。"
+  },
+  {
+    "id": "gx0217",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "前置詞・時刻",
+    "question": "Our music lesson starts (　) three o'clock.",
+    "choices": [
+      "on",
+      "between",
+      "at",
+      "in"
+    ],
+    "correctAnswer": "at",
+    "translation": "私たちの音楽の授業は3時に始まります。",
+    "explanation": "three o'clock は時計の時刻です。時刻の前には at を使います。"
+  },
+  {
+    "id": "gx0218",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "前置詞・曜日",
+    "question": "We have a soccer game (　) Saturday.",
+    "choices": [
+      "at",
+      "with",
+      "on",
+      "in"
+    ],
+    "correctAnswer": "on",
+    "translation": "土曜日にサッカーの試合があります。",
+    "explanation": "Saturday は曜日です。「土曜日に」と言うときは on Saturday を使います。"
+  },
+  {
+    "id": "gx0219",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "前置詞・月",
+    "question": "My family usually travels (　) August.",
+    "choices": [
+      "to",
+      "in",
+      "on",
+      "at"
+    ],
+    "correctAnswer": "in",
+    "translation": "私の家族はたいてい8月に旅行します。",
+    "explanation": "August のように月だけを表す語の前では in を使います。in August は「8月に」です。"
+  },
+  {
+    "id": "gx0220",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "前置詞・場所",
+    "question": "Please put the books (　) the top shelf next to the dictionaries.",
+    "choices": [
+      "during",
+      "on",
+      "from",
+      "to"
+    ],
+    "correctAnswer": "on",
+    "translation": "その本をいちばん上の棚の、辞書の隣に置いてください。",
+    "explanation": "物を棚の上に置くので on the top shelf を使います。next to the dictionaries が棚の上の位置を指定しています。"
+  },
+  {
+    "id": "gx0221",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "前置詞・手段",
+    "question": "My older sister went to school (　) bus.",
+    "choices": [
+      "at",
+      "in",
+      "by",
+      "with"
+    ],
+    "correctAnswer": "by",
+    "translation": "姉はバスで学校に行きました。",
+    "explanation": "交通手段を表すときは by bus のように、by の後ろに冠詞を付けずに乗り物の名前を置きます。"
+  },
+  {
+    "id": "gx0222",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "前置詞・到着地点",
+    "question": "The train arrived (　) the station at noon.",
+    "choices": [
+      "with",
+      "for",
+      "on",
+      "at"
+    ],
+    "correctAnswer": "at",
+    "translation": "列車は正午に駅に到着しました。",
+    "explanation": "駅のような具体的な到着地点には arrive at を使います。文末の at noon は到着時刻を表します。"
+  },
+  {
+    "id": "gx0223",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "数量・数えられる名詞",
+    "question": "There are many (　) in the park. Some of them are playing on the swings.",
+    "choices": [
+      "children",
+      "grass",
+      "child",
+      "water"
+    ],
+    "correctAnswer": "children",
+    "translation": "公園には子どもがたくさんいます。そのうち何人かはブランコで遊んでいます。",
+    "explanation": "many の後ろには数えられる名詞の複数形が来ます。「子ども」を表す child の複数形は children です。"
+  },
+  {
+    "id": "gx0224",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "数量・数えられない名詞",
+    "question": "How (　) water do you need to make the soup?",
+    "choices": [
+      "much",
+      "often",
+      "many",
+      "long"
+    ],
+    "correctAnswer": "much",
+    "translation": "スープを作るのに水はどれくらい必要ですか。",
+    "explanation": "water は個数を数えず量で扱うので、どれくらいの水か聞くには how much water を使います。"
+  },
+  {
+    "id": "gx0225",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "基礎",
+    "grammar": "数量・数えられる名詞",
+    "question": "How (　) apples did you buy? I need six to make the pie.",
+    "choices": [
+      "much",
+      "long",
+      "many",
+      "often"
+    ],
+    "correctAnswer": "many",
+    "translation": "リンゴをいくつ買いましたか。パイを作るのに6個必要です。",
+    "explanation": "apples は個数を数えられる名詞の複数形なので、個数を聞く how many を使います。"
+  },
+  {
+    "id": "gx0226",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "数量・数えられない名詞",
+    "question": "There is only a little (　) left in the bottle.",
+    "choices": [
+      "candies",
+      "grapes",
+      "berries",
+      "water"
+    ],
+    "correctAnswer": "water",
+    "translation": "ボトルには水がほんの少ししか残っていません。",
+    "explanation": "a little は水のように数えず量で扱うものに使います。only a little water は「ほんの少しの水」です。"
+  },
+  {
+    "id": "gx0227",
+    "grade": "3",
+    "category": "文法",
+    "difficulty": "標準",
+    "grammar": "数量・数えられる名詞",
+    "question": "I have a few (　) in my bag.",
+    "choices": [
+      "pencils",
+      "ink",
+      "glue",
+      "paper"
+    ],
+    "correctAnswer": "pencils",
+    "translation": "かばんの中に鉛筆が数本あります。",
+    "explanation": "a few は「いくつかの」という意味で、数えられる名詞の複数形が続きます。pencils は鉛筆を一本ずつ数えられます。"
   }
 ]

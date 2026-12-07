@@ -44,14 +44,14 @@ test('JavaScript syntax and JSON structure', () => {
   assert.equal(Game.validateQuestions(questions), questions);
   assert.equal(Game.validateQuestions(grammar, 'grammar'), grammar);
   assert.equal(questions.length, 1000);
-  assert.equal(grammar.length, 73);
-  assert.equal(ids.size, 1148);
+  assert.equal(grammar.length, 300);
+  assert.equal(ids.size, 1375);
   assert.deepEqual(questions.slice(0, 100).map(item => item.id),
     Array.from({ length: 100 }, (_, index) => `q${String(index + 1).padStart(2, '0')}`));
   assert.deepEqual(grammar.slice(0, 40).map(item => item.id),
     Array.from({ length: 40 }, (_, index) => `g${String(index + 1).padStart(3, '0')}`));
   assert.equal(new Set(questions.map(item => item.question)).size, 1000);
-  assert.equal(new Set(grammar.map(item => item.question)).size, 73);
+  assert.equal(new Set(grammar.map(item => item.question)).size, 300);
   for (const item of grammar) {
     assert.equal(item.choices.filter(choice => choice === item.correctAnswer).length, 1);
     assert.equal(Game.completeSentence(item), item.question.replace('(　)', item.correctAnswer));
@@ -85,7 +85,7 @@ test('STEP 07 materials preserve counts, unique IDs, structure and word ranges',
   assert.equal(writing.filter(item => item.type === 'email').length, 14);
   assert.equal(writing.filter(item => item.type === 'opinion').length, 14);
   const all = [...ids, ...writingIds, ...passages.map(passage => passage.id)];
-  assert.equal(new Set(all).size, 1187);
+  assert.equal(new Set(all).size, 1414);
   assert.ok(all.every(id => /^[a-z0-9-]{1,64}$/.test(id)));
   for (const question of [...listening, ...readingQuestions]) {
     assert.equal(question.choices.filter(choice => choice === question.correctAnswer).length, 1);
@@ -563,10 +563,10 @@ test('Calendar dates, mastery, writing eligibility and practice scores do not in
 
 test('Exam uses whole passages, distinct final materials and grades blanks and self-checks', () => {
   assert.equal(Game.validateQuestions(contextual, 'contextual').length, 15);
-  assert.equal(Game.validateQuestions(conversation, 'conversation').length, 40);
+  assert.equal(Game.validateQuestions(conversation, 'conversation').length, 150);
   assert.equal(Exam.validateFinal(finalExam), finalExam);
   const standard = { contextual, conversation, reading: passages, writing, listening };
-  assert.equal(new Set([...collectionQuestions.keys()]).size, 1203);
+  assert.equal(new Set([...collectionQuestions.keys()]).size, 1540);
   for (let i = 0; i < 10; i++) {
     const practice = Exam.create(standard, false, 0);
     const long = practice.written.filter(item => item.passage);
@@ -794,4 +794,42 @@ test('Vocabulary practice and formal save restoration work with old and new IDs 
   const restored = Records.readBackup(Records.exportText(record, 100), ids).data;
   assert.deepEqual(Array.from(restored.review), review);
   for (const item of review) assert.equal(restored.collection.questions[item].c, 1);
+});
+
+
+test('Expanded grammar and conversation banks are complete and have stable candidate IDs', () => {
+  const groups = [
+    ['grammar', grammar, 73, 227],
+    ['conversation', conversation, 40, 110],
+  ];
+  const key = text => text.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g, '');
+  for (const [mode, bank, published, additions] of groups) {
+    const draft = JSON.parse(read('drafts/' + mode + '-expansion.json')).items;
+    const added = bank.slice(published);
+    assert.equal(added.length, additions);
+    assert.deepEqual(added.map(q => q.id), draft.map(q => q.id));
+    for (const item of added) {
+      assert.equal(new Set(item.choices.map(key)).size, 4, item.id);
+      assert.ok(['基礎', '標準', '発展'].includes(item.difficulty), item.id);
+      assert.match(item.translation, /[ぁ-んァ-ヶ一-龯]/, item.id);
+      assert.match(item.explanation, /[ぁ-んァ-ヶ一-龯]/, item.id);
+      assert.doesNotMatch(Game.completeSentence(item), /\(　\)/, item.id);
+    }
+  }
+});
+
+test('Grammar and conversation practice and formal backups support old and new IDs', () => {
+  const review = ['g001', 'gx0001', 'c001', 'cx0001'];
+  for (const [bank, first, second] of [[grammar, ...review.slice(0, 2)], [conversation, ...review.slice(2)]]) {
+    const stage = Game.createStage(bank, review, () => 0.5);
+    assert.deepEqual(new Set(Array.from(stage.questions.slice(0, 2), q => q.id)), new Set([first, second]));
+    assert.equal(Game.answer(stage, stage.questions[0].correctAnswer).correct, true);
+  }
+  const allQuestionIds = new Set(collectionQuestions.keys());
+  const progress = Records.load(allQuestionIds).data;
+  progress.review = review;
+  for (const id of review) Collection.answer(progress.collection, id, true, true, '2026-12-07');
+  const restored = Records.readBackup(Records.exportText(progress, 100), allQuestionIds).data;
+  assert.deepEqual(Array.from(restored.review), review);
+  for (const id of review) assert.equal(restored.collection.questions[id].c, 1);
 });

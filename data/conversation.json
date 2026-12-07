@@ -638,5 +638,1875 @@
     "category": "会話文空所補充",
     "difficulty": "標準",
     "translation": "A：ジルは私たちの計画について何と言った？ B：その案が気に入ったよ。私たちと一緒に来たいそうだ。"
+  },
+  {
+    "id": "cx0001",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "学校・授業",
+    "question": "A: I left my English textbook at home.\nB: (　) We can share mine.",
+    "choices": [
+      "Could you bring it?",
+      "Don't worry.",
+      "You can keep it.",
+      "Please open yours."
+    ],
+    "correctAnswer": "Don't worry.",
+    "translation": "A: 英語の教科書を家に置いてきちゃった。\nB: 心配しないで。私の教科書を一緒に使おう。",
+    "explanation": "share mine は「私の教科書を一緒に使う」という提案。教科書を忘れた相手を安心させる返事が合う。"
+  },
+  {
+    "id": "cx0002",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "学校・授業",
+    "question": "A: I didn't hear the page number. (　)\nB: Page twenty-three. That's where today's story begins.",
+    "choices": [
+      "Which story did we read last week?",
+      "How many pages is this story?",
+      "What page should we turn to?",
+      "What does the title mean?"
+    ],
+    "correctAnswer": "What page should we turn to?",
+    "translation": "A: 先生が言ったページを聞き逃したよ。何ページを開けばいい？\nB: 23ページだよ。今日読む物語はそこから始まるよ。",
+    "explanation": "On page twenty-three は「23ページに」という場所を表す。物語の長さや題名ではなく、今開くページを尋ねている。"
+  },
+  {
+    "id": "cx0003",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "学校・授業",
+    "question": "A: When is our science report due?\nB: (　) We still have three days.",
+    "choices": [
+      "For three days.",
+      "In Room 3.",
+      "Last Friday.",
+      "This Friday."
+    ],
+    "correctAnswer": "This Friday.",
+    "translation": "A: 理科のレポートの締め切りはいつ？\nB: 今週の金曜日だよ。まだ3日あるよ。",
+    "explanation": "due はここでは「提出期限が来る」という意味。still have three days から締め切りはこれから来る日だと分かる。"
+  },
+  {
+    "id": "cx0004",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "学校・授業",
+    "question": "A: I don't understand this word.\nB: (　) It has a good example sentence.",
+    "choices": [
+      "Why don't you read the word aloud?",
+      "Why don't you check the dictionary?",
+      "Why don't you check the class schedule?",
+      "Why don't you write your own sentence?"
+    ],
+    "correctAnswer": "Why don't you check the dictionary?",
+    "translation": "A: この単語の意味が分からないよ。\nB: 辞書で調べてみたら？ その単語の分かりやすい例文が載っているよ。",
+    "explanation": "この場面の check the dictionary は「辞書で調べる」という意味。辞書に載っている例文を読めば、意味を確かめられる。"
+  },
+  {
+    "id": "cx0005",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "学校・授業",
+    "question": "A: What did the teacher ask us to bring?\nB: (　) We're going to make paper flowers.",
+    "choices": [
+      "Some flower seeds.",
+      "A pair of gloves.",
+      "Some colored paper.",
+      "A bottle of water."
+    ],
+    "correctAnswer": "Some colored paper.",
+    "translation": "A: 先生は何を持ってくるように言ってた？\nB: 色紙だよ。紙の花を作るんだ。",
+    "explanation": "paper flowers は「紙の花」。花を育てる道具ではなく、工作の材料となる colored paper が合う。"
+  },
+  {
+    "id": "cx0006",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "学校・授業",
+    "question": "A: I got full marks on the spelling test.\nB: (　) All that practice helped.",
+    "choices": [
+      "Better luck next time!",
+      "Don't be late!",
+      "That's too bad!",
+      "Well done!"
+    ],
+    "correctAnswer": "Well done!",
+    "translation": "A: つづりのテストで満点を取ったよ。\nB: よくやったね！ たくさん練習したおかげだね。",
+    "explanation": "full marks は「満点」。練習の成果をほめる場面なので Well done! が合う。"
+  },
+  {
+    "id": "cx0007",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "学校・授業",
+    "question": "A: Can you explain the last question to me?\nB: (　) Let's look at it together.",
+    "choices": [
+      "Of course.",
+      "Not right now.",
+      "I can't help you.",
+      "I don't have the question."
+    ],
+    "correctAnswer": "Of course.",
+    "translation": "A: 最後の問題を説明してくれる？\nB: もちろん。一緒に見てみよう。",
+    "explanation": "Let's look at it together はその問題を一緒に確認しようという提案。頼みを引き受ける Of course. が合う。"
+  },
+  {
+    "id": "cx0008",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "学校・授業",
+    "question": "A: (　)\nB: We have math first, and then music.",
+    "choices": [
+      "What time does music class start?",
+      "What do we need for math class?",
+      "What classes do we have this morning?",
+      "Which class did we have yesterday?"
+    ],
+    "correctAnswer": "What classes do we have this morning?",
+    "translation": "A: 時間割を持ってくるのを忘れたよ。今日の午前中は何の授業があるの？\nB: 最初に数学があって、その次は音楽だよ。",
+    "explanation": "math first, and then music と教科が順番に挙がっているので、午前中の授業を尋ねる質問が合う。"
+  },
+  {
+    "id": "cx0009",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "学校・授業",
+    "question": "A: I missed yesterday's lesson.\nB: (　) You can copy my notes.",
+    "choices": [
+      "Here is the class schedule.",
+      "You can take my umbrella.",
+      "I left my notebook at home.",
+      "Here is my notebook."
+    ],
+    "correctAnswer": "Here is my notebook.",
+    "translation": "A: 昨日の授業に出られなかったんだ。\nB: 私のノートをどうぞ。書いたことを写していいよ。",
+    "explanation": "copy my notes は「私が書いたことを写す」。欠席した相手に授業のノートを渡す言葉が合う。"
+  },
+  {
+    "id": "cx0010",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "学校・授業",
+    "question": "A: Why are you going to the computer room?\nB: (　) I need some information about the moon.",
+    "choices": [
+      "To work on my science project.",
+      "To print my math homework.",
+      "To send a message to my friend.",
+      "To check the sports results."
+    ],
+    "correctAnswer": "To work on my science project.",
+    "translation": "A: どうしてパソコン室に行くの？\nB: 理科の課題を進めるためだよ。月についての情報が必要なんだ。",
+    "explanation": "Why に To＋動詞で目的を答えている。about the moon という情報から、理科の課題だと分かる。"
+  },
+  {
+    "id": "cx0011",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "買い物・支払い",
+    "question": "A: How much are these notebooks?\nB: (　) Two will cost three hundred yen.",
+    "choices": [
+      "They're 300 yen each.",
+      "They're 150 yen each.",
+      "They're 100 yen each.",
+      "They're 500 yen each."
+    ],
+    "correctAnswer": "They're 150 yen each.",
+    "translation": "A: このノートはいくらですか。\nB: 1冊150円です。2冊で300円になります。",
+    "explanation": "each は「1つにつき」。ノート2冊で300円なので、1冊は150円になる。"
+  },
+  {
+    "id": "cx0012",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "買い物・支払い",
+    "question": "A: I like this jacket, but the sleeves are too long. Can you fix them?\nB: (　) May I take your measurements?",
+    "choices": [
+      "We can make the sleeves longer.",
+      "We can take it back for you.",
+      "We can show you a lighter jacket.",
+      "We can make the sleeves shorter."
+    ],
+    "correctAnswer": "We can make the sleeves shorter.",
+    "translation": "A: このジャケットは気に入ったんですが、袖が長すぎます。袖を直してもらえますか。\nB: 袖を短くできますよ。採寸しましょうか。",
+    "explanation": "sleeves are too long から、直したいのは袖の長さ。shorter は「より短く」という意味で、希望に合う対応を表す。"
+  },
+  {
+    "id": "cx0013",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "買い物・支払い",
+    "question": "A: Do you have this bag in green?\nB: (　) We only have blue and black left.",
+    "choices": [
+      "I'm afraid not.",
+      "Yes, we do.",
+      "It's the last green one.",
+      "The green ones just came in."
+    ],
+    "correctAnswer": "I'm afraid not.",
+    "translation": "A: このかばんの緑色はありますか。\nB: 申し訳ありませんが、ありません。青と黒しか残っていません。",
+    "explanation": "only have blue and black left で「青と黒しか残っていない」と伝えている。I'm afraid not. は丁寧に否定する表現。"
+  },
+  {
+    "id": "cx0014",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "買い物・支払い",
+    "question": "A: Can I pay by credit card?\nB: (　) Please put your card here.",
+    "choices": [
+      "Sorry, cash only.",
+      "Yes, you can.",
+      "You can pay at the next counter.",
+      "No, the card reader is broken."
+    ],
+    "correctAnswer": "Yes, you can.",
+    "translation": "A: クレジットカードで払えますか。\nB: はい、払えます。こちらにカードを置いてください。",
+    "explanation": "put your card here とカードを置く場所を案内しているので、この場でカード払いができると分かる。"
+  },
+  {
+    "id": "cx0015",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "買い物・支払い",
+    "question": "A: That's six hundred yen. (　)\nB: No, thank you. I brought my own shopping bag.",
+    "choices": [
+      "Would you like a receipt?",
+      "Would you like to see another size?",
+      "Would you like a bag?",
+      "Would you like to pay by card?"
+    ],
+    "correctAnswer": "Would you like a bag?",
+    "translation": "A: お会計は600円です。袋はご入用ですか。\nB: いいえ、結構です。買い物袋を持ってきました。",
+    "explanation": "brought my own shopping bag と断る理由を述べているので、店員は袋が必要かどうかを聞いている。"
+  },
+  {
+    "id": "cx0016",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "買い物・支払い",
+    "question": "A: I'm looking for a birthday present for my brother.\nB: (　) We have some new board games.",
+    "choices": [
+      "Does he like games?",
+      "Does he need a new backpack?",
+      "What kind of music does he like?",
+      "Do you know his shoe size?"
+    ],
+    "correctAnswer": "Does he like games?",
+    "translation": "A: 弟の誕生日プレゼントを探しています。\nB: 弟さんはゲームがお好きですか。新しいボードゲームが入っていますよ。",
+    "explanation": "board games は盤やカードなどを使って遊ぶゲーム。贈り物の候補として紹介する前に、相手の好みを尋ねている。"
+  },
+  {
+    "id": "cx0017",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "買い物・支払い",
+    "question": "A: Is the bookstore still open?\nB: (　) It closes in ten minutes, so hurry.",
+    "choices": [
+      "No, it closed early today.",
+      "Yes, it is.",
+      "No, it opens in an hour.",
+      "Yes, it stays open all night."
+    ],
+    "correctAnswer": "Yes, it is.",
+    "translation": "A: 本屋はまだ開いている？\nB: うん、開いているよ。あと10分で閉まるから急いで。",
+    "explanation": "closes in ten minutes は「10分後に閉まる」。今は開いているので Yes, it is. と答える。"
+  },
+  {
+    "id": "cx0018",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "買い物・支払い",
+    "question": "A: I'd like to return this sweater.\nB: (　) We need it to check your purchase.",
+    "choices": [
+      "Do you remember the price?",
+      "Would you like a bigger sweater?",
+      "Do you have the receipt?",
+      "Do you have a shopping bag?"
+    ],
+    "correctAnswer": "Do you have the receipt?",
+    "translation": "A: このセーターを返品したいのですが。\nB: レシートをお持ちですか。お買い上げを確認するのに必要です。",
+    "explanation": "check your purchase は「購入したことを確認する」。We need it の it は、その確認に使える receipt（レシート）を指す。"
+  },
+  {
+    "id": "cx0019",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "買い物・支払い",
+    "question": "A: Which apples are cheaper? The ones on the right are 120 yen each.\nB: (　) These are 90 yen each, and they're from a farm near here.",
+    "choices": [
+      "The ones on the right.",
+      "They're the same price.",
+      "They're both 90 yen each.",
+      "The ones on the left."
+    ],
+    "correctAnswer": "The ones on the left.",
+    "translation": "A: どちらのりんごが安いですか。右のりんごは1個120円ですね。\nB: 左のりんごです。こちらは1個90円で、近くの農場で取れたものです。",
+    "explanation": "右のりんごは120円で、後半の These are 90 yen each は指し示したりんごについての説明。90円の左のりんごが安い。"
+  },
+  {
+    "id": "cx0020",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "買い物・支払い",
+    "question": "A: I only have a thousand-yen bill.\nB: (　) Here's your change.",
+    "choices": [
+      "We only take coins.",
+      "That's fine.",
+      "Please pay with a smaller bill.",
+      "I can't change that bill."
+    ],
+    "correctAnswer": "That's fine.",
+    "translation": "A: 千円札しか持っていないんですが。\nB: 大丈夫です。お釣りをどうぞ。",
+    "explanation": "change はここでは「お釣り」。お釣りを渡しているので、千円札で支払えたと分かる。"
+  },
+  {
+    "id": "cx0021",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "交通・道案内",
+    "question": "A: Which bus goes to the city museum?\nB: (　) Get off at the third stop.",
+    "choices": [
+      "Take the train at platform five.",
+      "Get off at this stop.",
+      "Take bus number five.",
+      "Buy your museum ticket inside."
+    ],
+    "correctAnswer": "Take bus number five.",
+    "translation": "A: 市立博物館へ行くのはどのバスですか。\nB: 5番のバスに乗ってください。3つ目の停留所で降りてください。",
+    "explanation": "Which bus は「どのバス」。Take bus number five は乗るバスの番号を伝え、続けて降りる停留所を案内している。"
+  },
+  {
+    "id": "cx0022",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "交通・道案内",
+    "question": "A: Let's go to the art museum. We can take the train. (　)\nB: About twenty minutes from this station.",
+    "choices": [
+      "What time does it open?",
+      "How far is it from the museum to the bus stop?",
+      "How often do the trains come?",
+      "How long does it take to get there?"
+    ],
+    "correctAnswer": "How long does it take to get there?",
+    "translation": "A: 美術館に行こう。電車で行けるよ。着くまでどのくらいかかる？\nB: この駅から約20分だよ。",
+    "explanation": "About twenty minutes は時間の長さを表す。美術館へ電車で行く話なので、到着までにかかる時間を尋ねている。"
+  },
+  {
+    "id": "cx0023",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "交通・道案内",
+    "question": "A: I think we got on the wrong train. Can we get off as soon as possible?\nB: (　) Then we can take a train back.",
+    "choices": [
+      "Let's get off at the next station.",
+      "Let's ride to the end of the line.",
+      "Let's wait until we're across the river.",
+      "Let's get off after we pass through five more stations."
+    ],
+    "correctAnswer": "Let's get off at the next station.",
+    "translation": "A: 違う電車に乗っちゃったみたい。できるだけ早く降りられるかな。\nB: 次の駅で降りよう。そうすれば電車で戻れるよ。",
+    "explanation": "as soon as possible は「できるだけ早く」。早く降りたいと言っているので、次の駅で降りて戻る提案が合う。"
+  },
+  {
+    "id": "cx0024",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "交通・道案内",
+    "question": "A: Excuse me. Where can I buy a ticket?\nB: (　) You can choose English on the screen.",
+    "choices": [
+      "From the driver on the bus.",
+      "At the shop across the street.",
+      "At that machine over there.",
+      "From the person at the gate."
+    ],
+    "correctAnswer": "At that machine over there.",
+    "translation": "A: すみません。切符はどこで買えますか。\nB: あそこにある機械で買えます。画面で英語を選べますよ。",
+    "explanation": "choose English on the screen から、画面を操作して切符を買うと分かる。その場にある機械を指す答えが合う。"
+  },
+  {
+    "id": "cx0025",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "交通・道案内",
+    "question": "A: It's ten ten now. What time does the next bus leave?\nB: (　) We have only five minutes.",
+    "choices": [
+      "At ten thirty.",
+      "At ten oh five.",
+      "At eleven fifteen.",
+      "At ten fifteen."
+    ],
+    "correctAnswer": "At ten fifteen.",
+    "translation": "A: 今は10時10分だよ。次のバスは何時に出るの？\nB: 10時15分だよ。あと5分しかないね。",
+    "explanation": "ten ten は「10時10分」。あと5分で出るので、ten fifteen（10時15分）が合う。"
+  },
+  {
+    "id": "cx0026",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "交通・道案内",
+    "question": "A: Is there a bicycle parking area near here?\nB: (　) It's behind the station.",
+    "choices": [
+      "Yes, there is.",
+      "No, there isn't.",
+      "Yes, but it's far from here.",
+      "Yes, it's in front of the station."
+    ],
+    "correctAnswer": "Yes, there is.",
+    "translation": "A: この近くに駐輪場はありますか。\nB: はい、あります。駅の裏にあります。",
+    "explanation": "It's behind the station. は近くの駐輪場の場所を示す。Is there ...? への肯定の答えは Yes, there is."
+  },
+  {
+    "id": "cx0027",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "交通・道案内",
+    "question": "A: I'm looking for the hospital.\nB: (　) You'll see it across from the park.",
+    "choices": [
+      "Go back to the station. The hospital is inside it.",
+      "Go straight along this street.",
+      "Go into the park. The hospital is in the middle of it.",
+      "It's at the far end of the park, inside the gate."
+    ],
+    "correctAnswer": "Go straight along this street.",
+    "translation": "A: 病院を探しています。\nB: この道をまっすぐ行ってください。公園の向かいに見えますよ。",
+    "explanation": "across from the park は「公園の向かいに」。この道を進んだ先を案内する Go straight along this street. が合う。"
+  },
+  {
+    "id": "cx0028",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "交通・道案内",
+    "question": "A: Why are you taking a taxi?\nB: (　) I have three heavy bags.",
+    "choices": [
+      "I'm going to walk there instead.",
+      "My suitcase is light, so I'll take the bus.",
+      "I sent all my bags to the hotel yesterday.",
+      "It's hard to get on the bus with all my luggage."
+    ],
+    "correctAnswer": "It's hard to get on the bus with all my luggage.",
+    "translation": "A: どうしてタクシーに乗るの？\nB: 荷物を全部持ってバスに乗るのは大変なんだ。重いかばんが三つあるんだよ。",
+    "explanation": "three heavy bags は「重いかばんが三つ」。荷物の多さと重さが、バスではなくタクシーを選ぶ理由になっている。"
+  },
+  {
+    "id": "cx0029",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "交通・道案内",
+    "question": "A: I need to get to the airport. (　)\nB: No. You have to change trains at Central Station.",
+    "choices": [
+      "Does this train go straight to the airport?",
+      "Does this train stop at Central Station?",
+      "Is there a train station at the airport?",
+      "Do I have to change trains to get to the airport?"
+    ],
+    "correctAnswer": "Does this train go straight to the airport?",
+    "translation": "A: 空港に行きたいのですが。この電車は空港まで乗り換えなしで行きますか。\nB: いいえ。セントラル駅で乗り換える必要があります。",
+    "explanation": "change trains は「電車を乗り換える」。最初に No と答えているので、質問は乗り換えの有無のうち、直通かどうかを尋ねている。"
+  },
+  {
+    "id": "cx0030",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "交通・道案内",
+    "question": "A: Where should I meet you at the station?\nB: (　) I'll be waiting next to the big clock above the front doors.",
+    "choices": [
+      "At the ticket machine by platform four.",
+      "At the main entrance.",
+      "On the train.",
+      "At the coffee shop outside the back exit."
+    ],
+    "correctAnswer": "At the main entrance.",
+    "translation": "A: 駅のどこで会えばいい？\nB: 正面入り口で。正面のドアの上にある大きな時計のそばで待っているよ。",
+    "explanation": "the front doors は建物の正面のドア。待つ場所がその上の時計のそばなので、集合場所は正面入り口になる。"
+  },
+  {
+    "id": "cx0031",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "予定・誘い",
+    "question": "A: Are you free this Saturday afternoon?\nB: (　) My piano lesson is in the morning.",
+    "choices": [
+      "No, I have piano lessons all afternoon.",
+      "Only in the morning.",
+      "Yes, I am.",
+      "No, my afternoon piano lesson starts at two."
+    ],
+    "correctAnswer": "Yes, I am.",
+    "translation": "A: 今週の土曜日の午後は空いてる？\nB: うん、空いてるよ。ピアノのレッスンは午前中だから。",
+    "explanation": "誘われたのは afternoon（午後）で、レッスンは morning（午前中）。午前の予定は午後の誘いを受ける妨げにならない。"
+  },
+  {
+    "id": "cx0032",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "予定・誘い",
+    "question": "A: Let's have a picnic on Sunday.\nB: (　) The weather report says it will be sunny.",
+    "choices": [
+      "Good idea.",
+      "It will rain all weekend.",
+      "The park will be too wet to sit in.",
+      "I think we should stay inside because of the rain."
+    ],
+    "correctAnswer": "Good idea.",
+    "translation": "A: 日曜日にピクニックをしよう。\nB: いいね。天気予報では晴れるそうだよ。",
+    "explanation": "it will be sunny とピクニックに適した天気を伝えている。提案に賛成する Good idea. が自然につながる。"
+  },
+  {
+    "id": "cx0033",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "予定・誘い",
+    "question": "A: We said two o'clock, but could we meet a little later?\nB: (　) How about half past two instead?",
+    "choices": [
+      "Two is the latest I can meet.",
+      "Sure.",
+      "Let's meet at half past one.",
+      "Sorry, I can't change the time."
+    ],
+    "correctAnswer": "Sure.",
+    "translation": "A: 2時って話だったけど、もう少し遅く会えないかな。\nB: いいよ。代わりに2時半はどう？",
+    "explanation": "half past two は「2時半」で、元の約束より30分遅い。時間変更を受け入れる返事になる。"
+  },
+  {
+    "id": "cx0034",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "予定・誘い",
+    "question": "A: Would you like to join our hiking trip?\nB: (　) But I need to ask my parents first.",
+    "choices": [
+      "I can't go with you.",
+      "My parents already said yes.",
+      "I'd love to.",
+      "I'm going with another group instead."
+    ],
+    "correctAnswer": "I'd love to.",
+    "translation": "A: 一緒にハイキングに行かない？\nB: ぜひ行きたいな。でも先に親に聞かないと。",
+    "explanation": "I'd love to. は誘いに前向きな気持ちを伝える。But 以下で、参加する前に親の許可が必要だと付け加えている。"
+  },
+  {
+    "id": "cx0035",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "予定・誘い",
+    "question": "A: You said you're having a birthday party. (　)\nB: Next Thursday. I'm going to invite some friends.",
+    "choices": [
+      "Where is it?",
+      "Who is coming?",
+      "What are we going to do there?",
+      "When is it?"
+    ],
+    "correctAnswer": "When is it?",
+    "translation": "A: 誕生日パーティーを開くって言ってたよね。いつなの？\nB: 次の木曜日だよ。友達を何人か招待するつもりだよ。",
+    "explanation": "Next Thursday はパーティーの日を表す。it は直前に出た birthday party を指し、When is it? で日程を尋ねている。"
+  },
+  {
+    "id": "cx0036",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "予定・誘い",
+    "question": "A: Shall I bring anything to the party?\nB: (　) We already have enough food and drinks.",
+    "choices": [
+      "Please bring juice. We don't have anything to drink.",
+      "Just bring yourself.",
+      "Bring enough snacks for everyone. We don't have any food.",
+      "Could you bring both food and drinks? We haven't bought anything."
+    ],
+    "correctAnswer": "Just bring yourself.",
+    "translation": "A: パーティーに何か持っていこうか。\nB: 来てくれるだけでいいよ。食べ物と飲み物はもう十分あるから。",
+    "explanation": "already have enough は「すでに十分ある」。Just bring yourself. はこの場面では「何も持たずに来てくれればいい」という返事。"
+  },
+  {
+    "id": "cx0037",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "予定・誘い",
+    "question": "A: I'm sorry, but I can't come to your house today.\nB: (　) We can meet another day.",
+    "choices": [
+      "Then please come at five today.",
+      "Then we won't be able to meet again.",
+      "That's all right.",
+      "Today is the only day I can meet."
+    ],
+    "correctAnswer": "That's all right.",
+    "translation": "A: ごめん、今日はそっちの家に遊びに行けないんだ。\nB: 大丈夫だよ。別の日に会えるよ。",
+    "explanation": "another day は「別の日」。相手の謝罪を受け止めて、今日の約束を別の日に変える返事が合う。"
+  },
+  {
+    "id": "cx0038",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "予定・誘い",
+    "question": "A: What are your plans for the summer vacation?\nB: (　) She lives in a small town near the sea.",
+    "choices": [
+      "I'm going to visit my uncle.",
+      "I'm going to stay at home.",
+      "I'm going to take swimming lessons.",
+      "I'm going to visit my aunt."
+    ],
+    "correctAnswer": "I'm going to visit my aunt.",
+    "translation": "A: 夏休みは何をする予定なの？\nB: おばさんに会いに行くつもりだよ。海の近くの小さな町に住んでいるんだ。",
+    "explanation": "後ろの She は直前に出てきた女性を指す。my aunt がその女性で、おばの住む町の説明が続いている。"
+  },
+  {
+    "id": "cx0039",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "予定・誘い",
+    "question": "A: Let's watch the soccer game right after school.\nB: (　) I promised my mother I'd help her as soon as I get home from school.",
+    "choices": [
+      "Sorry, I can't.",
+      "Sure, let's go right after school.",
+      "Good idea. I have no plans today.",
+      "I'd love to. My mother doesn't need my help today."
+    ],
+    "correctAnswer": "Sorry, I can't.",
+    "translation": "A: 放課後すぐにサッカーの試合を見ようよ。\nB: ごめん、見られないんだ。学校から帰ったらすぐに母を手伝う約束をしたから。",
+    "explanation": "right after school は「放課後すぐ」。学校から帰ったらすぐに母を手伝う約束をしているので、その時間の誘いを断る。"
+  },
+  {
+    "id": "cx0040",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "発展",
+    "topic": "予定・誘い",
+    "question": "A: Have you made a reservation for the camping trip?\nB: (　) We can stay there for two nights.",
+    "choices": [
+      "No, I haven't found a place yet.",
+      "Yes, but the campsite is full.",
+      "Yes, I booked a place yesterday.",
+      "No, they only had room for one night, so I didn't book it."
+    ],
+    "correctAnswer": "Yes, I booked a place yesterday.",
+    "translation": "A: キャンプに行く場所は予約した？\nB: うん、昨日予約したよ。そこに2泊できるよ。",
+    "explanation": "made a reservation と booked a place はどちらも予約を表す。there は予約した場所を指し、そこで2泊できると伝えている。"
+  },
+  {
+    "id": "cx0041",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "家庭・日常生活",
+    "question": "A: Where did you put the clean towels?\nB: (　) They're on the shelf by the shower.",
+    "choices": [
+      "In the bedroom closet.",
+      "In the washing machine.",
+      "On the sofa.",
+      "In the bathroom."
+    ],
+    "correctAnswer": "In the bathroom.",
+    "translation": "A: きれいなタオルはどこに置いたの？\nB: 浴室だよ。シャワーのそばの棚にあるよ。",
+    "explanation": "Where did you put ...? は置いた場所を尋ねている。by the shower は「シャワーのそば」で、浴室だと分かる。"
+  },
+  {
+    "id": "cx0042",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "家庭・日常生活",
+    "question": "A: Dinner is almost ready.\nB: (　) I'll put out the plates and forks.",
+    "choices": [
+      "Can I set the table?",
+      "Can I clear the table?",
+      "Can I wash the dinner plates after we eat?",
+      "Can I put the food back in the fridge?"
+    ],
+    "correctAnswer": "Can I set the table?",
+    "translation": "A: もうすぐ夕ごはんができるよ。\nB: 食卓の用意をしようか。お皿とフォークを並べるね。",
+    "explanation": "set the table は「食卓の用意をする」。もうすぐ夕食なので、お皿やフォークを並べる申し出が合う。"
+  },
+  {
+    "id": "cx0043",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "家庭・日常生活",
+    "question": "A: Why is the kitchen so cold?\nB: (　) I'll close it now.",
+    "choices": [
+      "The oven has been off all day.",
+      "Someone left the window open.",
+      "Someone brought in a bag of ice.",
+      "The heater isn't working."
+    ],
+    "correctAnswer": "Someone left the window open.",
+    "translation": "A: どうして台所はこんなに寒いの？\nB: 誰かが窓を開けたままにしたんだね。今閉めるよ。",
+    "explanation": "left the window open は「窓を開けたままにした」。I'll close it now. の it は、寒い原因になった窓を指す。"
+  },
+  {
+    "id": "cx0044",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "家庭・日常生活",
+    "question": "A: Has your brother fed the cat yet?\nB: (　) I watched him do it this morning.",
+    "choices": [
+      "No, he hasn't.",
+      "No, I fed the cat while he was asleep.",
+      "Yes, but I didn't see him do it.",
+      "Yes, he has."
+    ],
+    "correctAnswer": "Yes, he has.",
+    "translation": "A: お兄さんはもう猫にえさをあげた？\nB: うん、あげたよ。今朝、彼がえさをあげるのを見たよ。",
+    "explanation": "Has your brother fed ...? は「もうえさをあげたか」を聞く現在完了の疑問文。今朝実際に見たと続くので Yes, he has. が合う。"
+  },
+  {
+    "id": "cx0045",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "家庭・日常生活",
+    "question": "A: These shirts were by the washing machine. (　)\nB: No, I washed them yesterday. They're still clean.",
+    "choices": [
+      "Do I need to wash these clothes?",
+      "Can I wear one of these shirts today?",
+      "Did you wash these shirts yet?",
+      "Where should I hang these shirts?"
+    ],
+    "correctAnswer": "Do I need to wash these clothes?",
+    "translation": "A: このシャツ、洗濯機のそばにあったよ。洗う必要がある？\nB: ううん、昨日洗ったよ。まだきれいだよ。",
+    "explanation": "No に続く They're still clean. は「まだきれいだよ」。洗濯する必要があるかという質問への返事になる。"
+  },
+  {
+    "id": "cx0046",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "発展",
+    "topic": "家庭・日常生活",
+    "question": "A: What are you going to make for breakfast?\nB: (　) I'll dip the bread in beaten eggs and cook it in a pan.",
+    "choices": [
+      "Boiled eggs.",
+      "French toast.",
+      "A fruit salad.",
+      "Cold sandwiches."
+    ],
+    "correctAnswer": "French toast.",
+    "translation": "A: 朝ごはんに何を作るの？\nB: フレンチトーストだよ。パンを溶き卵に浸して、フライパンで焼くんだ。",
+    "explanation": "パンを卵に浸して焼く作り方が French toast（フレンチトースト）を指している。"
+  },
+  {
+    "id": "cx0047",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "家庭・日常生活",
+    "question": "A: Could you take out the trash?\nB: (　) I'll do it before I leave.",
+    "choices": [
+      "Sorry, I can't do it today.",
+      "I already took it out.",
+      "Sure.",
+      "I'll do it when I get home."
+    ],
+    "correctAnswer": "Sure.",
+    "translation": "A: ごみを出してくれる？\nB: いいよ。出かける前にやるね。",
+    "explanation": "take out the trash は「ごみを出す」。I'll do it before I leave. で出かける前にやると約束しているので、頼みを引き受ける Sure. が合う。"
+  },
+  {
+    "id": "cx0048",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "発展",
+    "topic": "家庭・日常生活",
+    "question": "A: The light in my room isn't working.\nB: (　) I'll look for a spare one.",
+    "choices": [
+      "Maybe the light bulb is broken.",
+      "You forgot to turn on the switch.",
+      "The whole neighborhood has lost power.",
+      "There's enough sunlight in the room."
+    ],
+    "correctAnswer": "Maybe the light bulb is broken.",
+    "translation": "A: 私の部屋の照明がつかないんだ。\nB: 電球が切れたのかも。予備を探してみるよ。",
+    "explanation": "light bulb は「電球」。a spare one は「予備のもの」で、照明がつかない原因と考えられる電球を指す。"
+  },
+  {
+    "id": "cx0049",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "家庭・日常生活",
+    "question": "A: Where is Dad?\nB: (　) I can see him watering the flowers outside by the back fence.",
+    "choices": [
+      "In his room.",
+      "In the garden.",
+      "At the flower shop.",
+      "In the kitchen."
+    ],
+    "correctAnswer": "In the garden.",
+    "translation": "A: お父さんはどこ？\nB: 庭だよ。外の奥の柵のそばで花に水をやっているのが見えるよ。",
+    "explanation": "outside by the back fence と家の外の場所を指し、そこで花に水をやっているので、庭にいると分かる。"
+  },
+  {
+    "id": "cx0050",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "家庭・日常生活",
+    "question": "A: What did you do with the leftover rice?\nB: (　) I put it on the top shelf so we can use it tomorrow.",
+    "choices": [
+      "I threw it away.",
+      "I gave it to our neighbors.",
+      "I put it in the refrigerator.",
+      "I ate the rest of it."
+    ],
+    "correctAnswer": "I put it in the refrigerator.",
+    "translation": "A: 残ったごはんはどうしたの？\nB: 冷蔵庫に入れたよ。明日使えるように、上の段に置いたよ。",
+    "explanation": "leftover rice は「残ったごはん」。明日使えるように棚に置いたという説明から、冷蔵庫にしまった答えが合う。"
+  },
+  {
+    "id": "cx0051",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "趣味・スポーツ",
+    "question": "A: You're twelve now, right? How long have you played the violin?\nB: (　) I started when I was eight.",
+    "choices": [
+      "When I was four.",
+      "For eight years.",
+      "Since last year.",
+      "For four years."
+    ],
+    "correctAnswer": "For four years.",
+    "translation": "A: 今12歳だよね。バイオリンを弾き始めてどのくらいになるの？\nB: 4年だよ。8歳のときに始めたんだ。",
+    "explanation": "How long ...? は期間を尋ねる表現。12歳で8歳のときに始めたので、for four years（4年間）が合う。"
+  },
+  {
+    "id": "cx0052",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "趣味・スポーツ",
+    "question": "A: Who taught you to play chess?\nB: (　) He still plays with me every Sunday when I visit my grandparents.",
+    "choices": [
+      "My grandmother did.",
+      "My grandfather did.",
+      "I learned it by myself.",
+      "My older sister did."
+    ],
+    "correctAnswer": "My grandfather did.",
+    "translation": "A: 誰にチェスのやり方を教わったの？\nB: おじいちゃんだよ。日曜日に祖父母の家に遊びに行くと、今でもおじいちゃんと一緒にチェスをするよ。",
+    "explanation": "My grandfather did. の did は taught me to play chess の繰り返しを避ける表現。祖父母を訪ねたとき今でも一緒にチェスをするという He は祖父を指す。"
+  },
+  {
+    "id": "cx0053",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "基礎",
+    "topic": "趣味・スポーツ",
+    "question": "A: Do you want to try this new video game?\nB: (　) I'll finish my homework first.",
+    "choices": [
+      "I don't want to play it at all.",
+      "Yes, let's start before we do our homework.",
+      "Yes, but not right now.",
+      "No, I finished the game yesterday."
+    ],
+    "correctAnswer": "Yes, but not right now.",
+    "translation": "A: この新しいテレビゲームをやってみたい？\nB: うん、でも今すぐは無理だよ。宿題を先に終わらせるね。",
+    "explanation": "I'll finish my homework first. は「先に宿題を終わらせる」という意味。ゲームをする気はあるが今はできないという返事が合う。"
+  },
+  {
+    "id": "cx0054",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "趣味・スポーツ",
+    "question": "A: What kind of books do you enjoy?\nB: (　) I look for clues and try to find out who the thief is before the police do.",
+    "choices": [
+      "Cookbooks.",
+      "Travel guides.",
+      "Books about the rules of sports.",
+      "Detective stories."
+    ],
+    "correctAnswer": "Detective stories.",
+    "translation": "A: どんな本を読むのが好き？\nB: 推理小説だよ。手がかりを探して、警察より先に誰が泥棒なのかを当てるのが好きなんだ。",
+    "explanation": "clues は「手がかり」。事件の犯人を考えながら読むという説明は、detective stories（推理小説）に当てはまる。"
+  },
+  {
+    "id": "cx0055",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "difficulty": "標準",
+    "topic": "趣味・スポーツ",
+    "question": "A: Why are you wearing running shoes?\nB: (　) Our team is meeting in the park to run five kilometers before Sunday's race.",
+    "choices": [
+      "I'm going to practice for the race.",
+      "I'm not running again until next week.",
+      "I want to try them on in the store.",
+      "I'm going to play a game of basketball."
+    ],
+    "correctAnswer": "I'm going to practice for the race.",
+    "translation": "A: どうしてランニングシューズを履いているの？\nB: レースに向けて練習するんだよ。日曜日のレースに備えて、チームのみんなと公園に集まって5キロ走るんだ。",
+    "explanation": "日曜日のレースを前に、チームで公園に集まって5キロ走るという説明から、靴を履いている理由はレースの練習だと分かる。"
+  },
+  {
+    "id": "cx0056",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "趣味・スポーツ",
+    "difficulty": "標準",
+    "question": "A: You joined the tennis club, right? (　)\nB: Twice a week, on Tuesdays and Fridays.",
+    "choices": [
+      "How often do you practice tennis?",
+      "Where do you practice tennis?",
+      "When did you start playing tennis?",
+      "How long is each practice?"
+    ],
+    "correctAnswer": "How often do you practice tennis?",
+    "translation": "A: テニス部に入ったんだよね。どのくらいの頻度で練習するの？ B: 週に２回、火曜日と金曜日だよ。",
+    "explanation": "Twice a week（週に２回）は練習の頻度。頻度を尋ねる How often が合う。"
+  },
+  {
+    "id": "cx0057",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "趣味・スポーツ",
+    "difficulty": "基礎",
+    "question": "A: Did your team win the basketball game?\nB: (　) We lost by only two points.",
+    "choices": [
+      "Yes, we did.",
+      "No, we didn't.",
+      "No, we don't play until tomorrow.",
+      "Yes, but the other team didn't come."
+    ],
+    "correctAnswer": "No, we didn't.",
+    "translation": "A: バスケットボールの試合で君たちのチームは勝った？ B: ううん。たった２点差で負けたよ。",
+    "explanation": "We lost by only two points は「たった２点差で負けた」。Did your team win? には No, we didn’t. と答える。"
+  },
+  {
+    "id": "cx0058",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "趣味・スポーツ",
+    "difficulty": "基礎",
+    "question": "A: Your drawing looks really good.\nB: (　) I worked on it for three days.",
+    "choices": [
+      "You're welcome.",
+      "I haven't started it yet.",
+      "Thank you.",
+      "Please turn the page."
+    ],
+    "correctAnswer": "Thank you.",
+    "translation": "A: 君の絵、すごく上手だね。 B: ありがとう。３日間かけて描いたんだ。",
+    "explanation": "Your drawing looks really good. と絵をほめられ、３日かけたと続けている。ほめ言葉への返事は Thank you. が自然。"
+  },
+  {
+    "id": "cx0059",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "趣味・スポーツ",
+    "difficulty": "標準",
+    "question": "A: Can I join the art club even if I'm a beginner?\nB: (　) Our teacher will help you get started.",
+    "choices": [
+      "Sorry, the club is only for experienced artists.",
+      "You have to learn on your own first.",
+      "We don't have a teacher this year.",
+      "Of course."
+    ],
+    "correctAnswer": "Of course.",
+    "translation": "A: 初心者でも美術部に入れますか？ B: もちろん。先生が最初は手伝ってくれますよ。",
+    "explanation": "even if I’m a beginner は「初心者でも」。先生が始めるのを手伝ってくれると続くので、Of course. と入部を認めている。"
+  },
+  {
+    "id": "cx0060",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "趣味・スポーツ",
+    "difficulty": "基礎",
+    "question": "A: What are you collecting these days?\nB: (　) My friends send them to me from different cities.",
+    "choices": [
+      "Postcards.",
+      "Stones from my garden.",
+      "Flowers I grow at home.",
+      "Stickers I make myself."
+    ],
+    "correctAnswer": "Postcards.",
+    "translation": "A: 最近は何を集めているの？ B: 絵はがきだよ。友達がいろいろな街から送ってくれるんだ。",
+    "explanation": "My friends send them to me from different cities. は、友達が各地から送ってくれるという意味。自分で育てたり作ったりするものよりも、旅先などから送る Postcards（絵はがき）が合う。"
+  },
+  {
+    "id": "cx0061",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "発展",
+    "question": "A: How many times have you visited Himeji Castle?\nB: (　) My first visit was in April, and I went back in October.",
+    "choices": [
+      "Only once.",
+      "Twice.",
+      "Three times this year.",
+      "I've never been there."
+    ],
+    "correctAnswer": "Twice.",
+    "translation": "A: 姫路城には何回行ったことがあるの？ B: ２回だよ。最初は４月で、10月にもう一度行ったんだ。",
+    "explanation": "How many times have you visited ...? は、これまでに訪れた回数を尋ねる。４月に初めて行き、10月にもう一度行ったので Twice. が合う。"
+  },
+  {
+    "id": "cx0062",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "基礎",
+    "question": "A: What was your favorite part of the trip?\nB: (　) We saw many beautiful fish.",
+    "choices": [
+      "Watching monkeys in the mountains.",
+      "Looking at paintings at a museum.",
+      "Visiting the aquarium.",
+      "Picking apples on a farm."
+    ],
+    "correctAnswer": "Visiting the aquarium.",
+    "translation": "A: 旅行で何が一番楽しかった？ B: 水族館に行ったことだよ。きれいな魚をたくさん見たよ。",
+    "explanation": "We saw many beautiful fish. と魚をたくさん見たことが思い出に挙がっている。Visiting the aquarium は「水族館へ行ったこと」。"
+  },
+  {
+    "id": "cx0063",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "標準",
+    "question": "A: This hotel looks nice. (　)\nB: Two nights. We'll leave on Monday morning.",
+    "choices": [
+      "What time is breakfast at this hotel?",
+      "How many rooms did we book?",
+      "How much will our room cost?",
+      "How long are we staying at this hotel?"
+    ],
+    "correctAnswer": "How long are we staying at this hotel?",
+    "translation": "A: このホテル、いいね。ここには何泊するの？ B: ２泊だよ。月曜日の朝に出発するよ。",
+    "explanation": "Two nights（２泊）は滞在期間。出発する日も続くので、How long are we staying ...? が合う。"
+  },
+  {
+    "id": "cx0064",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "発展",
+    "question": "A: Is breakfast included in the room price?\nB: (　) It's served from seven to nine, and there's no extra charge.",
+    "choices": [
+      "Yes, it is.",
+      "You can add breakfast for 1,000 yen a day.",
+      "No, the room price only includes dinner.",
+      "No, the hotel does not serve breakfast."
+    ],
+    "correctAnswer": "Yes, it is.",
+    "translation": "A: 朝食はこの部屋の料金に含まれていますか？ B: はい、含まれています。朝食は７時から９時までで、追加料金はかかりません。",
+    "explanation": "included in the room price は「部屋の料金に含まれる」。there’s no extra charge（追加料金はかからない）が肯定の手がかり。"
+  },
+  {
+    "id": "cx0065",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "標準",
+    "question": "A: I want to buy something for my family.\nB: (　) There are many local products there.",
+    "choices": [
+      "Let's look at the photos we took.",
+      "Let's visit the gift shop.",
+      "Why don't we buy something online when we get home?",
+      "Let's ask for a map of the area."
+    ],
+    "correctAnswer": "Let's visit the gift shop.",
+    "translation": "A: 家族に何か買って帰りたいな。 B: お土産屋さんに行こうよ。そこには地元の商品がたくさんあるよ。",
+    "explanation": "local products（地元の商品）があり、家族に買う品をその場で選べる場所を提案している。gift shop はお土産屋さん。"
+  },
+  {
+    "id": "cx0066",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "標準",
+    "question": "A: What should we do if it rains tomorrow?\nB: (　) It's open even on rainy days.",
+    "choices": [
+      "We could have lunch in the park.",
+      "Let's climb the hill outside town.",
+      "We could go to the history museum.",
+      "Why don't we go cycling by the river?"
+    ],
+    "correctAnswer": "We could go to the history museum.",
+    "translation": "A: 明日、雨が降ったら何をしようか？ B: 歴史博物館に行くのもいいね。雨の日も開いているよ。",
+    "explanation": "It’s open even on rainy days. は、雨でも開いている施設の話。そのため、屋内で過ごせる the history museum が合う。"
+  },
+  {
+    "id": "cx0067",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "基礎",
+    "question": "A: Why did you choose this hotel?\nB: (　) We can walk to the beach in five minutes.",
+    "choices": [
+      "The beach is more than an hour away.",
+      "The hotel is in the mountains, far from the coast.",
+      "The only way to reach the beach is by bus.",
+      "It's close to the sea."
+    ],
+    "correctAnswer": "It's close to the sea.",
+    "translation": "A: どうしてこのホテルを選んだの？ B: 海の近くにあるんだ。ビーチまで歩いて５分で行けるよ。",
+    "explanation": "We can walk to the beach in five minutes. と、ビーチまでの近さを説明している。答えも海に近いことを述べる。"
+  },
+  {
+    "id": "cx0068",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "基礎",
+    "question": "A: Can I see the castle from this room?\nB: (　) Look out of the window on your right.",
+    "choices": [
+      "Yes, you can.",
+      "No, this room has no windows.",
+      "You'll have to go downstairs to see it.",
+      "The castle is behind that tall building."
+    ],
+    "correctAnswer": "Yes, you can.",
+    "translation": "A: この部屋からお城が見えますか？ B: はい、見えます。右側の窓の外を見てください。",
+    "explanation": "Look out of the window on your right. は、部屋の右側の窓から外を見るように案内する言葉。部屋から見えるという肯定が先に入る。"
+  },
+  {
+    "id": "cx0069",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "基礎",
+    "question": "A: What did you bring back from your trip?\nB: (　) My sister loves sweets, so I gave her some as soon as I got home.",
+    "choices": [
+      "A picture of the mountains.",
+      "Some cookies for my family.",
+      "A toy bus for my brother.",
+      "A guidebook for my parents."
+    ],
+    "correctAnswer": "Some cookies for my family.",
+    "translation": "A: 旅行のお土産は何を買ったの？ B: 家族にクッキーを買ったよ。妹が甘いものを大好きだから、帰ってすぐにいくつかあげたんだ。",
+    "explanation": "My sister loves sweets. は、妹のために甘い物を選んだ理由。帰ってすぐいくつかあげたという some は cookies（クッキー）を指す。"
+  },
+  {
+    "id": "cx0070",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "旅行・観光",
+    "difficulty": "標準",
+    "question": "A: I'd like to walk around town this afternoon. (　)\nB: At the information desk. They have free maps.",
+    "choices": [
+      "Where can I buy a train ticket?",
+      "When does the information desk close?",
+      "Where can I get a map of the town?",
+      "Which street goes to the town hall?"
+    ],
+    "correctAnswer": "Where can I get a map of the town?",
+    "translation": "A: 午後は町を歩いて回りたいんです。町の地図はどこでもらえますか？ B: 案内所ですよ。無料の地図があります。",
+    "explanation": "At the information desk は場所を示し、They have free maps. でそこで手に入るものを説明している。地図を入手できる場所を尋ねる文が合う。"
+  },
+  {
+    "id": "cx0071",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "基礎",
+    "question": "A: You don't look well. What's wrong?\nB: (　) My head has been hurting since lunch. I think I'll go to bed early tonight.",
+    "choices": [
+      "I hurt my foot during soccer practice.",
+      "I feel fine now.",
+      "I'm just worried about my test results.",
+      "I have a headache."
+    ],
+    "correctAnswer": "I have a headache.",
+    "translation": "A: 顔色がよくないね。どうしたの？ B: 頭が痛いんだ。昼からずっと頭がズキズキしてる。今夜は早く寝るよ。",
+    "explanation": "My head has been hurting since lunch.（昼からずっと頭が痛い）が症状の説明。I have a headache. が合う。"
+  },
+  {
+    "id": "cx0072",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "基礎",
+    "question": "A: My eyes hurt after using the computer.\nB: (　) Looking at the screen for a long time can make them tired.",
+    "choices": [
+      "You should take a break.",
+      "Let's watch another video now.",
+      "You should move closer to the screen.",
+      "Try typing a little faster."
+    ],
+    "correctAnswer": "You should take a break.",
+    "translation": "A: パソコンを使ったあと、目が痛いんだ。 B: 少し休んだほうがいいよ。長い時間画面を見ていると目が疲れるから。",
+    "explanation": "Looking at the screen for a long time can make them tired. の them は eyes。目を休ませるため、take a break（休憩する）を勧めている。"
+  },
+  {
+    "id": "cx0073",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "標準",
+    "question": "A: I forgot my lunch money.\nB: (　) You can pay me back tomorrow.",
+    "choices": [
+      "I brought my lunch from home.",
+      "I can lend you some.",
+      "I can show you the lunch menu.",
+      "You can have half of my sandwich."
+    ],
+    "correctAnswer": "I can lend you some.",
+    "translation": "A: 昼ごはん代を忘れちゃった。 B: いくらか貸せるよ。明日返してくれればいいから。",
+    "explanation": "You can pay me back tomorrow.（明日返してくれればいい）は、先にお金を貸すときの言葉。lend you some の some はお金を指す。"
+  },
+  {
+    "id": "cx0074",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "標準",
+    "question": "A: Where is the first-aid kit?\nB: (　) It's just inside, on the top shelf to your right.",
+    "choices": [
+      "In the cabinet under the sink.",
+      "Outside by the gate.",
+      "In the office.",
+      "On the floor by the front door."
+    ],
+    "correctAnswer": "In the office.",
+    "translation": "A: 救急箱はどこですか？ B: 事務室にあります。入ってすぐ、右にある棚の一番上です。",
+    "explanation": "Just inside, on the top shelf to your right.（入ってすぐ、右手の棚の一番上）は、部屋の中の位置を補足している。in the office が当てはまる。"
+  },
+  {
+    "id": "cx0075",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "標準",
+    "question": "A: I think I lost my bus pass.\nB: (　) Someone may have turned it in.",
+    "choices": [
+      "Let's look through your bag again.",
+      "We should buy another one right away.",
+      "Let's check the bus schedule.",
+      "Let's ask at the station."
+    ],
+    "correctAnswer": "Let's ask at the station.",
+    "translation": "A: バスの定期券をなくしたかも。 B: 駅の窓口で聞こうよ。誰かが届けているかもしれない。",
+    "explanation": "Someone may have turned it in. の turn it in は、ここでは拾った定期券を届けること。駅の窓口で確認する提案が自然。"
+  },
+  {
+    "id": "cx0076",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "基礎",
+    "question": "A: Are you feeling better today?\nB: (　) I don't have a fever anymore.",
+    "choices": [
+      "Yes, much better.",
+      "No, my fever is worse.",
+      "Yes, but I still have a fever.",
+      "I haven't been sick at all."
+    ],
+    "correctAnswer": "Yes, much better.",
+    "translation": "A: 今日は体調がよくなった？ B: うん、ずっとよくなったよ。もう熱はないんだ。",
+    "explanation": "I don’t have a fever anymore. の anymore は、以前あった熱が今はなくなったことを示す。much better（ずっとよくなった）と答える。"
+  },
+  {
+    "id": "cx0077",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "発展",
+    "question": "A: The zipper on my bag is broken, but I want to keep using the bag.\nB: (　) There's a small repair shop near here.",
+    "choices": [
+      "Let's wash the bag at home.",
+      "Let's see if we can get it fixed.",
+      "Try putting fewer things in it.",
+      "I can help you look for a new bag."
+    ],
+    "correctAnswer": "Let's see if we can get it fixed.",
+    "translation": "A: かばんのファスナーが壊れちゃった。でも、このかばんは使い続けたいんだ。 B: 修理してもらえるか聞いてみよう。この近くに小さな修理屋さんがあるよ。",
+    "explanation": "かばんを使い続けたいという希望と、近くにある repair shop（修理屋）が手がかり。get it fixed は「修理してもらう」。"
+  },
+  {
+    "id": "cx0078",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "発展",
+    "question": "A: You're having trouble walking. (　)\nB: Since yesterday morning. It hurts when I walk.",
+    "choices": [
+      "Where did you leave your shoes?",
+      "How often do you walk to school?",
+      "How long has your foot been hurting?",
+      "How did you hurt your foot?"
+    ],
+    "correctAnswer": "How long has your foot been hurting?",
+    "translation": "A: 歩きにくそうだね。足はいつから痛いの？ B: 昨日の朝から。歩くと痛むんだ。",
+    "explanation": "Since yesterday morning は痛みが始まった時を示す。今も続く痛みについて、How long has ... been hurting? でいつからかを尋ねる。"
+  },
+  {
+    "id": "cx0079",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "基礎",
+    "question": "A: I can't carry this box upstairs by myself.\nB: (　) It's too heavy for one person.",
+    "choices": [
+      "You can carry it on your own.",
+      "We can open it when we get upstairs.",
+      "It's empty now.",
+      "I'll help you."
+    ],
+    "correctAnswer": "I'll help you.",
+    "translation": "A: この箱、一人では２階に運べないよ。 B: 手伝うよ。一人で運ぶには重すぎるからね。",
+    "explanation": "by myself は「一人で」。It’s too heavy for one person. と、一人では運べない重さだとわかっているので、手伝いを申し出る I’ll help you. が合う。"
+  },
+  {
+    "id": "cx0080",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "体調・困りごと",
+    "difficulty": "標準",
+    "question": "A: I spilled some water on the floor.\nB: (　) We don't want anyone to slip.",
+    "choices": [
+      "Let's wipe it up.",
+      "Let's wait for it to dry.",
+      "You can refill the glass later.",
+      "We should turn off the lights."
+    ],
+    "correctAnswer": "Let's wipe it up.",
+    "translation": "A: 床に水をこぼしちゃった。 B: 拭き取ろう。誰かが滑ったら困るから。",
+    "explanation": "誰かが slip（滑る）のを防ぐため、その場で床の水を取り除く必要がある。wipe it up は「こぼれた水などを拭き取る」。"
+  },
+  {
+    "id": "cx0081",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "標準",
+    "question": "A: Hello. Is this the Green Hotel?\nB: (　) How may I help you?\nA: Great. Could you check if I have a reservation at your hotel?",
+    "choices": [
+      "No, this is the Green Restaurant.",
+      "Yes, it is.",
+      "You've called my home number.",
+      "The Green Hotel has a new phone number."
+    ],
+    "correctAnswer": "Yes, it is.",
+    "translation": "A: もしもし。グリーンホテルですか？ B: はい、そうです。どのようなご用件でしょうか？ A: よかった。そちらに予約が入っているか確認していただけますか？",
+    "explanation": "Is this the Green Hotel? は電話の相手がホテルかどうかの確認。A が「そちらに予約があるか」と続けて尋ねているので、B は Yes, it is. とホテルであることを伝えている。"
+  },
+  {
+    "id": "cx0082",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "標準",
+    "question": "A: May I leave a message for Mr. Brown?\nB: (　) I'll tell him when he gets back.",
+    "choices": [
+      "Sorry, he doesn't work here anymore.",
+      "You need to speak to him in person.",
+      "Certainly.",
+      "He's here now. I'll put him on."
+    ],
+    "correctAnswer": "Certainly.",
+    "translation": "A: ブラウンさんに伝言をお願いしてもよろしいですか？ B: かしこまりました。戻ってきたら伝えます。",
+    "explanation": "when he gets back（彼が戻ってきたら）に伝えると言っているので、伝言を受けることを了承する Certainly. が合う。"
+  },
+  {
+    "id": "cx0083",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "標準",
+    "question": "A: I sent you an email this morning. Did you see it?\nB: (　) I'll check my inbox now.",
+    "choices": [
+      "I read it before breakfast.",
+      "I sent my reply an hour ago.",
+      "I've already answered your question.",
+      "I haven't read it yet."
+    ],
+    "correctAnswer": "I haven't read it yet.",
+    "translation": "A: 今朝、メールを送ったよ。見た？ B: まだ読んでないよ。今、受信箱を確認するね。",
+    "explanation": "I’ll check my inbox now. は、これから受信箱を確認するという意味。I haven’t read it yet. と、まだ読んでいないことを伝える。"
+  },
+  {
+    "id": "cx0084",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "標準",
+    "question": "A: Hello. (　)\nB: This is Emma speaking.\nA: Oh, hi, Emma. It's Mia. I'm calling about practice tomorrow.",
+    "choices": [
+      "May I speak to Emma, please?",
+      "Can you hear me now?",
+      "Could you call me back in five minutes?",
+      "Could you tell me where the gym is?"
+    ],
+    "correctAnswer": "May I speak to Emma, please?",
+    "translation": "A: もしもし。エマさんとお話しできますか？ B: エマです。 A: あ、エマ。ミアだよ。明日の練習のことで電話したの。",
+    "explanation": "This is Emma speaking. は、電話口でエマ本人だと名乗る言い方。電話をかけたミアは最初に May I speak to Emma, please? とエマに取り次いでほしいと頼んでいる。"
+  },
+  {
+    "id": "cx0085",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "基礎",
+    "question": "A: I can't hear you very well.\nB: (　) I'll call you back from a quieter place.",
+    "choices": [
+      "The phone isn't ringing.",
+      "Sorry about that.",
+      "Let's keep talking here.",
+      "I can hear the music clearly."
+    ],
+    "correctAnswer": "Sorry about that.",
+    "translation": "A: 声がよく聞こえないよ。 B: ごめんね。もう少し静かな場所からかけ直すよ。",
+    "explanation": "相手が電話で声を聞き取れず、話す場所を変えてかけ直すと言っている。Sorry about that. で、聞こえづらいことをわびる。"
+  },
+  {
+    "id": "cx0086",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "標準",
+    "question": "A: Could you tell me your new address? I want to send you an invitation.\nB: (　) It's easier than reading it out over the phone.",
+    "choices": [
+      "I'll read it to you now.",
+      "I'll write it on the outside of the box.",
+      "I'll send it to you in a message.",
+      "I'll show you when you come over next week."
+    ],
+    "correctAnswer": "I'll send it to you in a message.",
+    "translation": "A: 招待状を送りたいから、新しい住所を教えてくれる？ B: メッセージで送るね。電話で読み上げるより簡単だから。",
+    "explanation": "easier than reading it out over the phone は、電話口で住所を読み上げるより簡単だという意味。招待状に必要な住所を送る方法として send it to you in a message が合う。"
+  },
+  {
+    "id": "cx0087",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "標準",
+    "question": "A: Did you get my message about the meeting at three?\nB: (　) I'll be there at three.",
+    "choices": [
+      "Yes, but I can't come today.",
+      "Yes, I'll be there half an hour early.",
+      "No, and I have another meeting at three.",
+      "Yes, I did."
+    ],
+    "correctAnswer": "Yes, I did.",
+    "translation": "A: 会議は３時だよっていうメッセージ、届いた？ B: うん、届いたよ。３時に行くね。",
+    "explanation": "A が伝えた会議の時刻と、B が到着すると言っている時刻はどちらも３時。メッセージを受け取ったので Yes, I did. と答える。"
+  },
+  {
+    "id": "cx0088",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "標準",
+    "question": "A: Who called while I was out?\nB: (　) She wants you to call her tonight.",
+    "choices": [
+      "Your cousin Lisa did.",
+      "Your uncle Ken did.",
+      "No one called today.",
+      "You called me twice."
+    ],
+    "correctAnswer": "Your cousin Lisa did.",
+    "translation": "A: 留守の間、誰から電話があった？ B: いとこのリサからだよ。今夜、電話してほしいって。",
+    "explanation": "Who called? は電話をかけた人を尋ねる。She wants you to call her tonight. の She と her は、電話をかけてきたリサを指す。"
+  },
+  {
+    "id": "cx0089",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "基礎",
+    "question": "A: Why didn't you answer my call?\nB: (　) My phone was in my locker.",
+    "choices": [
+      "I answered as soon as it rang.",
+      "I was in class.",
+      "My teacher had already gone home.",
+      "I was using my phone to call you."
+    ],
+    "correctAnswer": "I was in class.",
+    "translation": "A: なんで電話に出なかったの？ B: 授業中だったんだ。携帯はロッカーの中に置いてたから。",
+    "explanation": "My phone was in my locker. は、電話に出られなかった状況を説明している。I was in class. なら、授業中に携帯を手元に置いていなかったという流れになる。"
+  },
+  {
+    "id": "cx0090",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "電話・連絡",
+    "difficulty": "基礎",
+    "question": "A: I'll call you when I arrive.\nB: (　) I'll keep my phone nearby. Have a safe trip.",
+    "choices": [
+      "I'll call you as soon as I arrive.",
+      "You don't need to call me.",
+      "OK. I'll be waiting.",
+      "I'm glad you arrived safely."
+    ],
+    "correctAnswer": "OK. I'll be waiting.",
+    "translation": "A: 着いたら電話するね。 B: わかった。電話を待ってるよ。気づくように携帯を手元に置いておくね。気をつけて。",
+    "explanation": "電話を受ける B は、携帯を手元に置いておくと約束している。電話を待っていることを示す OK. I’ll be waiting. が自然。"
+  },
+  {
+    "id": "cx0091",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "標準",
+    "question": "A: It's June 6 today. When do I have to return this book?\nB: (　) You can keep it for two weeks.",
+    "choices": [
+      "At the front desk.",
+      "Only one book at a time.",
+      "Tomorrow morning.",
+      "By June 20."
+    ],
+    "correctAnswer": "By June 20.",
+    "translation": "A: 今日は６月６日ですね。この本はいつまでに返せばいいですか？ B: ６月20日までです。２週間借りられますよ。",
+    "explanation": "When ... return this book? は返却日を尋ねている。６月６日から２週間後は６月20日。期限を示す by が付く By June 20. が合う。"
+  },
+  {
+    "id": "cx0092",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "標準",
+    "question": "A: Can I borrow these magazines?\nB: (　) They're only for reading inside the library.",
+    "choices": [
+      "Sorry, you can't.",
+      "Yes, but please bring them back tomorrow.",
+      "Yes, take as many as you like.",
+      "Only on weekends."
+    ],
+    "correctAnswer": "Sorry, you can't.",
+    "translation": "A: この雑誌は借りられますか？ B: すみません、貸し出しはできません。図書館の中でだけ読めます。",
+    "explanation": "only for reading inside the library は「図書館の中で読むためだけのもの」。館外に持ち出す貸し出しはできないため、Sorry, you can’t. と答える。"
+  },
+  {
+    "id": "cx0093",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "発展",
+    "question": "A: (　)\nB: Please use the box next to the entrance when we're closed.",
+    "choices": [
+      "Where can I find a book about animals?",
+      "How can I return books after the library closes?",
+      "How many books can I borrow at a time?",
+      "Can I use the library computers after closing time?"
+    ],
+    "correctAnswer": "How can I return books after the library closes?",
+    "translation": "A: 閉館したあとに本を返すにはどうすればいいですか？ B: 閉館中は、入り口の隣にある箱を使ってください。",
+    "explanation": "when we’re closed と next to the entrance が手がかり。閉館中は入り口横の箱を使うという返答に合うのは、閉館後の本の返し方を尋ねる質問。"
+  },
+  {
+    "id": "cx0094",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "発展",
+    "question": "A: Is there a fee to use the sports center?\nB: (　) Children under twelve can use it for free.",
+    "choices": [
+      "Yes, but everyone pays the same price.",
+      "Children and adults can both use it for free.",
+      "It's 300 yen for adults.",
+      "Only children under twelve have to pay."
+    ],
+    "correctAnswer": "It's 300 yen for adults.",
+    "translation": "A: スポーツセンターの利用料はかかりますか？ B: 大人は300円です。12歳未満の子どもは無料で利用できます。",
+    "explanation": "fee は利用料。12歳未満は無料と続くので、全員一律の料金という説明は合わない。大人の料金を示す It’s 300 yen for adults. が続く内容と両立する。"
+  },
+  {
+    "id": "cx0095",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "標準",
+    "question": "A: What are the volunteers doing on Sunday?\nB: (　) We want the river to be clean.",
+    "choices": [
+      "We're putting up signs for the concert.",
+      "We're meeting to choose a name for the group.",
+      "We're planting flowers in front of the library.",
+      "We're picking up trash."
+    ],
+    "correctAnswer": "We're picking up trash.",
+    "translation": "A: 日曜日にボランティアは何をするんですか？ B: ごみを拾います。川をきれいにしたいんです。",
+    "explanation": "We want the river to be clean. は活動の目的。pick up trash（ごみを拾う）がその目的に直接合う。"
+  },
+  {
+    "id": "cx0096",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "標準",
+    "question": "A: Can I bring my dog into this park?\nB: (　) Please keep it on a leash.",
+    "choices": [
+      "Yes, you can.",
+      "No dogs are allowed here.",
+      "Your dog can run around without a leash.",
+      "Yes, but you must take its leash off at the gate."
+    ],
+    "correctAnswer": "Yes, you can.",
+    "translation": "A: この公園に犬を連れて入れますか？ B: はい、入れます。リードを付けたままにしてください。",
+    "explanation": "keep it on a leash は「犬にリードを付けておく」。連れて入る場合のルールを説明しているので、まず Yes, you can. と許可する。"
+  },
+  {
+    "id": "cx0097",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "標準",
+    "question": "A: Where can I find the information about the festival?\nB: (　) It lists all the events and times.",
+    "choices": [
+      "Ask me at the town hall.",
+      "On the town's website.",
+      "From the people selling food at the festival.",
+      "I'll tell you the times when I find out."
+    ],
+    "correctAnswer": "On the town's website.",
+    "translation": "A: お祭りの案内はどこで見られますか？ B: 町のウェブサイトです。すべての催しと時刻が載っています。",
+    "explanation": "It lists all the events and times. の It は、催しと時刻が一覧になっている情報源を指す。the town’s website なら、この It が受ける名詞になる。"
+  },
+  {
+    "id": "cx0098",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "基礎",
+    "question": "A: Why are people lining up at the hall?\nB: (　) The doors will open soon.",
+    "choices": [
+      "The concert has already finished.",
+      "They're leaving after today's show.",
+      "They're waiting for the concert.",
+      "They're moving chairs out of the building."
+    ],
+    "correctAnswer": "They're waiting for the concert.",
+    "translation": "A: どうしてホールのところに人が並んでいるの？ B: コンサートを待っているんだよ。もうすぐ開場するよ。",
+    "explanation": "The doors will open soon. は、まだ開場していないことを示す。入り口に並ぶ人たちはコンサートを待っている。"
+  },
+  {
+    "id": "cx0099",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "標準",
+    "question": "A: I don't want to take my bag into the galleries. (　)\nB: Near the entrance. You can leave your bag there.",
+    "choices": [
+      "Where can I buy a ticket?",
+      "What time does the museum open?",
+      "Where can I get an English guide?",
+      "Where are the lockers?"
+    ],
+    "correctAnswer": "Where are the lockers?",
+    "translation": "A: 荷物を持って展示室に入りたくないんですが、ロッカーはどこですか？ B: 入り口の近くです。そこに荷物を預けられますよ。",
+    "explanation": "Near the entrance は場所への返答。You can leave your bag there. と続くので、荷物を預けられるロッカーの場所を尋ねている。"
+  },
+  {
+    "id": "cx0100",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "図書館・公共施設・地域",
+    "difficulty": "標準",
+    "question": "A: I have some used batteries for the collection box. Where is it?\nB: (　) Turn left in the hall and you'll see it.",
+    "choices": [
+      "Just inside the building, on the left.",
+      "It's on the second floor, next to the stairs.",
+      "It's in the library across the street.",
+      "It's outside the main gate, near the street."
+    ],
+    "correctAnswer": "Just inside the building, on the left.",
+    "translation": "A: 使用済みの電池を回収箱に入れたいのですが、箱はどこにありますか？ B: 建物に入ってすぐ左です。ロビーを左へ曲がれば見えますよ。",
+    "explanation": "Turn left in the hall. は建物に入ってから左へ曲がる案内。Just inside ... on the left がこの位置に合う。"
+  },
+  {
+    "id": "cx0101",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "基礎",
+    "question": "A: Are you ready to order?\nB: (　) I'd like the vegetable curry, please.",
+    "choices": [
+      "No, I'm still choosing.",
+      "Yes, I am.",
+      "I've already ordered the curry.",
+      "Could we have the menu first?"
+    ],
+    "correctAnswer": "Yes, I am.",
+    "translation": "A: ご注文はお決まりですか？ B: はい。野菜カレーをお願いします。",
+    "explanation": "I’d like the vegetable curry, please. と注文する料理を伝えている。Are you ready to order? には肯定の Yes, I am. が合う。"
+  },
+  {
+    "id": "cx0102",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "基礎",
+    "question": "A: Would you like something to drink?\nB: (　) I don't want anything sweet.",
+    "choices": [
+      "Apple juice, please.",
+      "A glass of lemonade, please.",
+      "Just water, please.",
+      "Some hot chocolate, please."
+    ],
+    "correctAnswer": "Just water, please.",
+    "translation": "A: お飲み物はいかがですか？ B: お水だけでお願いします。甘いものはいりません。",
+    "explanation": "I don’t want anything sweet. は「甘いものはいらない」。選択肢にある飲み物のうち、甘くない水を Just water, please. と頼む。"
+  },
+  {
+    "id": "cx0103",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "基礎",
+    "question": "A: This soup is very hot.\nB: (　) It will cool down soon.",
+    "choices": [
+      "Put it back on the stove.",
+      "Can you heat it up for me?",
+      "Try a spoonful right away.",
+      "Wait a few minutes."
+    ],
+    "correctAnswer": "Wait a few minutes.",
+    "translation": "A: このスープ、すごく熱いね。 B: 数分待って。すぐに冷めるよ。",
+    "explanation": "It will cool down soon. は「すぐに冷めるよ」。温度が下がってから飲めるよう、数分待つことを勧めている。"
+  },
+  {
+    "id": "cx0104",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "標準",
+    "question": "A: Does this sandwich contain cheese?\nB: (　) The filling is just chicken and vegetables.",
+    "choices": [
+      "No, it doesn't.",
+      "Yes, it comes with two kinds of cheese.",
+      "You can ask for extra cheese.",
+      "The cheese is under the vegetables."
+    ],
+    "correctAnswer": "No, it doesn't.",
+    "translation": "A: このサンドイッチにはチーズが入っていますか？ B: いいえ、入っていません。具は鶏肉と野菜だけです。",
+    "explanation": "The filling is just chicken and vegetables. の just が、中身は鶏肉と野菜だけという意味を表す。チーズの有無には No, it doesn’t. と答える。"
+  },
+  {
+    "id": "cx0105",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "標準",
+    "question": "A: Excuse me. We ordered a while ago. (　)\nB: About fifteen minutes. We're preparing your meal now.",
+    "choices": [
+      "How long have you worked here?",
+      "How much longer will our food take?",
+      "How many meals can we order?",
+      "How much will we pay for our meal?"
+    ],
+    "correctAnswer": "How much longer will our food take?",
+    "translation": "A: すみません。少し前に注文したのですが、料理はあとどのくらいで来ますか？ B: 15分ほどです。今、調理しています。",
+    "explanation": "About fifteen minutes と、今料理を作っていることから、料理が来るまでの待ち時間を答えている。How much longer は「あとどれくらい」。"
+  },
+  {
+    "id": "cx0106",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "標準",
+    "question": "A: Could we have the bill, please?\nB: (　) I'll bring it right away.",
+    "choices": [
+      "We've already paid, thank you.",
+      "Sorry, the bill won't be ready for another ten minutes.",
+      "Certainly.",
+      "Yes, I left it at the front desk earlier."
+    ],
+    "correctAnswer": "Certainly.",
+    "translation": "A: お会計をお願いします。 B: かしこまりました。すぐにお持ちします。",
+    "explanation": "Could we have the bill, please? は店員に伝票を頼む表現。I’ll bring it right away. とすぐに持ってくるので、了承の Certainly. が合う。"
+  },
+  {
+    "id": "cx0107",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "標準",
+    "question": "A: How did you make these cookies?\nB: (　) I'll send you the recipe if you like.",
+    "choices": [
+      "I bought them at the bakery.",
+      "I don't know. My sister made them for me.",
+      "I made them without a recipe.",
+      "I found the recipe online."
+    ],
+    "correctAnswer": "I found the recipe online.",
+    "translation": "A: このクッキー、どうやって作ったの？ B: ネットでレシピを見つけたんだ。よかったらレシピを送るよ。",
+    "explanation": "I’ll send you the recipe. の the recipe は、クッキーを作るときに使ったレシピ。found the recipe online でレシピを入手した方法を伝えている。"
+  },
+  {
+    "id": "cx0108",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "標準",
+    "question": "A: We have pudding and apple pie today. Would you like either for dessert?\nB: (　) I only want one dessert. I had pudding this afternoon, and I'd like to try something different.",
+    "choices": [
+      "I'll have the apple pie, please.",
+      "I'll have some pudding, please.",
+      "Could you tell me what desserts you have?",
+      "I'll try both, please."
+    ],
+    "correctAnswer": "I'll have the apple pie, please.",
+    "translation": "A: 今日のデザートはプリンとアップルパイです。どちらか召し上がりますか？ B: アップルパイをお願いします。デザートは一つでいいです。午後にプリンを食べたので、違うものを食べてみたいです。",
+    "explanation": "I had pudding this afternoon. とすでに食べたデザートを伝え、something different を食べたいと続けている。出された２つの候補のうち、アップルパイを注文する文が合う。"
+  },
+  {
+    "id": "cx0109",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "基礎",
+    "question": "A: What did you think of the concert?\nB: (　) I loved their last song. I'd like to hear the band again.",
+    "choices": [
+      "I didn't enjoy the music at all.",
+      "It was great.",
+      "I missed the concert.",
+      "It was canceled just before it started."
+    ],
+    "correctAnswer": "It was great.",
+    "translation": "A: コンサート、どうだった？ B: すごくよかったよ。最後の曲が大好きだった。あのバンドの演奏をまた聴きたいな。",
+    "explanation": "I loved their last song. と最後の曲を気に入り、演奏をまた聴きたいと言っている。コンサートへの肯定的な感想 It was great. が合う。"
+  },
+  {
+    "id": "cx0110",
+    "grade": "3",
+    "category": "会話文空所補充",
+    "topic": "食事・レストラン・その他",
+    "difficulty": "標準",
+    "question": "A: I think it's going to snow tonight. Do you think it'll be safe to walk to school tomorrow?\nB: (　) The roads may be slippery tomorrow.",
+    "choices": [
+      "We won't need to watch our step.",
+      "Let's run as fast as we can.",
+      "We should be careful in the morning.",
+      "Walking should be easier than usual."
+    ],
+    "correctAnswer": "We should be careful in the morning.",
+    "translation": "A: 今夜は雪が降りそうだね。明日、歩いて学校に行くのは大丈夫かな？ B: 朝は気をつけたほうがいいね。明日は道路が滑りやすくなるかもしれないから。",
+    "explanation": "The roads may be slippery tomorrow. は「明日は道路が滑りやすいかもしれない」。通学時に転ばないよう注意する提案 We should be careful in the morning. が合う。"
   }
 ]
