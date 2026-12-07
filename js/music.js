@@ -79,7 +79,8 @@ const GameMusic = (() => {
     function stop() {
       if (!source) return;
       offset = (offset + Math.max(0, context.currentTime - started)) % buffer.duration;
-      try { source.stop(); source.disconnect(); gain.disconnect(); } catch { /* Already stopped. */ }
+      try { gain.gain.value = 0; gain.disconnect(); } catch { /* Already disconnected. */ }
+      try { source.stop(); source.disconnect(); } catch { /* Already stopped. */ }
       source = gain = undefined;
       changed();
     }
@@ -123,7 +124,12 @@ const GameMusic = (() => {
       else if (wanted && context?.state === 'running') begin();
       changed();
     }
+    function silence() {
+      sync(false);
+      try { context?.suspend()?.catch(() => {}); } catch { /* Optional audio. */ }
+    }
     return Object.freeze({
+      silence,
       enabled: () => enabled,
       playing: () => Boolean(source && context?.state === 'running'),
       unlock,

@@ -6,7 +6,7 @@
   const headings = {
     title: 'title-heading', home: 'home-title', battle: 'question', results: 'results-title', review: 'review-title',
     quest: 'quest-title', writing: 'writing-title', records: 'records-title',
-    'listening-entry': 'listening-entry-title',
+    'quest-entry': 'quest-entry-title',
     collection: 'collection-title', 'exam-entry': 'exam-entry-title', exam: 'exam-title', 'exam-results': 'exam-results-title',
   };
   const modes = {
@@ -39,8 +39,9 @@
   let achievementView = false;
   let lastExamFinal = false, lastExamMock = 0;
   let activeOrder, activeFocus;
-  let pendingListening;
+  let pendingQuest;
   let audioContext;
+  let audioBackground = false;
   const rewardOscillators = new Set();
   let musicStorage;
   try { musicStorage = window.localStorage; } catch { /* Optional device setting. */ }
@@ -71,7 +72,7 @@
     'review-title': 'arrows', 'records-title': 'log', 'quest-title': 'book', 'results-title': 'trophy',
     'exam-entry-title': 'tower', 'exam-results-title': 'trophy', 'save-title': 'log', 'contextual-start': 'scroll',
     'conversation-start': 'scroll', 'quest-reading-title': 'book', 'quest-email-title': 'quill',
-    'quest-opinion-title': 'quill', 'listening-entry-title': 'crystal',
+    'quest-opinion-title': 'quill', 'quest-entry-title': 'crystal',
   };
   for (const [id, image] of Object.entries(actionIcons)) {
     const element = byId(id);
@@ -104,7 +105,7 @@
   }
 
   function syncMusic(gesture = false) {
-    music.sync(GameMusic.permitted(screen, document.hidden, byId('reward-dialog').open,
+    music.sync(GameMusic.permitted(screen, document.hidden || audioBackground, byId('reward-dialog').open,
       progress?.audio === true, AudioGuide.idle()), gesture);
     renderMusicPrompt();
   }
@@ -122,14 +123,18 @@
     setText('sound-icon', enabled ? '♫' : '♪');
     byId('audio-word').disabled = !enabled;
     byId('audio-example').disabled = !enabled;
-    setText('listening-entry-sound', enabled ? '音声 ON · 開始すると第1問の音声が流れます。' : '音声 OFF · 右上の音声ボタンでONにできます。');
+    byId('quest-entry-toggle').setAttribute('aria-pressed', String(enabled));
+    setText('quest-entry-toggle', enabled ? '音声 ON' : '音声 OFF');
+    const auto = ['vocabulary','listening','boss'].includes(pendingQuest?.mode);
+    setText('quest-entry-sound', !enabled ? '音声 OFF · ボタンでONにできます。' :
+      auto ? '音声 ON · 単語・リスニングの問題音声を自動再生します。' : '音声 ON');
     renderMusicSetting();
     syncMusic();
   }
 
   function play(text, automatic = false) {
     const message = '端末内の英語音声で読み上げできませんでした。英語音声の設定を確認してください。';
-    if (!progress.audio) return;
+    if (!progress.audio || audioBackground || document.hidden) return;
     const reportError = () => { if (!automatic) notify(message); };
     const started = Array.isArray(text) ? AudioGuide.speakSequence(text, reportError) : AudioGuide.speak(text, reportError);
     if (!started) reportError();
@@ -201,7 +206,7 @@
       { cancel: 'クエストを続ける', accept: 'クエストを中断する' })) {
       return;
     }
-    pendingListening = undefined;
+    pendingQuest = undefined;
     stage = undefined;
     renderHome();
     show('home');
@@ -217,7 +222,7 @@
   }
 
   function listen(question, automatic = false) {
-    if (!progress.audio) return;
+    if (!progress.audio || audioBackground || document.hidden) return;
     const original = banks.listening.find(item => item.id === question.id);
     const reportError = () => {
       if (!automatic) notify('音声を再生できませんでした。「問題を聞く」で再試行してください。');
@@ -297,14 +302,28 @@
 
   function startStage(mode, passage, order = byId('study-order').value, focus) {
     if (!progress) return;
-    if (mode === 'listening') {
-      pendingListening = { from: screen, passage, order, focus };
-      notify();
-      show('listening-entry');
-      updateSound();
-      return;
-    }
-    beginStage(mode, passage, order, focus);
+    const info = {
+      vocabulary: ['book','全10問に挑戦！ 英単語・熟語の意味を選ぼう。','音声ONなら問題の英語を自動再生します。'],
+      grammar: ['scroll','全10問に挑戦！ 正しい文法を選ぼう。','採点後に英文の音声を聞けます。'],
+      listening: ['crystal','全10問に挑戦！ 英語を聞いて答えよう。','音量を確認しよう。音声は何度でも聞き直せます。'],
+      contextual: ['scroll','全10問に挑戦！ 文脈に合う語句を選ぼう。','準備ができたらスタートしよう。'],
+      conversation: ['scroll','全10問に挑戦！ 会話に合う語句を選ぼう。','準備ができたらスタートしよう。'],
+      reading: ['book',passage ? `全${passage.questions.length}問 · ${passage.title}` : '長文読解','英文を読んで、すべての設問に答えよう。'],
+      boss: ['temple','全10問に挑戦！ 単語・文法・読解・リスニングの総合クエスト。','途中で英語音声が流れます。音量を確認しよう。'],
+    };
+    const [icon, description, guidance] = info[mode];
+    prepareQuest({ mode, passage, order, focus }, mode === 'boss' ? '総合クエスト' : modes[mode].label, icon, description, guidance);
+  }
+
+  function prepareQuest(request, title, icon, description, guidance) {
+    pendingQuest = { ...request, from: screen };
+    notify();
+    setText('quest-entry-title', title);
+    insertIcon(byId('quest-entry-title'), icon);
+    setText('quest-entry-description', description);
+    setText('quest-entry-guidance', guidance);
+    show('quest-entry');
+    updateSound();
   }
 
   function beginStage(mode, passage, order, focus) {
@@ -541,6 +560,11 @@
   }
 
   function showWriting(item) {
+    prepareQuest({ mode: 'writing', item }, item.type === 'email' ? 'Eメール返信' : '意見英作文',
+      'quill', `目安 ${item.minWords}〜${item.maxWords}語`, '下書きは端末に自動保存されます。');
+  }
+
+  function beginWriting(item) {
     activeWriting = item;
     setText('writing-title', item.type === 'email' ? 'Eメール返信' : '意見英作文');
     insertIcon(byId('writing-title'), 'quill');
@@ -794,7 +818,7 @@
   }
 
   function rewardSound(rare) {
-    if (!progress.audio || !AudioGuide.idle()) return;
+    if (!progress.audio || audioBackground || document.hidden || !AudioGuide.idle()) return;
     const Context = window.AudioContext || window.webkitAudioContext;
     if (!Context) return;
     try {
@@ -1068,6 +1092,7 @@
         idle: 'オンラインで最新版を確認できます。',
         preparing: '新しいバージョンを準備しています。学習はそのまま続けられます。',
         ready: '新しいバージョンがあります！ アップデートできます。',
+        retry: '更新を準備できませんでした。Wi-Fi接続後にアップデートを押してください。',
         reload: '新しいバージョンが適用されました。ゲームを開き直してください。',
       };
       setText('records-update-status', messages[state]);
@@ -1097,17 +1122,19 @@
     ['contextual-start', 'contextual'], ['conversation-start', 'conversation'],
   ]) byId(id).addEventListener('click', () => startStage(mode, undefined, id.startsWith('review-') ? 'review' : undefined));
   byId('restart').addEventListener('click', () => startStage(activeMode, activePassage, activeOrder, activeFocus));
-  byId('listening-begin').addEventListener('click', () => {
-    if (screen !== 'listening-entry' || !pendingListening) return;
-    const { passage, order, focus } = pendingListening;
-    pendingListening = undefined;
-    // Start the recording synchronously within the trusted start-button gesture.
-    beginStage('listening', passage, order, focus);
+  byId('quest-begin').addEventListener('click', () => {
+    if (screen !== 'quest-entry' || !pendingQuest) return;
+    const { mode, passage, order, focus, item } = pendingQuest;
+    pendingQuest = undefined;
+    // Start audio synchronously within the trusted start-button gesture.
+    if (mode === 'writing') beginWriting(item);
+    else beginStage(mode, passage, order, focus);
   });
-  byId('listening-cancel').addEventListener('click', () => {
-    if (screen !== 'listening-entry' || !pendingListening) return;
-    const { from } = pendingListening;
-    pendingListening = undefined;
+  byId('quest-entry-toggle').addEventListener('click', () => byId('sound').click());
+  byId('quest-cancel').addEventListener('click', () => {
+    if (screen !== 'quest-entry' || !pendingQuest) return;
+    const { from } = pendingQuest;
+    pendingQuest = undefined;
     show(from);
   });
   for (const element of document.querySelectorAll('[data-home], #brand, #leave')) {
@@ -1127,14 +1154,14 @@
   // iOS's trusted touchend/pointerup/click can unlock the context even when the
   // first interaction enters a silent study screen. Never start music there.
   const unlockMusic = event => {
-    if (!event.isTrusted || !progress?.audio || !music.enabled()) return;
+    if (audioBackground || document.hidden || !event.isTrusted || !progress?.audio || !music.enabled()) return;
     music.unlock();
   };
   for (const event of ['touchend', 'pointerup', 'keydown']) {
     document.addEventListener(event, unlockMusic, { capture: true, passive: true });
   }
   document.addEventListener('click', event => {
-    if (event.isTrusted && progress?.audio && music.enabled()) music.unlock();
+    if (!audioBackground && !document.hidden && event.isTrusted && progress?.audio && music.enabled()) music.unlock();
     syncMusic(event.isTrusted);
   });
   byId('game-start').addEventListener('click', event => {
@@ -1145,9 +1172,28 @@
     syncMusic(event.isTrusted);
   });
   byId('music-start').addEventListener('click', event => syncMusic(event.isTrusted));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopRewardSound(); syncMusic(); });
-  window.addEventListener('pagehide', () => { stopRewardSound(); music.sync(false); });
-  window.addEventListener('pageshow', () => syncMusic());
+  function suspendAudio() {
+    audioBackground = true;
+    if (screen === 'exam') exam.setBackground(true);
+    AudioGuide.silence();
+    stopRewardSound();
+    if (audioContext) {
+      const context = audioContext;
+      audioContext = undefined;
+      try { context.close()?.catch(() => {}); } catch { /* Optional audio. */ }
+    }
+    music.silence();
+  }
+  function foregroundAudio() {
+    if (document.hidden) return;
+    audioBackground = false;
+    if (screen === 'exam') exam.setBackground(false);
+    syncMusic();
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? suspendAudio() : foregroundAudio());
+  document.addEventListener('freeze', suspendAudio);
+  window.addEventListener('pagehide', suspendAudio);
+  window.addEventListener('pageshow', foregroundAudio);
   byId('next').addEventListener('click', nextQuestion);
   byId('review-open').addEventListener('click', showReview);
   function showRecords() {

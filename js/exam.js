@@ -80,6 +80,7 @@ const Exam = (() => {
     let repeat;
     let heard = 0;
     let played = false;
+    let background = false;
 
     function clearAudio() {
       clearTimeout(repeat);
@@ -93,6 +94,7 @@ const Exam = (() => {
     }
 
     function start(data, final, previous, mock = 0) {
+      background = false;
       session = create(data, final, Date.now(), mock);
       heard = 0;
       played = false;
@@ -157,7 +159,7 @@ const Exam = (() => {
     }
 
     function play() {
-      if (session.phase !== 'listening' || played || !sound()) return;
+      if (background || (typeof document !== 'undefined' && document.hidden) || session.phase !== 'listening' || played || !sound()) return;
       const q = session.listening[session.index];
       const current = session.index;
       played = true;
@@ -193,7 +195,7 @@ const Exam = (() => {
       el('exam-prev').hidden = !written || index === 0;
       el('exam-next').hidden = !written || index === 31;
       el('exam-audio').hidden = !listening;
-      el('exam-audio').disabled = played || !sound();
+      el('exam-audio').disabled = background || played || !sound();
       el('exam-action').hidden = !(written || ready || (listening && index === 29));
       el('exam-action').textContent = written ? '筆記を提出' : ready ? 'リスニングを開始' : '試験を提出';
       el('exam-navigation').hidden = !written;
@@ -323,7 +325,18 @@ const Exam = (() => {
       onLeave();
     };
 
-    return { start, soundChanged() {
+    return { start, setBackground(value) {
+      background = Boolean(value);
+      if (background) {
+        clearAudio();
+        if (session?.phase === 'listening') {
+          played = heard >= (session.listening[session.index].part === 1 ? 1 : 2);
+          el('exam-audio').disabled = true;
+        }
+      } else if (session?.phase === 'listening') {
+        el('exam-audio').disabled = played || !sound();
+      }
+    }, soundChanged() {
       if (!sound()) {
         clearAudio();
         if (session?.phase === 'listening') {
