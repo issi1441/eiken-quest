@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        engine: [webkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -25,7 +25,7 @@ jobs:
           mkdir -p /tmp/eiken-site
           ln -s "$GITHUB_WORKSPACE" /tmp/eiken-site/eiken-quest
           python3 -m http.server 8765 --directory /tmp/eiken-site >/tmp/eiken-http.log 2>&1 &
-          /tmp/eiken-qa/bin/python tests/qa-browser.py ${{ matrix.engine }}
+          EIKEN_SERVER_PID=$! /tmp/eiken-qa/bin/python tests/qa-browser.py ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

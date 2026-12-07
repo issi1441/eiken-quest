@@ -1,5 +1,9 @@
 import json
 import sys
+import os
+import signal
+import urllib.request
+import urllib.error
 import pathlib
 import time
 from playwright.sync_api import sync_playwright, expect
@@ -141,7 +145,18 @@ def run(engine,name):
     page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=180000)
     cache=page.evaluate('''async () => {const keys=await caches.keys(); const c=await caches.open(keys.find(k=>k.endsWith('quest-v8'))); const r=await c.keys();return {total:r.length,audio:r.filter(x=>x.url.includes('/audio/')).length}}''')
     assert cache['audio']==980,cache
-    ctx.set_offline(True)
+    # Use a real origin outage instead of WebKit's offline-emulation switch.
+    print(name, 'online exam and cache PASS', cache, flush=True)
+    os.kill(int(os.environ['EIKEN_SERVER_PID']), signal.SIGTERM)
+    for _ in range(50):
+        try:
+            urllib.request.urlopen(URL, timeout=1).close()
+        except (OSError, urllib.error.URLError):
+            break
+        time.sleep(.1)
+    else:
+        raise AssertionError('Origin remains reachable')
+    print(name, 'origin unavailable', flush=True)
     page.reload(wait_until='domcontentloaded')
     expect(page.locator('#start')).to_be_enabled(timeout=30000)
     fits(page,(name,'offline home'))
