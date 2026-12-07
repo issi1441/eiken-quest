@@ -1,6 +1,15 @@
 # Consolidated completion plan / EIKEN QUEST
 Status: integration plan, not a release. The user's approved rarity names are recorded below. Threshold values are proposed, pending play-balance verification.
 
+## Editorial completion status (2026-12-07)
+All nine expansion JSON files now contain the required editorial fields and are marked editor-reviewed-pending-* rather than raw drafts. Chat has performed an editorial pass; independent linguistic quality assurance remains recommended. Merge the reviewed files instead of recreating them. A read-back structural check against the current Game.validateQuestions/validateReading/validateWriting field requirements verified 2,506 questions across all normal banks plus five mock forms and the final trial, including 2,574 distinct IDs (passage IDs included), zero duplicate IDs, zero exact matching content within corresponding modes and zero detected field/choice/word-count errors. This is a data-only check, not execution of node --test or an application/browser test.
+- Reading: 50 passages / 134 questions, 17 notice, 16 email, 17 story.
+- Writing: 50 email + 50 opinion; all model answers passed existing word-count rule.
+- Contextual: 150; listening: 100 per part; mock03–05: each 62.
+- New mock scenes have reserved IDs m03-01..10, m04-01..10, m05-01..10 and sceneDescription. Artwork is not created.
+- drafts/equipment-balance.json records 53 proposed threshold changes against the existing equipment blob, full candidate item list and approved visible rarity labels. The candidate is not production data. Its probability estimates highlight perfect-score bottlenecks; they are not a play simulation.
+Known editorial examples lx3-081, cvx099 and cvx127 have been revised. Review semantic ambiguity/near-duplicates and grading level in the final pass; no need to redo all basic JSON enrichment.
+
 ## Materials
 Keep every existing production ID and content unless a concrete defect is documented. Use the new draft IDs for new items. Do not replace formal saves, erase obtained equipment, or publish incomplete materials.
 - data/vocabulary.json: 1000 (800 words, 200 idioms), data/grammar.json: 300, data/conversation.json: 150: already expanded.
@@ -13,7 +22,7 @@ Keep every existing production ID and content unless a concrete defect is docume
 
 ## Editorial gates
 Add all missing grade/category/difficulty/choices/translations/explanations/checkpoints and verify English, Japanese, contextual answer uniqueness, distractor plausibility, answer-position distribution, level and passage lengths. Writing samples must use the existing Game.countWords rule: 15–25 email, 25–35 opinion. Do not copy official past exams. Retain whole reading passages. Exact duplicate scan across contextual, conversation, reading, writing, listening and 6 dedicated exam forms passed (1274 distinct IDs), but this is not a semantic or grammatical review.
-Known draft examples needing review: lx3-081 asks "instead of buying drinks" without stating this in its script: revise to ask what reusable item he began taking. cvx099 (near/underneath window) and cvx127 (finish/start homework) need unambiguous distractors. Treat all drafts as unreviewed, not as production data.
+The three previously identified draft issues have been revised. Treat all reviewed drafts as non-production until integrated and tested.
 
 ## Runtime / audio
 Normal learning: retain existing priority-aware Fisher-Yates selection and shuffled choices; normal listening 4/3/3. Reading: keep a passage and its questions together. Practice exam: random 15 contextual, 5 conversation, reading 10, one email, one opinion, listening 10/10/10. Dedicated mocks and final: fixed forms. Add mock03–05 to app loading, launch UI, audio indexes, service worker and tests. Add 30 distinct meaningful Part 1 scene illustrations with stable IDs to mock-scenes.svg. Preserve all old scenes.
