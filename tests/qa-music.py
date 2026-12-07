@@ -11,6 +11,9 @@ with sync_playwright() as p:
     # Observe actual Web Audio loop starts/stops, without replacing the audio engine.
     page.add_init_script("""(() => {
       window.musicEvents=[];
+      window.recordingEvents=[];
+      const play=HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function(...a){if(this.src.includes('/audio/'))window.recordingEvents.push(this.src);return play.apply(this,a)};
       const C=window.AudioBufferSourceNode;
       if (!C) return;
       const start=C.prototype.start,stop=C.prototype.stop;
@@ -35,6 +38,28 @@ with sync_playwright() as p:
     expect(page.locator('#music-start')).not_to_be_visible()
     assert page.locator('#start').get_attribute('class')==page.locator('#grammar-start').get_attribute('class')
     page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=180000)
+    page.locator('#listening-start').tap()
+    expect(page.locator('#listening-entry')).to_be_visible()
+    expect(page.locator('#battle')).not_to_be_visible()
+    assert not page.evaluate('window.recordingEvents')
+    page.wait_for_function("window.musicEvents.at(-1)==='stop'")
+    for w,h in [(320,568),(375,667),(390,844),(402,874),(414,896),(440,956),(768,1024),(1024,768)]:
+        page.set_viewport_size({'width':w,'height':h})
+        assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),w
+        bounds=page.locator('#listening-begin').bounding_box()
+        assert bounds['height']>=44,(w,bounds)
+    page.set_viewport_size({'width':320,'height':568})
+    page.locator('#listening-cancel').tap()
+    expect(page.locator('#home')).to_be_visible()
+    assert not page.evaluate('window.recordingEvents')
+    page.locator('#listening-start').tap()
+    page.locator('#listening-begin').tap()
+    expect(page.locator('#battle')).to_be_visible()
+    page.wait_for_function('window.recordingEvents.length===1')
+    expect(page.locator('#question-number')).to_contain_text('1 / 10')
+    page.locator('#brand').click()
+    page.locator('#confirmation-accept').click()
+    expect(page.locator('#home')).to_be_visible()
     page.locator('#records-open').click()
     expect(page.locator('#music-toggle')).to_contain_text('BGM ON')
     page.locator('#music-toggle').click()
@@ -83,6 +108,13 @@ with sync_playwright() as p:
     page.locator('#music-toggle').click()
     page.wait_for_function("window.musicEvents.at(-1)==='start'")
     assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
+    page.locator('#brand').click()
+    page.locator('#listening-start').tap()
+    expect(page.locator('#listening-entry')).to_be_visible()
+    before=page.evaluate('window.recordingEvents.length')
+    page.locator('#listening-begin').tap()
+    expect(page.locator('#battle')).to_be_visible()
+    page.wait_for_function(f'window.recordingEvents.length==={before+1}')
     assert not errors,errors
     print(name,'PASS: actual Web Audio loop, gesture gate, study/exam silence, master and BGM toggles, preference persistence, offline music',flush=True)
     browser.close()

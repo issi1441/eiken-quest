@@ -1046,3 +1046,15 @@ test('Title screen requires an explicit start without altering saved progress', 
   assert.match(app, /byId\('game-start'\)\.disabled = false/);
   assert.match(app, /byId\('game-start'\)\.addEventListener\('click', event => \{[\s\S]*?show\('home'\);\s*syncMusic\(event\.isTrusted\);/);
 });
+
+
+test('Listening quest uses an explicit synchronous start gesture and a cancel path', () => {
+  const html=read('index.html'), app=read('js/app.js');
+  assert.match(html,/id="listening-entry"[^>]*hidden/);
+  assert.match(html,/id="listening-begin">クエスト開始/);
+  assert.match(app,/if \(mode === 'listening'\) \{\s*pendingListening = [\s\S]*?show\('listening-entry'\);\s*updateSound\(\);\s*return;/);
+  assert.match(app,/byId\('listening-begin'\)\.addEventListener\('click', \(\) => \{[\s\S]*?beginStage\('listening', passage, order, focus\);/);
+  assert.match(app,/byId\('listening-cancel'\)\.addEventListener\('click',[\s\S]*?show\(from\);/);
+  const Music=vm.runInNewContext(read('js/music.js')+'\nGameMusic',{});
+  assert.equal(Music.permitted('listening-entry',false,false,true,true),false);
+});

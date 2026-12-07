@@ -6,6 +6,7 @@
   const headings = {
     title: 'title-heading', home: 'home-title', battle: 'question', results: 'results-title', review: 'review-title',
     quest: 'quest-title', writing: 'writing-title', records: 'records-title',
+    'listening-entry': 'listening-entry-title',
     collection: 'collection-title', 'exam-entry': 'exam-entry-title', exam: 'exam-title', 'exam-results': 'exam-results-title',
   };
   const modes = {
@@ -38,6 +39,7 @@
   let achievementView = false;
   let lastExamFinal = false, lastExamMock = 0;
   let activeOrder, activeFocus;
+  let pendingListening;
   let audioContext;
   const rewardOscillators = new Set();
   let musicStorage;
@@ -69,7 +71,7 @@
     'review-title': 'arrows', 'records-title': 'log', 'quest-title': 'book', 'results-title': 'trophy',
     'exam-entry-title': 'tower', 'exam-results-title': 'trophy', 'save-title': 'log', 'contextual-start': 'scroll',
     'conversation-start': 'scroll', 'quest-reading-title': 'book', 'quest-email-title': 'quill',
-    'quest-opinion-title': 'quill',
+    'quest-opinion-title': 'quill', 'listening-entry-title': 'crystal',
   };
   for (const [id, image] of Object.entries(actionIcons)) {
     const element = byId(id);
@@ -120,6 +122,7 @@
     setText('sound-icon', enabled ? '♫' : '♪');
     byId('audio-word').disabled = !enabled;
     byId('audio-example').disabled = !enabled;
+    setText('listening-entry-sound', enabled ? '音声 ON · 開始すると第1問の音声が流れます。' : '音声 OFF · 右上の音声ボタンでONにできます。');
     renderMusicSetting();
     syncMusic();
   }
@@ -198,6 +201,7 @@
       { cancel: 'クエストを続ける', accept: 'クエストを中断する' })) {
       return;
     }
+    pendingListening = undefined;
     stage = undefined;
     renderHome();
     show('home');
@@ -292,6 +296,18 @@
   }
 
   function startStage(mode, passage, order = byId('study-order').value, focus) {
+    if (!progress) return;
+    if (mode === 'listening') {
+      pendingListening = { from: screen, passage, order, focus };
+      notify();
+      show('listening-entry');
+      updateSound();
+      return;
+    }
+    beginStage(mode, passage, order, focus);
+  }
+
+  function beginStage(mode, passage, order, focus) {
     if (!progress) return;
     notify();
     activeMode = mode;
@@ -1081,6 +1097,19 @@
     ['contextual-start', 'contextual'], ['conversation-start', 'conversation'],
   ]) byId(id).addEventListener('click', () => startStage(mode, undefined, id.startsWith('review-') ? 'review' : undefined));
   byId('restart').addEventListener('click', () => startStage(activeMode, activePassage, activeOrder, activeFocus));
+  byId('listening-begin').addEventListener('click', () => {
+    if (screen !== 'listening-entry' || !pendingListening) return;
+    const { passage, order, focus } = pendingListening;
+    pendingListening = undefined;
+    // Start the recording synchronously within the trusted start-button gesture.
+    beginStage('listening', passage, order, focus);
+  });
+  byId('listening-cancel').addEventListener('click', () => {
+    if (screen !== 'listening-entry' || !pendingListening) return;
+    const { from } = pendingListening;
+    pendingListening = undefined;
+    show(from);
+  });
   for (const element of document.querySelectorAll('[data-home], #brand, #leave')) {
     element.addEventListener('click', goHome);
   }
