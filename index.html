@@ -49,6 +49,11 @@
   <main class="wrap">
     <noscript><p class="notice">学習を始めるにはJavaScriptを有効にしてください。</p></noscript>
     <p class="notice" id="notice" role="status" hidden></p>
+    <aside id="save-conflict" class="notice save-conflict" aria-label="セーブの競合" hidden>
+      <p role="alert">別の画面で学習記録が更新されました。この画面の記録は保存できません。必要ならJSONを保存し、最新の記録を開き直してください。</p>
+      <button id="save-conflict-export" class="button secondary" type="button">この画面のJSONを保存</button>
+      <button id="save-conflict-reload" class="button primary" type="button">最新の記録を開く</button>
+    </aside>
 
     <section id="title" class="title-screen panel" aria-labelledby="title-heading">
       <div class="title-copy">

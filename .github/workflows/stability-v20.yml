@@ -1,0 +1,37 @@
+name: v20 stability regression
+on:
+  push:
+    branches: [stability-v20-20261208]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: node --test tests/verify.cjs
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit, chromium]
+        suite: [full, collection, music]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: |
+          python3 -m venv /tmp/eiken-qa
+          /tmp/eiken-qa/bin/pip install playwright==1.51.0
+          /tmp/eiken-qa/bin/playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          mkdir -p /tmp/eiken-site
+          ln -s "$GITHUB_WORKSPACE" /tmp/eiken-site/eiken-quest
+          python3 -m http.server 8765 --directory /tmp/eiken-site >/tmp/eiken-http.log 2>&1 &
+          export EIKEN_SERVER_PID=$!
+          case "${{ matrix.suite }}" in
+            full) script=tests/qa-browser.py ;;
+            collection) script=tests/qa-collection-clarity.py ;;
+            music) script=tests/qa-music.py ;;
+          esac
+          /tmp/eiken-qa/bin/python "$script" "${{ matrix.engine }}"

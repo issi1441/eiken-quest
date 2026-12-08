@@ -647,3 +647,7 @@ body[data-screen="title"] main.wrap { padding-top: max(.75rem, env(safe-area-ins
   object-fit: contain; border-radius: 20%; image-rendering: pixelated;
   filter: drop-shadow(1px 2px #100d2a);
 }
+
+.save-conflict { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; border: 2px solid var(--warn); }
+.save-conflict p { margin: 0 0 .4rem; }
+.save-conflict .button { width: 100%; margin-top: .25rem; }

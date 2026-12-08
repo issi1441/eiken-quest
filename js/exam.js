@@ -132,7 +132,8 @@ const Exam = (() => {
         advanceToListening();
       } else if (session.phase === 'listening') {
         if (session.index === 29) {
-          session.inTime = false;
+          // Listening ends at its scheduled deadline; normal automatic
+          // submission is not an overtime failure.
           finish();
         } else nextListening(session.deadline);
       }
@@ -183,6 +184,12 @@ const Exam = (() => {
       };
       if (!AudioGuide.playRecording(q, q.choices, fail, ended)) fail();
       else el('exam-note').textContent = '';
+    }
+
+    function canAnswer(phase, index) {
+      if (session.phase !== phase || session.index !== index) return false;
+      if (Date.now() >= session.deadline) { tick(); return false; }
+      return true;
     }
 
     function render() {
@@ -246,6 +253,7 @@ const Exam = (() => {
         const countWords = () => { words.textContent = `${Game.countWords(text.value)}語 ／ 目安 ${q.minWords}〜${q.maxWords}語`; };
         countWords();
         text.addEventListener('input', () => {
+          if (!canAnswer(phase, index)) return;
           session.answers[q.id] = text.value;
           el('exam-nav').children[index].textContent = `${index + 1}${text.value.trim() ? ' ✓' : ''}`;
           countWords();
@@ -257,7 +265,7 @@ const Exam = (() => {
           const box = document.createElement('input');
           box.type = 'checkbox';
           box.checked = Boolean(session.checks[q.id]?.[i]);
-          box.addEventListener('change', () => { (session.checks[q.id] ||= {})[i] = box.checked; checkpoint(); });
+          box.addEventListener('change', () => { if (!canAnswer(phase, index)) return; (session.checks[q.id] ||= {})[i] = box.checked; checkpoint(); });
           label.className = 'exam-check';
           label.append(box, description);
           area.append(label);
@@ -268,6 +276,7 @@ const Exam = (() => {
         q.choices.forEach((choice, i) => {
           const hidden = listening && q.part === 1;
           const option = button(hidden ? `選択肢 ${i + 1}` : choice, () => {
+            if (!canAnswer(phase, index)) return;
             session.answers[q.id] = choice;
             if (written) el('exam-nav').children[index].textContent = `${index + 1} ✓`;
             for (const node of choices.children) node.setAttribute('aria-pressed', node === option);
@@ -284,7 +293,7 @@ const Exam = (() => {
     }
 
     function move(index) {
-      if (session.phase !== 'written') return;
+      if (session.phase !== 'written' || !canAnswer('written', session.index)) return;
       session.index = index;
       render();
       checkpoint();
@@ -303,15 +312,17 @@ const Exam = (() => {
     el('exam-next').onclick = () => move(session.index + 1);
     el('exam-audio').onclick = play;
     el('exam-action').onclick = async () => {
-      if (session.phase === 'written' && await confirmAction('筆記を確定しますか？ 未解答は不正解扱いになり、筆記には戻れません。', { cancel: '筆記を続ける', accept: '筆記を確定する' }) && session.phase === 'written') {
-        if (Date.now() >= session.deadline) session.inTime = false;
-        advanceToListening();
-      }
-      else if (session.phase === 'ready') nextListening(Date.now());
+      if (session.phase === 'written') {
+        const submitted = await confirmAction('筆記を確定しますか？ 未解答は不正解扱いになり、筆記には戻れません。', { cancel: '筆記を続ける', accept: '筆記を確定する' });
+        if (!submitted || session.phase !== 'written') return;
+        if (Date.now() >= session.deadline) tick();
+        else advanceToListening();
+      } else if (session.phase === 'ready') nextListening(Date.now());
       else if (session.phase === 'listening' && session.index === 29 &&
         await confirmAction('試験を提出しますか？ 未解答は不正解扱いです。', { cancel: '提出しない', accept: '試験を提出する' })) {
-        if (Date.now() >= session.deadline) session.inTime = false;
-        finish();
+        if (session.phase !== 'listening') return;
+        if (Date.now() >= session.deadline) tick();
+        else finish();
       }
     };
     el('exam-leave').onclick = async () => {

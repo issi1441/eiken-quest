@@ -6,6 +6,8 @@ const Records = (() => {
   const VERSION = 8;
   const BACKUP_FORMAT = 'eiken-quest-release';
   let generation = 0;
+  let snapshot;
+  let conflict = false;
   const HISTORY_LIMIT = 100;
   const LIMIT = 1_000_000_000;
   const FILE_LIMIT = 2_000_000;
@@ -182,6 +184,8 @@ const Records = (() => {
     } catch {
       return { data: fresh(), issue: 'unavailable' };
     }
+    snapshot = text;
+    conflict = false;
     generation = storedGeneration(text);
     if (text === null) return { data: fresh(), issue: null };
     try {
@@ -197,16 +201,29 @@ const Records = (() => {
     catch { return null; }
   }
 
+  // Compare the exact persisted record, not timestamps (which may coincide).
+  // A stale tab must never replace a newer snapshot during ordinary use.
+  function hasConflict() {
+    if (conflict) return true;
+    try {
+      if (snapshot !== undefined && localStorage.getItem(KEY) !== snapshot) conflict = true;
+    } catch { /* Storage errors are handled separately by save/reset. */ }
+    return conflict;
+  }
+
   function save(data, ids) {
     try {
       let old = localStorage.getItem(KEY);
-      // A tab that was open before a reset must not restore its in-memory record.
-      if (storedGeneration(old) !== generation) return false;
+      if (conflict || (snapshot !== undefined && old !== snapshot) || storedGeneration(old) !== generation) {
+        conflict = true;
+        return false;
+      }
       if (ids && old !== null) try { parse(old, ...ids); }
       catch { old = undefined; }
       const serialized = serialize(generation ? { ...data, resetGeneration: generation } : data);
-      if (old === serialized) return true;
+      if (old === serialized) { snapshot = serialized; return true; }
       localStorage.setItem(KEY, serialized);
+      snapshot = serialized;
       if (old) try { localStorage.setItem(PREVIOUS_KEY, old); }
       catch { /* The current record has already been saved. */ }
       return true;
@@ -218,6 +235,10 @@ const Records = (() => {
   function reset() {
     try {
       const current = localStorage.getItem(KEY);
+      if (conflict || (snapshot !== undefined && current !== snapshot) || storedGeneration(current) !== generation) {
+        conflict = true;
+        return null;
+      }
       const next = storedGeneration(current) + 1;
       const recovery = localStorage.getItem(PREVIOUS_KEY);
       const data = fresh();
@@ -229,6 +250,7 @@ const Records = (() => {
         throw error;
       }
       generation = next;
+      snapshot = localStorage.getItem(KEY);
       return data;
     } catch { return null; }
   }
@@ -238,5 +260,5 @@ const Records = (() => {
   }
 
   return Object.freeze({ FILE_LIMIT, DRAFT_LIMIT, fieldStats, parse, serialize, exportText, readBackup,
-    recordExam, load, previous, save, reset, resetInAnotherTab });
+    recordExam, load, previous, save, reset, resetInAnotherTab, hasConflict });
 })();
