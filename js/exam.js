@@ -244,6 +244,11 @@ const Exam = (() => {
       area.append(prompt);
       if (q.writing) {
         const text = document.createElement('textarea');
+        // English practice: do not request spelling hints or automatic correction.
+        for (const [name, value] of Object.entries({
+          lang: 'en', inputmode: 'text', autocomplete: 'off', autocorrect: 'off',
+          autocapitalize: 'none', spellcheck: 'false',
+        })) text.setAttribute(name, value);
         text.maxLength = 3000;
         text.rows = 5;
         text.value = session.answers[q.id] || '';
