@@ -1063,11 +1063,11 @@ test('All regular quests use an explicit synchronous start gesture and cancel pa
 });
 test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
   const storage=new Map();
-  const old=worker(workerSource.replace('quest-v20','quest-v19'),storage);
+  const old=worker(workerSource.replace('quest-v21','quest-v20'),storage);
   await old.run('install');
   const next=worker(workerSource,storage);
   await next.run('install');
-  const cached=storage.get(`eiken-quest:${scope}:quest-v20`);
+  const cached=storage.get(`eiken-quest:${scope}:quest-v21`);
   assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
   assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
   await next.run('activate');
@@ -1216,4 +1216,29 @@ test('Mixed quest reports only attempted fields and correctly handles tied weak 
   assert.equal(mixed.values['result-weak'],'苦手分野：リスニングクエスト、長文読解');
   assert.ok(!mixed.rows.some(row=>typeof row==='string'&&row.includes('0 / 0')));
   assert.equal(calculate(true).values['result-weak'],'苦手分野：今回は全問正解');
+});
+
+test('English writing fields request no spelling assistance, correction or capitalization', () => {
+  const tag=read('index.html').match(/<textarea id="writing-answer"[^>]*>/)[0];
+  const attrs={lang:'en',inputmode:'text',autocomplete:'off',autocorrect:'off',autocapitalize:'none',spellcheck:'false'};
+  for (const [name,value] of Object.entries(attrs)) assert.ok(tag.includes(name+'="'+value+'"'),name);
+  const nodes=new Map();
+  const make=()=>({children:[],attributes:{},classList:{add(){}},textContent:'',value:'',
+    focus(){},setAttribute(k,v){this.attributes[k]=v;},append(...x){this.children.push(...x);},
+    replaceChildren(...x){this.children=x;},addEventListener(){}});
+  const document={hidden:false,getElementById(id){if(!nodes.has(id))nodes.set(id,make());return nodes.get(id);},
+    createElement:make,createElementNS:make};
+  const context=vm.createContext({document,Date:{now:()=>1000000},
+    AudioGuide:{stop(){},playRecording(){return true;}},
+    setInterval:()=>1,clearInterval(){},setTimeout:()=>2,clearTimeout(){}});
+  vm.runInContext(read('js/game.js')+'\n'+read('js/exam.js'),context);
+  const Exam=vm.runInContext('Exam',context);
+  const mounted=Exam.mount({button:()=>make(),confirmAction:async()=>true,
+    onDone(){},onLeave(){},onCheckpoint(){},sound:()=>true});
+  for (const index of [30,31]) {
+    mounted.start(finalExam,true,{phase:'written',index,deadline:1000001,answers:{},checks:{},inTime:true,heard:0});
+    const field=nodes.get('exam-question').children.find(n=>n.attributes['aria-label']==='英作文の解答');
+    assert.ok(field);
+    for (const [k,v] of Object.entries(attrs)) assert.equal(field.attributes[k],v,k);
+  }
 });
