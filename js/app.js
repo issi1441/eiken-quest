@@ -113,7 +113,7 @@
 
   function syncMusic(gesture = false) {
     music.sync(GameMusic.permitted(screen, document.hidden || audioBackground, byId('reward-dialog').open,
-      progress?.audio === true, AudioGuide.idle()), gesture);
+      progress?.audio === true, AudioGuide.idle()), gesture, GameMusic.themeFor(screen));
     renderMusicPrompt();
   }
 
