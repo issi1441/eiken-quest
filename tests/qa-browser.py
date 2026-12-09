@@ -180,7 +180,7 @@ def run(engine,name):
     other.close()
     # Full offline readiness: await service-worker activation and count actual cache entries.
     page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=180000)
-    cache=page.evaluate('''async () => {const keys=await caches.keys(); const c=await caches.open(keys.find(k=>k.endsWith('quest-v21'))); const r=await c.keys();return {total:r.length,audio:r.filter(x=>x.url.includes('/audio/')).length}}''')
+    cache=page.evaluate('''async () => {const keys=await caches.keys(); const c=await caches.open(keys.find(k=>k.endsWith('quest-v22'))); const r=await c.keys();return {total:r.length,audio:r.filter(x=>x.url.includes('/audio/')).length}}''')
     assert cache['audio']==980,cache
     # Use a real origin outage instead of WebKit's offline-emulation switch.
     print(name, 'online exam and cache PASS', cache, flush=True)

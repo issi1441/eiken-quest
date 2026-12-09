@@ -970,7 +970,7 @@ test('Approved title-art app icons have correct PNG dimensions and versioned ref
 
 test('Original BGM is gesture-gated, quiet, persistent and restricted to non-study screens', async () => {
   const Music = vm.runInNewContext(read('js/music.js') + '\nGameMusic', {});
-  for (const name of ['home','collection','quest','records','results','exam-results']) {
+  for (const name of ['home','collection','quest','records','quest-entry','results','exam-results']) {
     assert.ok(Music.permitted(name,false,false,true,true),name);
   }
   for (const name of ['battle','writing','review','exam','exam-entry']) {
@@ -1059,15 +1059,15 @@ test('All regular quests use an explicit synchronous start gesture and cancel pa
   assert.ok(app.includes("else beginStage(mode, passage, order, focus);"));
   assert.ok(app.includes("show(from);"));
   const Music=vm.runInNewContext(read('js/music.js')+'\nGameMusic',{});
-  assert.equal(Music.permitted('quest-entry',false,false,true,true),false);
+  assert.equal(Music.permitted('quest-entry',false,false,true,true),true);
 });
 test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
   const storage=new Map();
-  const old=worker(workerSource.replace('quest-v21','quest-v20'),storage);
+  const old=worker(workerSource.replace('quest-v22','quest-v21'),storage);
   await old.run('install');
   const next=worker(workerSource,storage);
   await next.run('install');
-  const cached=storage.get(`eiken-quest:${scope}:quest-v21`);
+  const cached=storage.get(`eiken-quest:${scope}:quest-v22`);
   assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
   assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
   await next.run('activate');
@@ -1241,4 +1241,48 @@ test('English writing fields request no spelling assistance, correction or capit
     assert.ok(field);
     for (const [k,v] of Object.entries(attrs)) assert.equal(field.attributes[k],v,k);
   }
+});
+
+test('Quest preparation and completion use distinct original loops without overlapping the home theme', async () => {
+  const Music=vm.runInNewContext(read('js/music.js')+'\nGameMusic',{});
+  assert.equal(Music.themeFor('home'),'home');
+  assert.equal(Music.themeFor('quest-entry'),'challenge');
+  assert.equal(Music.themeFor('results'),'victory');
+  assert.equal(Music.themeFor('exam-results'),'home');
+  const events=[], buffers=[];
+  let clock=0, active=0;
+  class Context {
+    constructor(){this.state='running';this.destination={};}
+    get currentTime(){return clock;}
+    createBuffer(c,n,r){const a=new Float32Array(n),b={duration:n/r,getChannelData:()=>a};buffers.push(b);return b;}
+    createBufferSource(){return {connect(n){return n},disconnect(){},start(_t,offset){
+      assert.equal(active,0);active++;events.push(['start',this.buffer.duration,offset]);
+    },stop(){assert.equal(active,1);active--;events.push(['stop']);}}}
+    createGain(){return {gain:{value:0},connect(){},disconnect(){}}}
+    suspend(){this.state='suspended';return Promise.resolve();}
+    resume(){this.state='running';return Promise.resolve();}
+  }
+  const m=Music.create(Context,null);
+  const sync=(screen,flags=[false,false,true,true])=>m.sync(Music.permitted(screen,...flags),true,Music.themeFor(screen));
+  sync('home');clock=3;
+  sync('quest-entry');assert.equal(events[2][2],0);
+  const challenge=events[2][1];assert.ok(challenge>28&&challenge<29);
+  sync('quest-entry');assert.equal(events.length,3);
+  sync('battle');assert.equal(active,0);
+  sync('results');const victory=events.at(-1)[1];assert.ok(victory>15&&victory<16);
+  sync('results',[false,true,true,true]);assert.equal(active,0);
+  sync('results');assert.equal(active,1);
+  sync('home');assert.equal(events.at(-1)[2],3);
+  assert.equal(buffers.length,3);
+  for(const buffer of buffers){
+    const a=buffer.getChannelData(0);let peak=0,rms=0;
+    for(const v of a){assert.ok(Number.isFinite(v));peak=Math.max(peak,Math.abs(v));rms+=v*v;}
+    assert.equal(a[0],0);assert.equal(a.at(-1),0);
+    assert.ok(peak>.1&&peak<.8);assert.ok(Math.sqrt(rms/a.length)>.03);
+  }
+  for(const flags of [[true,false,true,true],[false,true,true,true],[false,false,false,true],[false,false,true,false]]){
+    sync('quest-entry',flags);assert.equal(active,0);
+    sync('quest-entry');assert.equal(active,1);
+  }
+  m.setEnabled(false);assert.equal(active,0);sync('results');assert.equal(active,0);
 });

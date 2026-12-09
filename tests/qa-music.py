@@ -11,13 +11,14 @@ with sync_playwright() as p:
     # Observe actual Web Audio loop starts/stops, without replacing the audio engine.
     page.add_init_script("""(() => {
       window.musicEvents=[];
+      window.musicDurations=[];
       window.recordingEvents=[];
       const play=HTMLMediaElement.prototype.play;
       HTMLMediaElement.prototype.play=function(...a){if(this.src.includes('/audio/'))window.recordingEvents.push(this.src);return play.apply(this,a)};
       const C=window.AudioBufferSourceNode;
       if (!C) return;
       const start=C.prototype.start,stop=C.prototype.stop;
-      C.prototype.start=function(...a){if(this.loop)window.musicEvents.push('start');return start.apply(this,a)};
+      C.prototype.start=function(...a){if(this.loop){window.musicEvents.push('start');window.musicDurations.push(this.buffer.duration);}return start.apply(this,a)};
       C.prototype.stop=function(...a){if(this.loop)window.musicEvents.push('stop');return stop.apply(this,a)};
     })()""")
     page.goto(URL,wait_until='domcontentloaded')
@@ -35,6 +36,7 @@ with sync_playwright() as p:
     expect(page.locator('#home')).to_be_visible()
     expect(page.locator('#title')).not_to_be_visible()
     page.wait_for_function("window.musicEvents.includes('start')",timeout=15000)
+    page.wait_for_function("window.musicDurations.at(-1)>38 && window.musicDurations.at(-1)<39")
     expect(page.locator('#music-start')).not_to_be_visible()
     assert page.locator('#start').get_attribute('class')==page.locator('#grammar-start').get_attribute('class')
     page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=180000)
@@ -42,7 +44,7 @@ with sync_playwright() as p:
     expect(page.locator('#quest-entry')).to_be_visible()
     expect(page.locator('#battle')).not_to_be_visible()
     assert not page.evaluate('window.recordingEvents')
-    page.wait_for_function("window.musicEvents.at(-1)==='stop'")
+    page.wait_for_function("window.musicEvents.at(-1)==='start' && window.musicDurations.at(-1)>28 && window.musicDurations.at(-1)<29")
     for w,h in [(320,568),(375,667),(390,844),(402,874),(414,896),(440,956),(768,1024),(1024,768)]:
         page.set_viewport_size({'width':w,'height':h})
         assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),w
@@ -56,6 +58,7 @@ with sync_playwright() as p:
     page.locator('#quest-begin').tap()
     expect(page.locator('#battle')).to_be_visible()
     page.wait_for_function('window.recordingEvents.length===1')
+    page.wait_for_function("window.musicEvents.at(-1)==='stop'")
     expect(page.locator('#question-number')).to_contain_text('1 / 10')
     page.evaluate("window.dispatchEvent(new Event('pagehide'))")
     page.wait_for_function('AudioGuide.idle()')
@@ -89,8 +92,10 @@ with sync_playwright() as p:
     expect(page.locator('#battle')).not_to_be_visible()
     page.locator('#quest-entry-toggle').tap()
     expect(page.locator('#quest-entry-toggle')).to_contain_text('音声 OFF')
+    page.wait_for_function("window.musicEvents.at(-1)==='stop'")
     page.locator('#quest-entry-toggle').tap()
     expect(page.locator('#quest-entry-toggle')).to_contain_text('音声 ON')
+    page.wait_for_function("window.musicEvents.at(-1)==='start' && window.musicDurations.at(-1)>28 && window.musicDurations.at(-1)<29")
     page.locator('#quest-begin').tap()
     page.wait_for_function("window.musicEvents.at(-1)==='stop'")
     page.locator('#brand').click()
@@ -98,6 +103,27 @@ with sync_playwright() as p:
     expect(page.locator('#home')).to_be_visible()
     page.wait_for_function("window.musicEvents.at(-1)==='start'")
     expect(page.locator('#title')).not_to_be_visible()
+    # Finish a real grammar quest; reward effects must not overlap the result loop.
+    page.locator('#grammar-start').tap()
+    page.wait_for_function("window.musicEvents.at(-1)==='start' && window.musicDurations.at(-1)>28 && window.musicDurations.at(-1)<29")
+    page.locator('#quest-begin').tap()
+    page.wait_for_function("window.musicEvents.at(-1)==='stop'")
+    for i in range(10):
+        page.locator('#choices button').first.tap()
+        if page.locator('#reward-dialog').is_visible():
+            page.locator('#reward-close').tap()
+        page.locator('#next').tap()
+    expect(page.locator('#results')).to_be_visible()
+    page.wait_for_function("window.musicEvents.at(-1)==='start' && window.musicDurations.at(-1)>15 && window.musicDurations.at(-1)<16")
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    page.wait_for_function("window.musicEvents.at(-1)==='stop'")
+    page.evaluate("window.dispatchEvent(new Event('pageshow'))")
+    # A trusted gesture resumes the native audio context if required.
+    page.locator('#results-title').tap()
+    page.wait_for_function("window.musicEvents.at(-1)==='start' && window.musicDurations.at(-1)>15 && window.musicDurations.at(-1)<16")
+    page.locator('#brand').click()
+    expect(page.locator('#home')).to_be_visible()
+    page.wait_for_function("window.musicEvents.at(-1)==='start' && window.musicDurations.at(-1)>38 && window.musicDurations.at(-1)<39")
     page.locator('#sound').click()
     page.wait_for_function("window.musicEvents.at(-1)==='stop'")
     page.locator('#sound').click()
@@ -134,10 +160,11 @@ with sync_playwright() as p:
     page.locator('#brand').click()
     page.locator('#listening-start').tap()
     expect(page.locator('#quest-entry')).to_be_visible()
+    page.wait_for_function("window.musicEvents.at(-1)==='start' && window.musicDurations.at(-1)>28 && window.musicDurations.at(-1)<29")
     before=page.evaluate('window.recordingEvents.length')
     page.locator('#quest-begin').tap()
     expect(page.locator('#battle')).to_be_visible()
     page.wait_for_function(f'window.recordingEvents.length==={before+1}')
     assert not errors,errors
-    print(name,'PASS: actual Web Audio loop, gesture gate, study/exam silence, master and BGM toggles, preference persistence, offline music',flush=True)
+    print(name,'PASS: actual Web Audio loop, gesture gate, study/exam silence, master and BGM toggles, preference persistence, offline music, challenge and victory themes',flush=True)
     browser.close()
