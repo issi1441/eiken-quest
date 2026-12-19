@@ -41,6 +41,8 @@
   let lastExamFinal = false, lastExamMock = 0;
   let activeOrder, activeFocus;
   let pendingQuest;
+  let questionClock, questionTimer;
+  let leavingBattle = false;
   let audioContext;
   let audioBackground = false;
   const rewardOscillators = new Set();
@@ -149,10 +151,12 @@
 
   function show(target) {
     AudioGuide.stop();
+    if (target !== 'battle') stopQuestionTimer();
     screen = target;
     syncMusic();
     document.body.dataset.screen = target;
-    byId('top-back').hidden = target !== 'collection';
+    byId('top-back').hidden = !['collection', 'quest', 'quest-entry'].includes(target);
+    setText('top-back', target === 'collection' ? '← 戻る' : '← ホーム');
     if (target === 'home') updateBackupStatus();
     for (const id of Object.keys(headings)) byId(id).hidden = id !== screen;
     if (target !== 'battle') byId(headings[screen]).focus();
@@ -209,10 +213,16 @@
   async function goHome() {
     if (screen === 'title') return;
     if (screen === 'exam') { byId('exam-leave').click(); return; }
-    if (screen === 'battle' && !await confirmAction('クエストを中断しますか？ ここまでの回答と獲得経験値は保存されます。ホームへ戻ると、次回は新しいクエストになります。',
-      { cancel: 'クエストを続ける', accept: 'クエストを中断する' })) {
-      return;
+    if (screen === 'battle') {
+      if (leavingBattle) return;
+      leavingBattle = true;
+      pauseQuestionTimer();
+      const leave = await confirmAction('クエストを中断しますか？ ここまでの回答と獲得経験値は保存されます。ホームへ戻ると、次回は新しいクエストになります。',
+        { cancel: 'クエストを続ける', accept: 'クエストを中断する' });
+      leavingBattle = false;
+      if (!leave) { resumeQuestionTimer(); return; }
     }
+    stopQuestionTimer();
     pendingQuest = undefined;
     stage = undefined;
     renderHome();
@@ -256,6 +266,52 @@
     if (language) button.lang = language;
     button.addEventListener('click', handler);
     return button;
+  }
+
+  function renderQuestionTimer(remaining) {
+    byId('question-time-progress').value = remaining;
+    setText('question-time-label', remaining > 0 ? `残り ${Math.ceil(remaining / 1000)}秒` : '時間切れ');
+    byId('question-timer').dataset.urgent = String(remaining <= 3000);
+  }
+
+  function stopQuestionTimer() {
+    clearInterval(questionTimer);
+    questionTimer = undefined;
+    questionClock = undefined;
+    byId('question-timer').hidden = true;
+  }
+
+  function pauseQuestionTimer() {
+    clearInterval(questionTimer);
+    questionTimer = undefined;
+    if (questionClock) questionClock.pause();
+  }
+
+  function tickQuestionTimer() {
+    if (!questionClock || screen !== 'battle' || !stage || stage.answered ||
+        leavingBattle || audioBackground || document.hidden) return;
+    const left = questionClock.remaining();
+    renderQuestionTimer(left);
+    if (left <= 0) grade(null, stage.questions[stage.index]);
+  }
+
+  function resumeQuestionTimer() {
+    if (!questionClock || questionTimer !== undefined || screen !== 'battle' ||
+        leavingBattle || audioBackground || document.hidden || stage.answered) return;
+    questionClock.resume();
+    questionTimer = setInterval(tickQuestionTimer, 100);
+    tickQuestionTimer();
+  }
+
+  function startQuestionTimer(question) {
+    stopQuestionTimer();
+    const duration = Game.questionTimeLimit(question.mode, activeOrder);
+    if (!duration) return;
+    questionClock = Game.createQuestionClock(duration);
+    byId('question-time-progress').max = duration;
+    byId('question-timer').hidden = false;
+    renderQuestionTimer(duration);
+    resumeQuestionTimer();
   }
 
   function renderQuestion() {
@@ -305,6 +361,7 @@
     // 初回も次問もユーザー操作と同じ処理で自動再生する。
     if (vocabulary) play(question.audioText, true);
     if (listening) listen(question, true);
+    startQuestionTimer(question);
   }
 
   function startStage(mode, passage, order = byId('study-order').value, focus) {
@@ -319,7 +376,10 @@
       boss: ['temple','全10問に挑戦！ 単語・文法・読解・リスニングの総合クエスト。','途中で英語音声が流れます。音量を確認しよう。'],
     };
     const [icon, description, guidance] = info[mode];
-    prepareQuest({ mode, passage, order, focus }, mode === 'boss' ? '総合クエスト' : modes[mode].label, icon, description, guidance);
+    const timed = Game.questionTimeLimit(mode, order) || (mode === 'boss' && Game.questionTimeLimit('grammar', order));
+    const timerGuidance = timed ? (mode === 'boss' ? ' 単語・文法は1問10秒、読解・リスニングは制限なし。' :
+      ' 1問10秒。時間切れは不正解になります。') : ' 1問ごとの制限時間はありません。';
+    prepareQuest({ mode, passage, order, focus }, mode === 'boss' ? '総合クエスト' : modes[mode].label, icon, description, guidance + timerGuidance);
   }
 
   function prepareQuest(request, title, icon, description, guidance) {
@@ -365,9 +425,14 @@
   }
 
   function grade(choice, question, selectedButton) {
-    if (screen !== 'battle' || stage.questions[stage.index] !== question) return;
-    const result = Game.answer(stage, choice);
+    if (screen !== 'battle' || !stage || stage.questions[stage.index] !== question ||
+        leavingBattle || audioBackground || document.hidden) return;
+    // Check the actual deadline even if the browser delayed the timer callback.
+    const timedOut = !!questionClock && questionClock.remaining() <= 0;
+    if (choice === null && !timedOut) return;
+    const result = timedOut ? Game.timeout(stage) : Game.answer(stage, choice);
     if (!result) return;
+    stopQuestionTimer();
     const { mode } = question;
     Collection.answer(progress.collection, question.id, result.correct, activeOrder === 'review' || progress.review.includes(question.id), Collection.today());
     const field = mode === 'vocabulary' ? null : progress[mode];
@@ -392,11 +457,11 @@
       button.disabled = true;
       if (question.choices[index] === question.correctAnswer) button.classList.add('correct');
     }
-    if (!result.correct) selectedButton.classList.add('incorrect');
+    if (!result.correct && !timedOut) selectedButton?.classList.add('incorrect');
 
     setText('feedback-title', result.correct
       ? `正解！ +${result.earned} XP`
-      : '不正解。復習リストに追加したよ。');
+      : timedOut ? '時間切れ！ 復習リストに追加したよ。' : '不正解。復習リストに追加したよ。');
     renderExplanation(question);
     setText('next', stage.index + 1 === stage.questions.length ? '結果を見る →' : '次の問題 →');
     byId('feedback').hidden = false;
@@ -1214,6 +1279,7 @@
   byId('music-start').addEventListener('click', event => syncMusic(event.isTrusted));
   function suspendAudio() {
     audioBackground = true;
+    pauseQuestionTimer();
     if (screen === 'exam') exam.setBackground(true);
     AudioGuide.silence();
     stopRewardSound();
@@ -1227,6 +1293,7 @@
   function foregroundAudio() {
     if (document.hidden) return;
     audioBackground = false;
+    resumeQuestionTimer();
     if (screen === 'exam') exam.setBackground(false);
     syncMusic();
   }

@@ -651,3 +651,27 @@ body[data-screen="title"] main.wrap { padding-top: max(.75rem, env(safe-area-ins
 .save-conflict { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; border: 2px solid var(--warn); }
 .save-conflict p { margin: 0 0 .4rem; }
 .save-conflict .button { width: 100%; margin-top: .25rem; }
+
+/* The long quest list retains a safe-area-aware home action during scrolling. */
+body:is([data-screen="quest"], [data-screen="quest-entry"]) .topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 11;
+  background: #171337;
+  box-shadow: 0 2px 0 #8c77c8, 0 5px 10px #08071e85;
+  padding-inline: .35rem;
+}
+@media (max-width: 440px) {
+  body:is([data-screen="quest"], [data-screen="quest-entry"]) .topbar .brand span { display: none; }
+}
+html:has(body:is([data-screen="quest"], [data-screen="quest-entry"])) {
+  scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px));
+}
+body:is([data-screen="quest"], [data-screen="quest-entry"]) #top-back { white-space: nowrap; }
+body:is([data-screen="quest"], [data-screen="quest-entry"]) .save-conflict { position: static; }
+.question-timer { margin-block: .4rem .75rem; color: var(--lime); }
+.question-timer .meter-label { font-variant-numeric: tabular-nums; }
+.question-timer progress { margin-top: .25rem; height: .6rem; }
+.question-timer[data-urgent="true"] { color: #ffaaa0; }
+.question-timer[data-urgent="true"] progress::-webkit-progress-value { background: #f56f67; }
+.question-timer[data-urgent="true"] progress::-moz-progress-bar { background: #f56f67; }

@@ -136,11 +136,38 @@ const Game = (() => {
     };
   }
 
+  // Only short written multiple-choice questions are timed. Listening needs
+  // time for the recording, and reading/review must remain at the learner's pace.
+  const QUESTION_TIME_MS = 10000;
+  function questionTimeLimit(mode, order) {
+    return order !== 'review' && ['vocabulary', 'grammar', 'contextual', 'conversation'].includes(mode)
+      ? QUESTION_TIME_MS : 0;
+  }
+
+  function createQuestionClock(duration, now = () => performance.now()) {
+    let remaining = duration, deadline = null;
+    const left = () => deadline === null ? remaining : Math.max(0, deadline - now());
+    return Object.freeze({
+      remaining: left,
+      pause() { remaining = left(); deadline = null; },
+      resume() { if (deadline === null) deadline = now() + remaining; },
+    });
+  }
+
   function answer(stage, choice) {
     if (stage.finished || stage.answered) return null;
     const question = stage.questions[stage.index];
     if (!question.choices.includes(choice)) return null;
+    return recordAnswer(stage, choice);
+  }
 
+  function timeout(stage) {
+    if (stage.finished || stage.answered) return null;
+    return recordAnswer(stage, null);
+  }
+
+  function recordAnswer(stage, choice) {
+    const question = stage.questions[stage.index];
     stage.answered = true;
     const correct = choice === question.correctAnswer;
     stage.combo = correct ? stage.combo + 1 : 0;
@@ -176,6 +203,6 @@ const Game = (() => {
   return Object.freeze({
     STAGE_SIZE, validateQuestions, validateReading, validateWriting, countWords,
     completeSentence, createStage, createListeningStage, createBossStage, prepareStage,
-    answer, advance, level, daysUntilExam, shuffle,
+    answer, timeout, questionTimeLimit, createQuestionClock, advance, level, daysUntilExam, shuffle,
   });
 })();

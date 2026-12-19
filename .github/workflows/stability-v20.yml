@@ -1,7 +1,7 @@
-name: v20/v21/v22 stability regression
+name: v20/v21/v22/v23 stability regression
 on:
   push:
-    branches: [stability-v20-20261208, writing-input-v21-20261208, quest-music-v22-20261209]
+    branches: [stability-v20-20261208, writing-input-v21-20261208, quest-music-v22-20261209, quest-timer-v23-20261219]
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         engine: [webkit, chromium]
-        suite: [full, collection, music]
+        suite: [full, collection, music, timer]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -33,5 +33,6 @@ jobs:
             full) script=tests/qa-browser.py ;;
             collection) script=tests/qa-collection-clarity.py ;;
             music) script=tests/qa-music.py ;;
+            timer) script=tests/qa-quest-timer.py ;;
           esac
           /tmp/eiken-qa/bin/python "$script" "${{ matrix.engine }}"

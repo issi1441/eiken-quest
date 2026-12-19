@@ -159,6 +159,10 @@
             <div><span id="battle-mode" hidden>文法クエスト</span><span id="question-number"></span></div>
             <button class="button secondary" type="button" id="leave"><span aria-hidden="true">←</span> ホーム</button>
           </div>
+          <div id="question-timer" class="question-timer" hidden>
+            <div class="meter-label"><label for="question-time-progress">制限時間</label><b id="question-time-label" role="timer">残り 10秒</b></div>
+            <progress id="question-time-progress" max="10000" value="10000"></progress>
+          </div>
           <div class="reading-layout">
             <article id="passage" class="passage" lang="en" hidden>
               <h2 id="passage-title"></h2>
