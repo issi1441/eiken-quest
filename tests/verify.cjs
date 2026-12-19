@@ -877,7 +877,7 @@ test('Quest interruption buttons distinguish staying and leaving and reset label
   const labels = {};
   const dialog = { returnValue: 'cancel', showModal() {}, addEventListener(_, cb) { this.closeHandler = cb; } };
   let homes = 0;
-  const api = Function('byId', 'setText', 'renderHome', 'show', 'let screen = "battle", stage = { index: 2 };\n' +
+  const api = Function('byId', 'setText', 'renderHome', 'show', 'let screen = "battle", stage = { index: 2 }, leavingBattle = false;\nconst pauseQuestionTimer = () => {}, resumeQuestionTimer = () => {}, stopQuestionTimer = () => {};\n' +
     source.slice(start, end) + '\nreturn { confirmAction, goHome, currentStage: () => stage };')(
     id => id === 'confirmation-dialog' ? dialog : {}, (id, text) => { labels[id] = text; }, () => homes++, () => {});
   let action = api.goHome();
@@ -1063,11 +1063,11 @@ test('All regular quests use an explicit synchronous start gesture and cancel pa
 });
 test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
   const storage=new Map();
-  const old=worker(workerSource.replace('quest-v22','quest-v21'),storage);
+  const old=worker(workerSource.replace('quest-v23','quest-v22'),storage);
   await old.run('install');
   const next=worker(workerSource,storage);
   await next.run('install');
-  const cached=storage.get(`eiken-quest:${scope}:quest-v22`);
+  const cached=storage.get(`eiken-quest:${scope}:quest-v23`);
   assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
   assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
   await next.run('activate');
@@ -1285,4 +1285,45 @@ test('Quest preparation and completion use distinct original loops without overl
     sync('quest-entry');assert.equal(active,1);
   }
   m.setEnabled(false);assert.equal(active,0);sync('results');assert.equal(active,0);
+});
+
+test('Short-question countdown is paused and resumed without resetting the deadline', () => {
+  for (const mode of ['vocabulary','grammar','contextual','conversation']) {
+    assert.equal(Game.questionTimeLimit(mode,'new'),10000);
+    assert.equal(Game.questionTimeLimit(mode,'review'),0);
+  }
+  for (const mode of ['listening','reading','writing','boss','exam']) assert.equal(Game.questionTimeLimit(mode,'new'),0);
+  let now=100;
+  const clock=Game.createQuestionClock(10000,()=>now);
+  assert.equal(clock.remaining(),10000);
+  clock.resume();now+=7000;
+  assert.equal(clock.remaining(),3000);
+  clock.pause();now+=40000;clock.pause();
+  assert.equal(clock.remaining(),3000);
+  clock.resume();now+=2000;clock.resume();
+  assert.equal(clock.remaining(),1000);
+  now+=1001;assert.equal(clock.remaining(),0);
+});
+
+test('Time-out is one wrong answer, no XP, breaks combo, and advances once', () => {
+  const stage=makeStage();
+  Game.answer(stage,current(stage).correctAnswer);
+  assert.equal(stage.combo,1);
+  assert.equal(Game.advance(stage),true);
+  assert.equal(Game.answer(stage,null),null);
+  const question=current(stage);
+  const result=Game.timeout(stage);
+  assert.equal(result.id,question.id);
+  assert.equal(result.correct,false);
+  assert.equal(result.earned,0);
+  assert.equal(stage.answers[1].choice,null);
+  assert.equal(stage.combo,0);
+  assert.equal(stage.xp,10);
+  assert.equal(Game.timeout(stage),null);
+  assert.equal(Game.answer(stage,question.correctAnswer),null);
+  assert.equal(Game.advance(stage),true);
+  assert.equal(Game.advance(stage),false);
+  while(!stage.finished) { Game.timeout(stage); Game.advance(stage); }
+  assert.equal(stage.answers.length,10);
+  assert.equal(stage.correct,1);
 });
