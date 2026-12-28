@@ -377,8 +377,8 @@
     };
     const [icon, description, guidance] = info[mode];
     const timed = Game.questionTimeLimit(mode, order) || (mode === 'boss' && Game.questionTimeLimit('grammar', order));
-    const timerGuidance = timed ? (mode === 'boss' ? ' 単語・文法は1問10秒、読解・リスニングは制限なし。' :
-      ' 1問10秒。時間切れは不正解になります。') : ' 1問ごとの制限時間はありません。';
+    const timerGuidance = timed ? (mode === 'boss' ? ' 単語・文法は1問60秒、読解・リスニングは制限なし。' :
+      ' 1問60秒。時間切れは不正解になります。') : ' 1問ごとの制限時間はありません。';
     prepareQuest({ mode, passage, order, focus }, mode === 'boss' ? '総合クエスト' : modes[mode].label, icon, description, guidance + timerGuidance);
   }
 
