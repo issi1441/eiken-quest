@@ -40,11 +40,14 @@ def run(engine, name):
             tap('reward-close')
     def limit():
         shown('question-timer')
-        expect(page.locator('#question-time-label')).to_contain_text('10秒')
+        expect(page.locator('#question-time-label')).to_contain_text('60秒')
 
     begin('grammar-start')
     limit()
-    page.clock.run_for(7100)
+    page.clock.run_for(10000)
+    hidden('feedback')
+    expect(page.locator('#question-timer')).to_have_attribute('data-urgent','false')
+    page.clock.run_for(47100)
     expect(page.locator('#question-timer')).to_have_attribute('data-urgent','true')
     page.clock.run_for(3050)
     shown('feedback')
@@ -56,14 +59,14 @@ def run(engine, name):
     state = save()
     assert state['answered'] == 1 and state['correct'] == 0 and state['xp'] == 0
     assert len(state['review']) == 1
-    page.clock.run_for(30000)
+    page.clock.run_for(70000)
     assert save() == state
     tap('next')
     limit()
     page.clock.run_for(2000)
     tap('leave')
     shown('confirmation-dialog')
-    page.clock.run_for(20000)
+    page.clock.run_for(70000)
     assert save() == state
     tap('confirmation-cancel')
     shown('battle')
@@ -71,7 +74,7 @@ def run(engine, name):
     page.clock.run_for(1000)
     page.evaluate("window.dispatchEvent(new Event('pagehide'))")
     remaining = page.locator('#question-time-progress').evaluate('(p)=>p.value')
-    page.clock.run_for(20000)
+    page.clock.run_for(70000)
     assert save() == state
     page.evaluate("window.dispatchEvent(new Event('pageshow'))")
     assert abs(page.locator('#question-time-progress').evaluate('(p)=>p.value') - remaining) < 500
@@ -81,7 +84,7 @@ def run(engine, name):
     assert save()['answered'] == 2
     tap('next')
     leave()
-    page.clock.run_for(30000)
+    page.clock.run_for(70000)
     assert save()['answered'] == 2
 
     for id in ['start', 'grammar-start']:
@@ -90,7 +93,7 @@ def run(engine, name):
         leave()
     begin('listening-start')
     hidden('question-timer')
-    page.clock.run_for(12000)
+    page.clock.run_for(65000)
     hidden('feedback')
     leave()
     tap('quest-open')
@@ -105,7 +108,7 @@ def run(engine, name):
     page.locator('#quest-passages button').first.tap()
     tap('quest-begin')
     hidden('question-timer')
-    page.clock.run_for(12000)
+    page.clock.run_for(65000)
     hidden('feedback')
     leave()
     tap('quest-open')
@@ -118,7 +121,7 @@ def run(engine, name):
     page.locator('#study-order').select_option('review')
     begin('grammar-start')
     hidden('question-timer')
-    page.clock.run_for(12000)
+    page.clock.run_for(65000)
     hidden('feedback')
     leave()
     page.locator('#study-order').select_option('new')
@@ -153,7 +156,7 @@ def run(engine, name):
         tap('top-back')
         shown('home')
     assert not errors, errors
-    print(name, 'PASS: 10-second timeout, late/duplicate handling, pause/resume, excluded modes, mixed quest, 8 sticky-home viewports and persistence', flush=True)
+    print(name, 'PASS: 60-second timeout, late/duplicate handling, pause/resume, excluded modes, mixed quest, 8 sticky-home viewports and persistence', flush=True)
     browser.close()
 
 with sync_playwright() as playwright:
