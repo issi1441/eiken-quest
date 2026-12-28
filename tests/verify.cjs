@@ -1063,11 +1063,11 @@ test('All regular quests use an explicit synchronous start gesture and cancel pa
 });
 test('Unchanged audio is copied from the previous cache and not downloaded again', async () => {
   const storage=new Map();
-  const old=worker(workerSource.replace('quest-v23','quest-v22'),storage);
+  const old=worker(workerSource.replace('quest-v24','quest-v23'),storage);
   await old.run('install');
   const next=worker(workerSource,storage);
   await next.run('install');
-  const cached=storage.get(`eiken-quest:${scope}:quest-v23`);
+  const cached=storage.get(`eiken-quest:${scope}:quest-v24`);
   assert.equal([...cached.keys()].filter(k=>k.includes('/audio/')).length,980);
   assert.ok([...cached.entries()].filter(([k])=>k.includes('/audio/')).every(([,v])=>v instanceof Response));
   await next.run('activate');
@@ -1289,14 +1289,16 @@ test('Quest preparation and completion use distinct original loops without overl
 
 test('Short-question countdown is paused and resumed without resetting the deadline', () => {
   for (const mode of ['vocabulary','grammar','contextual','conversation']) {
-    assert.equal(Game.questionTimeLimit(mode,'new'),10000);
+    assert.equal(Game.questionTimeLimit(mode,'new'),60000);
     assert.equal(Game.questionTimeLimit(mode,'review'),0);
   }
   for (const mode of ['listening','reading','writing','boss','exam']) assert.equal(Game.questionTimeLimit(mode,'new'),0);
   let now=100;
-  const clock=Game.createQuestionClock(10000,()=>now);
-  assert.equal(clock.remaining(),10000);
-  clock.resume();now+=7000;
+  const clock=Game.createQuestionClock(60000,()=>now);
+  assert.equal(clock.remaining(),60000);
+  clock.resume();now+=10000;
+  assert.equal(clock.remaining(),50000);
+  now+=47000;
   assert.equal(clock.remaining(),3000);
   clock.pause();now+=40000;clock.pause();
   assert.equal(clock.remaining(),3000);
