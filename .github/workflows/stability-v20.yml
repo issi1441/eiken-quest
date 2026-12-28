@@ -1,7 +1,7 @@
-name: v20/v21/v22/v23 stability regression
+name: v20/v21/v22/v23/v24 stability regression
 on:
   push:
-    branches: [stability-v20-20261208, writing-input-v21-20261208, quest-music-v22-20261209, quest-timer-v23-20261219]
+    branches: [stability-v20-20261208, writing-input-v21-20261208, quest-music-v22-20261209, quest-timer-v23-20261219, quest-timer-v24-20261228]
 permissions:
   contents: read
 jobs:

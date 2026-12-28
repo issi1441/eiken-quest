@@ -138,7 +138,7 @@ const Game = (() => {
 
   // Only short written multiple-choice questions are timed. Listening needs
   // time for the recording, and reading/review must remain at the learner's pace.
-  const QUESTION_TIME_MS = 10000;
+  const QUESTION_TIME_MS = 60000;
   function questionTimeLimit(mode, order) {
     return order !== 'review' && ['vocabulary', 'grammar', 'contextual', 'conversation'].includes(mode)
       ? QUESTION_TIME_MS : 0;
